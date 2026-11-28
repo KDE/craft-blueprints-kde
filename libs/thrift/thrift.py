@@ -22,6 +22,7 @@ class subinfo(info.infoclass):
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
+        self.buildDependencies["libs/boost"] = None
         self.runtimeDependencies["libs/zlib"] = None
 
 
