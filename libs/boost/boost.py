@@ -38,7 +38,7 @@ class Package(CMakePackageBase):
         super().__init__(**kwargs)
         # https://github.com/boostorg/cmake
         self.subinfo.options.configure.args += [
-            "-DBOOST_INCLUDE_LIBRARIES=atomic;chrono;circular_buffer;date_time;filesystem;interprocess;iostreams;locale;program_options;python;random;regex;safe_numerics;serialization;signals2;system;thread;uuid",
+            "-DBOOST_INCLUDE_LIBRARIES=atomic;chrono;circular_buffer;date_time;filesystem;interprocess;iostreams;program_options;python;random;regex;safe_numerics;serialization;signals2;system;thread;uuid",
         ]
         if not CraftCore.compiler.platform.isAndroid:
             self.subinfo.options.configure.args += ["-DBOOST_ENABLE_PYTHON=ON"]
