@@ -137,11 +137,6 @@ class Package(CMakePackageBase):
                     with open(infoPlistPath, "wb") as f:
                         plistlib.dump(plistData, f)
 
-            appFrameworks = appContents / "Frameworks"
-            utils.createDir(appFrameworks)
-            utils.copyDir(craftRoot / "lib/gwenhywfar", appFrameworks / "gwenhywfar")
-            utils.copyDir(craftRoot / "lib/aqbanking", appFrameworks / "aqbanking")
-
         return True
 
     def createPackage(self):
