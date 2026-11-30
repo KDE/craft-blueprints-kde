@@ -31,10 +31,14 @@ class Package(CMakePackageBase):
         super().__init__(**kwargs)
         self.subinfo.options.configure.args += [
             "-DBUILD_TESTING=OFF",
+            "-DBUILD_TUTORIALS=OFF",
             "-DBUILD_COMPILER=OFF",
             "-DBUILD_CPP=ON",
+            "-DBUILD_C_GLIB=OFF",
             "-DBUILD_NODEJS=OFF",
             "-DBUILD_PYTHON=OFF",
-            "-DWITH_JAVA=OFF",
-            "-DWITH_JAVASCRIPT=OFF"
+            "-DBUILD_KOTLIN=OFF",
+            "-DBUILD_JAVA=OFF",
+            "-DBUILD_JAVASCRIPT=OFF",
+            "-DWITH_QT5=OFF"
         ]
