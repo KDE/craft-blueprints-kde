@@ -2,3 +2,7 @@
 libexec/gpg-wks-client
 ^share/gwenhywfar(/.*)?$
 ^share/aqbanking(/.*)?$
+^lib/clang(/.*)?$
+^lib/libscanbuild(/.*)?$
+^lib/libear(/.*)?$
+^lib/qt6/qml(/.*)?$

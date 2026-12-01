@@ -154,14 +154,41 @@ class Package(CMakePackageBase):
         self.defines["website"] = "https://kmymoney.org/"
 
         self.blacklist_file.append(self.blueprintDir() / "blacklist.txt")
-        if CraftCore.compiler.platform.isMacOS:
-            self.blacklist_file.append(self.blueprintDir() / "blacklist_mac.txt")
-
         self.addExecutableFilter(r"(bin|libexec)/(?!(.*/)*(kmymoney|update-mime-database|kioworker|kdeinit5|QtWebEngineProcess)).*")
+        self.ignoredPackages.append("binary/mysql")
 
         if CraftCore.compiler.platform.isMacOS:
+            from pathlib import Path
+
+            from Utils import CodeSign
+
+            self.blacklist_file.append(self.blueprintDir() / "blacklist_mac.txt")
             self.addExecutableFilter(r"(bin|libexec)/(?!(.*/)*(ksecretd|kbanking)).*")
 
-        self.ignoredPackages.append("binary/mysql")
+            origSignMacApp = CodeSign.signMacApp
+
+            def signMacAppWithRelocatedData(appPath):
+                appPath = Path(appPath)
+                frameworksDir = appPath / "Contents" / "Frameworks"
+                resDataDir = appPath / "Contents" / "Resources" / "frameworks-data"
+                if frameworksDir.exists():
+                    for root, dirs, files in os.walk(frameworksDir):
+                        dirs[:] = [d for d in dirs if not d.endswith(".framework")]
+                        for name in files:
+                            filePath = Path(root) / name
+                            if filePath.is_symlink() or utils.isBinary(filePath):
+                                continue
+                            relPath = filePath.relative_to(frameworksDir)
+                            destPath = resDataDir / relPath
+                            utils.createDir(destPath.parent)
+                            filePath.replace(destPath)
+                            relTarget = os.path.relpath(destPath, start=filePath.parent)
+                            os.symlink(relTarget, filePath)
+                try:
+                    return origSignMacApp(appPath)
+                finally:
+                    CodeSign.signMacApp = origSignMacApp
+
+            CodeSign.signMacApp = signMacAppWithRelocatedData
 
         return super().createPackage()
