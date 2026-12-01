@@ -18,12 +18,15 @@ class subinfo(info.infoclass):
         self.patchLevel["6.6.3"] = 1
         self.patchLevel["6.11.2"] = 1
 
+    def registerOptions(self):
+        self.options.dynamic.registerOption("buildWithFfmpegOnAndroid", False)
+
     def setDependencies(self):
         self.runtimeDependencies["libs/qt6/qtbase"] = None
         self.runtimeDependencies["libs/qt6/qtdeclarative"] = None
         self.runtimeDependencies["libs/qt6/qtshadertools"] = None
         self.runtimeDependencies["libs/pulseaudio"] = None
-        if not CraftCore.compiler.platform.isAndroid:
+        if not CraftCore.compiler.platform.isAndroid or self.options.dynamic.buildWithFfmpegOnAndroid:
             self.runtimeDependencies["libs/ffmpeg"] = None
 
 
@@ -33,4 +36,7 @@ class Package(CraftPackageObject.get("libs/qt6").pattern):
         if CraftCore.compiler.platform.isLinux:
             self.subinfo.options.configure.args += ["-DQT_FEATURE_pulseaudio=ON"]
         if CraftCore.compiler.platform.isAndroid:
-            self.subinfo.options.configure.args += ["-DQT_FEATURE_ffmpeg=OFF"]
+            if self.subinfo.options.dynamic.buildWithFfmpegOnAndroid:
+                self.subinfo.options.configure.args += ["-DQT_FEATURE_ffmpeg=ON"]
+            else:
+                self.subinfo.options.configure.args += ["-DQT_FEATURE_ffmpeg=OFF"]
