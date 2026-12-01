@@ -12,9 +12,9 @@ class subinfo(info.infoclass):
         self.versionInfo.setDefaultValues()
 
         self.description = "a desktop planetarium"
-        self.svnTargets["3.8.5"] = "https://invent.kde.org/education/kstars.git|stable-3.8.5"
+        self.svnTargets["3.8.6"] = "https://invent.kde.org/education/kstars.git|stable-3.8.6"
         self.svnTargets["master"] = "https://github.com/KDE/kstars.git"
-        self.defaultTarget = "3.8.5"
+        self.defaultTarget = "3.8.6"
         self.displayName = "KStars Desktop Planetarium"
 
     def setDependencies(self):
