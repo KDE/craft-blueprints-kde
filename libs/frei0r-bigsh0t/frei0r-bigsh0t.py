@@ -24,6 +24,7 @@ class subinfo(info.infoclass):
         if CraftCore.compiler.platform.isMacOS:
             self.runtimeDependencies["libs/llvm"] = None
 
+
 class Package(CMakePackageBase):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
