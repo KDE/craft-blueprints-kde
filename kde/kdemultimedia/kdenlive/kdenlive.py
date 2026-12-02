@@ -58,8 +58,7 @@ class subinfo(info.infoclass):
         self.runtimeDependencies["libs/opentimelineio"] = None
         self.runtimeDependencies["kde/plasma/breeze"] = None
         self.runtimeDependencies["data/rustedbronze-theme"] = None
-        if not CraftCore.compiler.platform.isMacOS:
-            self.runtimeDependencies["libs/frei0r-bigsh0t"] = None
+        self.runtimeDependencies["libs/frei0r-bigsh0t"] = None
         # DrMinGW needs build fixes with MinGW 13 before we can re-enable it
         # if CraftCore.compiler.platform.isWindows:
         #     self.runtimeDependencies["libs/drmingw"] = None
