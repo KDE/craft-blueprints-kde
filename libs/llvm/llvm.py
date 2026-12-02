@@ -66,6 +66,7 @@ class subinfo(info.infoclass):
         self.webpage = "http://llvm.org/"
         self.tags = "clang, clang-tools-extra"
         self.defaultTarget = "20.1.7"
+        self.patchVersion = "1"
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
