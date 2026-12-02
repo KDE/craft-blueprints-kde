@@ -1,0 +1,13 @@
+diff -Nrub -x '*~' -x '*.rej' -x '*.orig' -x '*.o' -x '*.pyc' -x CMakeLists.txt.user -x .idea -x .clang-format qtopenapi-everywhere-src-6.12.1.orig/src/tools/qtopenapi-generator/CMakeLists.txt qtopenapi-everywhere-src-6.12.1/src/tools/qtopenapi-generator/CMakeLists.txt
+--- qtopenapi-everywhere-src-6.12.1.orig/src/tools/qtopenapi-generator/CMakeLists.txt	2026-11-16 22:47:06.000000000 +0100
++++ qtopenapi-everywhere-src-6.12.1/src/tools/qtopenapi-generator/CMakeLists.txt	2026-12-02 14:40:36.675228800 +0100
+@@ -86,9 +86,6 @@
+ endif()
+ 
+ set(cmd_suffix "")
+-if(CMAKE_HOST_WIN32)
+-    set(cmd_suffix ".cmd")
+-endif()
+ 
+ if(need_call_maven)
+     message(STATUS "Building the Qt6 Client Code Generator with Maven")
