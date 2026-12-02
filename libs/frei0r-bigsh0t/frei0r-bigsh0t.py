@@ -21,7 +21,8 @@ class subinfo(info.infoclass):
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
-
+        if CraftCore.compiler.platform.isMacOS:
+            self.runtimeDependencies["libs/llvm"] = None
 
 class Package(CMakePackageBase):
     def __init__(self, **kwargs):
