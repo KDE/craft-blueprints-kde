@@ -155,7 +155,6 @@ class Package(CMakePackageBase):
 
         self.blacklist_file.append(self.blueprintDir() / "blacklist.txt")
         self.addExecutableFilter(r"(bin|libexec)/(?!(.*/)*(kmymoney|update-mime-database|kioworker|kdeinit5|QtWebEngineProcess)).*")
-        self.ignoredPackages.append("binary/mysql")
 
         if CraftCore.compiler.platform.isMacOS:
             from pathlib import Path

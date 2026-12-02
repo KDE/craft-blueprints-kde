@@ -56,6 +56,5 @@ class Package(CMakePackageBase):
         ]
         self.blacklist_file.append(self.blueprintDir() / "blacklist.txt")
 
-        self.ignoredPackages.append("binary/mysql")
 
         return super().createPackage()

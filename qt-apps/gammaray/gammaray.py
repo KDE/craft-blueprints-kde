@@ -56,6 +56,5 @@ class Package(CMakePackageBase):
         self.defines["executable"] = "bin\\gammaray-launcher.exe"
         self.defines["license"] = self.sourceDir() / "LICENSE.GPL.txt"
         self.defines["icon"] = self.sourceDir() / "ui/resources/gammaray/GammaRay.ico"
-        self.ignoredPackages.append("binary/mysql")
         self.ignoredPackages.append("libs/dbus")
         return super().createPackage()

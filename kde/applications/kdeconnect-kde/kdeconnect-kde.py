@@ -119,5 +119,4 @@ class Package(CMakePackageBase):
             self.defines["icon_png_310x150"] = self.blueprintDir() / ".assets/Wide310x150Logo.scale-100.png"
             self.defines["icon_png_310x310"] = self.blueprintDir() / ".assets/Square310x310Logo.scale-100.png"
 
-        self.ignoredPackages.append("binary/mysql")
         return super().createPackage()

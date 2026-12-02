@@ -40,7 +40,6 @@ class Package(CraftPackageObject.get("kde").pattern):
         self.defines["icon"] = os.path.join(self.blueprintDir(), "kdiff3.ico")
         self.defines["alias"] = "kdiff3.exe"
 
-        self.ignoredPackages.append("binary/mysql")
         # Only attempt to install shell extention in standalone mode
         if not isinstance(self, AppxPackager):
             with open(os.path.join(self.blueprintDir(), "sections.nsi"), encoding="utf-8") as file:

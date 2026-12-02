@@ -129,7 +129,6 @@ class Package(CMakePackageBase):
             # We cannot reliably package R inside the bundle. Users will have to install it separately.
             self.ignoredPackages.append("binary/r-base")
 
-        self.ignoredPackages.append("binary/mysql")
         self.ignoredPackages.append("data/hunspell-dictionaries")
         self.whitelist_file.append(self.blueprintDir() / "whitelist.txt")
 

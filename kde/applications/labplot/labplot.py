@@ -216,7 +216,6 @@ class Package(CMakePackageBase):
             self.defines["mimetypes"] = ["application/x-labplot"]
         self.defines["file_types"] = [".lml"]
 
-        self.ignoredPackages.append("binary/mysql")
         self.ignoredPackages.append("binary/r-base")
         self.ignoredPackages.append("libs/sdl2")
         # AppImage requires several libs; video codecs and LLVM not needed elsewhere

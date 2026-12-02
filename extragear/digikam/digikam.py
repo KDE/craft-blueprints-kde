@@ -134,10 +134,6 @@ class subinfo(info.infoclass):
 
         self.runtimeDependencies["kde/applications/marble"] = None
 
-        # To support Mysql database
-
-        self.runtimeDependencies["binary/mysql"] = None
-
 
 class Package(CMakePackageBase):
     def __init__(self, **kwargs):

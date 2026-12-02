@@ -59,6 +59,5 @@ class Package(CraftPackageObject.get("kde").pattern):
         self.defines["executable"] = "bin\\umbrello6.exe"
         # self.defines["icon"] = os.path.join(self.blueprintDir(), "umbrello.ico")
 
-        self.ignoredPackages.append("binary/mysql")
         self.ignoredPackages.append("dev-utils/sed")
         return super().createPackage()

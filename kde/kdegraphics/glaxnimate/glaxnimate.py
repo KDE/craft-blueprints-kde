@@ -69,7 +69,6 @@ class Package(CraftPackageObject.get("kde").pattern):
     def createPackage(self):
         self.defines["executable"] = r"bin\glaxnimate.exe"
         self.addExecutableFilter(r"(bin|libexec)/(?!(glaxnimate|update-mime-database)).*")
-        self.ignoredPackages.append("binary/mysql")
         # llvm is pulled in by QtTools
         self.ignoredPackages.append("libs/llvm")
         # if not CraftCore.compiler.platform.isLinux:

@@ -58,6 +58,5 @@ class Package(CraftPackageObject.get("kde").pattern):
         self.defines["file_types"] = [".lks"]
         self.defines["alias"] = "codevis"
 
-        self.ignoredPackages.append("binary/mysql")
         self.ignoredPackages.append("dev-utils/sed")
         return super().createPackage()

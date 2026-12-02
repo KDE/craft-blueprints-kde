@@ -73,7 +73,6 @@ class subinfo(info.infoclass):
 class Package(CMakePackageBase):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.ignoredPackages.append("binary/mysql")
         self.ignoredPackages.append("libs/llvm")
         if CraftCore.compiler.platform.isWindows:
             self.blacklist_file.append(self.blueprintDir() / "win-blacklist.txt")

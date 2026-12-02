@@ -49,7 +49,6 @@ class Package(CraftPackageObject.get("kde").pattern):
         self.defines["shortcuts"] = [{"name": "Dolphin", "target": "bin/dolphin.exe", "description": self.subinfo.description, "icon": "$INSTDIR\\dolphin.ico"}]
         self.defines["icon"] = self.buildDir() / "src/dolphin.ico"
 
-        self.ignoredPackages.append("binary/mysql")
         # skip dbus for macOS and Windows, we don't use it there and it only leads to issues
         if not CraftCore.compiler.platform.isLinux:
             self.ignoredPackages.append("libs/dbus")

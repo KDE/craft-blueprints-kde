@@ -109,7 +109,6 @@ class Package(CraftPackageObject.get("kde").pattern):
         self.addExecutableFilter(r"bin/(?!(ff|kdenlive|kioworker|melt|update-mime-database|snoretoast|drmingw|data/kdenlive)).*")
         self.ignoredPackages.append("libs/llvm")
         self.ignoredPackages.append("data/hunspell-dictionaries")
-        self.ignoredPackages.append("binary/mysql")
 
         self.defines["appname"] = "kdenlive"
         self.defines["icon"] = self.sourceDir() / "data/icons/kdenlive.ico"

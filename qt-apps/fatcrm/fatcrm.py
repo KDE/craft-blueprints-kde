@@ -41,5 +41,4 @@ class Package(CMakePackageBase):
         self.defines["executable"] = "bin\\fatcrm.exe"
         self.defines["license"] = self.sourceDir() / "LICENSE.GPL.txt"
         self.blacklist_file.append(self.blueprintDir() / "blacklist.txt")
-        self.ignoredPackages.append("binary/mysql")
         return super().createPackage()

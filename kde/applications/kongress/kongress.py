@@ -38,7 +38,6 @@ class Package(CraftPackageObject.get("kde").pattern):
     def createPackage(self):
         self.defines["executable"] = r"bin\kongress.exe"
         self.addExecutableFilter(r"(bin|libexec)/(?!(kongress|update-mime-database|snoretoast)).*")
-        self.ignoredPackages.append("binary/mysql")
         if not CraftCore.compiler.platform.isLinux:
             self.ignoredPackages.append("libs/dbus")
         return super().createPackage()

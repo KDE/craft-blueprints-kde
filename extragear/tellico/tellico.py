@@ -54,7 +54,6 @@ class Package(CraftPackageObject.get("kde").pattern):
         self.defines["license"] = self.sourceDir() / "COPYING"
         self.defines["file_types"] = [".tc"]
         self.defines["icon"] = self.buildDir() / "src/ICONS_SOURCES.ico"
-        self.ignoredPackages.append("binary/mysql")
 
         # self.blacklist_file.append(os.path.join(self.blueprintDir(), 'blacklist.txt'))
 

@@ -40,6 +40,5 @@ class Package(CMakePackageBase):
         self.defines["executable"] = "bin\\Charm.exe"
         self.defines["license"] = os.path.join(self.sourceDir(), "License.txt")
         self.defines["icon"] = os.path.join(self.sourceDir(), "Charm", "Icons", "Charm.ico")
-        self.ignoredPackages.append("binary/mysql")
         self.ignoredPackages.append("libs/dbus")
         return super().createPackage()

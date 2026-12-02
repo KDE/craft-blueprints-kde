@@ -15,12 +15,6 @@ share/xml/.*
 share/locale/.*
 man/.*
 
-# don't ship any data potential created by running the app in situ before packaging
-data/ib.*
-data/mysql/.*
-data/performance\_schema/.*
-data/test/.*
-
 # cmake stuff
 share/apps/cmake/.*
 
@@ -137,11 +131,3 @@ plugins/kf5/kio/(?!(file|thumbnail)).*
 
 # strip most executables
 bin/(?!(peruse|kbuildsycoca5|update-mime-database|kioworker|gswin32c|gswin64c)).*\.exe
-
-# some unneeded mysql things, because things further up pulls it in and we don't actually use it...
-bin/libmysql\.dll
-bin/libmysqld\.dll
-share/fill_help_tables\.sql
-share/errmsg-utf8\.txt
-share/[^/]*/errmsg\.sys
-scripts/.*

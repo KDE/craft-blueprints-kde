@@ -32,5 +32,4 @@ class Package(CMakePackageBase):
         super().__init__(**kwargs)
         self.defines["executable"] = r"bin\klimbgrades.exe"
         self.addExecutableFilter(r"(bin|libexec)/(?!(klimbgrades|update-mime-database)).*")
-        self.ignoredPackages.append("binary/mysql")
         self.ignoredPackages.append("libs/dbus")
