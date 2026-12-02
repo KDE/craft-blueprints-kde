@@ -10,10 +10,10 @@ class subinfo(info.infoclass):
         self.displayName = "md4qt"
         self.description = "md4qt is a static C++ library for parsing Markdown"
 
-        self.svnTargets["3810c15"] = "https://invent.kde.org/libraries/md4qt.git||3810c153cecf258bcf8c1c0d0f87c50e5654d4b3"
+        self.svnTargets["c89f440"] = "https://invent.kde.org/libraries/md4qt.git||c89f440eca3c07d7e10b17ab31ab78948dff0a67"
         self.svnTargets["master"] = "https://invent.kde.org/libraries/md4qt.git"
 
-        self.defaultTarget = "3810c15"
+        self.defaultTarget = "c89f440"
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None

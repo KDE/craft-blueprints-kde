@@ -115,14 +115,6 @@ class Package(CMakePackageBase):
             self.subinfo.options.configure.args += ["-DENABLE_LIBCERF=OFF"]
             # eigen/Sparse not found in gitlab builds
             self.subinfo.options.configure.args += ["-DENABLE_EIGEN3=OFF"]
-            # create missing Qt header paths for shiboken6
-            for subpath in ["QtCore", "QtGui", "QtWidgets"]:
-                if not os.path.exists(CraftCore.standardDirs.craftRoot() / "include" / subpath):
-                    utils.createSymlink(
-                        CraftCore.standardDirs.craftRoot() / "lib" / f"{subpath}.framework" / "Versions/A/Headers",
-                        CraftCore.standardDirs.craftRoot() / "include" / subpath,
-                        targetIsDirectory=True,
-                    )
 
         # TODO: use available versions
         self.subinfo.options.configure.args += [
@@ -139,10 +131,19 @@ class Package(CMakePackageBase):
             return env
         sdk = subprocess.check_output(["xcrun", "--show-sdk-path"], text=True).strip()
         env["SDKROOT"] = sdk
-        env["PYTHONPATH"] = CraftCore.standardDirs.craftRoot() / "lib/python3.11/site-packages"
+        env["PYTHONPATH"] = CraftCore.standardDirs.craftRoot() / "lib/python3.12/site-packages"
         return env
 
     def configure(self):
+        # create missing Qt header paths for shiboken6 on macOS
+        if CraftCore.compiler.platform.isMacOS:
+            for subpath in ["QtCore", "QtGui", "QtWidgets"]:
+                if not os.path.exists(CraftCore.standardDirs.craftRoot() / "include" / subpath):
+                    utils.createSymlink(
+                        CraftCore.standardDirs.craftRoot() / "lib" / f"{subpath}.framework" / "Versions/A/Headers",
+                        CraftCore.standardDirs.craftRoot() / "include" / subpath,
+                        targetIsDirectory=True,
+                    )
         with utils.ScopedEnv(self._getEnv()):
             return super().configure()
 
@@ -283,7 +284,8 @@ class Package(CMakePackageBase):
                 CraftCore.log.info("preArchive: Copied Python DLLs to bin/DLLs/")
 
             # Copy PySide6 and shiboken6 packages to bin/Lib/site-packages/
-            sitePackages = craftRoot / "lib" / "site-packages"
+            # PySide6 6.12 installs to bin/Lib/site-packages on Windows
+            sitePackages = craftRoot / "bin" / "Lib" / "site-packages"
             pysideDir = sitePackages / "PySide6"
             shibokenDir = sitePackages / "shiboken6"
             destSitePackages = destLib / "site-packages"
@@ -337,6 +339,14 @@ class Package(CMakePackageBase):
             defines = self.setDefaults(self.defines)
             appPath = self.getMacAppPath(defines)
 
+            # Remove python3.12 directory that MacDylibBundler wrongly copied to Frameworks
+            # (it copies lib/python3.12/site-packages as Frameworks/python3.12/site-packages,
+            # which rcodesign tries to treat as a bundle and fails because it lacks Info.plist)
+            wrongPythonDir = appPath / "Contents" / "Frameworks" / "python3.12"
+            if wrongPythonDir.exists():
+                shutil.rmtree(wrongPythonDir)
+                CraftCore.log.info(f"preArchive: Removed {wrongPythonDir} (wrong bundler artifact)")
+
             # Copy entitlements next to .app for signing
             entitlementsSource = self.sourceDir() / "labplot.entitlements"
             if entitlementsSource.exists():
@@ -352,22 +362,22 @@ class Package(CMakePackageBase):
 
             # Copy dylibs to Frameworks
             utils.copyFile(
-                os.path.join(pysideLocation, "libpyside6.abi3.6.11.dylib"),
-                os.path.join(appPath, "Contents", "Frameworks", "libpyside6.abi3.6.11.dylib"),
+                os.path.join(pysideLocation, "libpyside6.abi3.6.12.dylib"),
+                os.path.join(appPath, "Contents", "Frameworks", "libpyside6.abi3.6.12.dylib"),
                 linkOnly=False,
             )
             utils.copyFile(
-                os.path.join(pysideLocation, "libpyside6qml.abi3.6.11.dylib"),
-                os.path.join(appPath, "Contents", "Frameworks", "libpyside6qml.abi3.6.11.dylib"),
+                os.path.join(pysideLocation, "libpyside6qml.abi3.6.12.dylib"),
+                os.path.join(appPath, "Contents", "Frameworks", "libpyside6qml.abi3.6.12.dylib"),
                 linkOnly=False,
             )
             utils.copyFile(
-                os.path.join(shibokenLocation, "libshiboken6.abi3.6.11.dylib"),
-                os.path.join(appPath, "Contents", "Frameworks", "libshiboken6.abi3.6.11.dylib"),
+                os.path.join(shibokenLocation, "libshiboken6.abi3.6.12.dylib"),
+                os.path.join(appPath, "Contents", "Frameworks", "libshiboken6.abi3.6.12.dylib"),
                 linkOnly=False,
             )
 
-            pythonFrameworksPackages = os.path.join(appPath, "Contents/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages")
+            pythonFrameworksPackages = os.path.join(appPath, "Contents/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages")
             pysidePath = os.path.join(pythonFrameworksPackages, "PySide6")
             shibokenPath = os.path.join(pythonFrameworksPackages, "shiboken6")
 
@@ -388,16 +398,13 @@ class Package(CMakePackageBase):
                     utils.copyFile(src, pysidePath, linkOnly=False)
             utils.copyFile(os.path.join(shibokenLocation, "__init__.py"), shibokenPath, linkOnly=False)
 
-            # Copy cantor_pythonserver executable for Python notebook support
-            cantorServerSrc = (
-                CraftCore.standardDirs.craftRoot() / "Applications" / "KDE" / "cantor_pythonserver.app" / "Contents" / "MacOS" / "cantor_pythonserver"
-            )
-            cantorServerDest = appPath / "Contents" / "MacOS" / "cantor_pythonserver"
-            if cantorServerSrc.exists():
-                shutil.copy2(cantorServerSrc, cantorServerDest)
-                CraftCore.log.info(f"preArchive: Copied cantor_pythonserver to {cantorServerDest}")
-            else:
-                CraftCore.log.warning(f"preArchive: cantor_pythonserver not found at {cantorServerSrc}")
+            # Copy Cantor server executables for notebook backends (Python, R)
+            for server in ["cantor_pythonserver", "cantor_rserver"]:
+                serverSrc = CraftCore.standardDirs.craftRoot() / "Applications" / "KDE" / f"{server}.app" / "Contents" / "MacOS" / server
+                serverDest = appPath / "Contents" / "MacOS" / server
+                if serverSrc.exists():
+                    shutil.copy2(serverSrc, serverDest)
+                    CraftCore.log.info(f"preArchive: Copied {server} to {serverDest}")
 
             # Copy hicolor icons for Cantor backends (pythonbackend, etc.)
             hicolorSrc = CraftCore.standardDirs.craftRoot() / "share" / "icons" / "hicolor"

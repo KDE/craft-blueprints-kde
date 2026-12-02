@@ -16,6 +16,11 @@ class subinfo(info.infoclass):
             self.targetDigestUrls[ver] = f"https://download.kde.org/stable/kaichat/kaichat-{ver}.tar.xz.sha256"
             self.targetInstSrc[ver] = f"kaichat-{ver}"
 
+        for ver in ["1.0.0"]:
+            self.targets[ver] = f"https://download.kde.org/unstable/kaichat/kaichat-{ver}.tar.xz"
+            self.targetDigestUrls[ver] = f"https://download.kde.org/unstable/kaichat/kaichat-{ver}.tar.xz.sha256"
+            self.targetInstSrc[ver] = f"kaichat-{ver}"
+
         self.svnTargets["master"] = "https://invent.kde.org/utilities/kaichat.git"
 
     def setDependencies(self):

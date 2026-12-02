@@ -19,12 +19,10 @@ class subinfo(info.infoclass):
 
         self.svnTargets["master"] = "https://github.com/mltframework/mlt.git"
 
-        self.svnTargets["9d472c1"] = "https://github.com/mltframework/mlt.git||9d472c1a24f46c84b633a5d40e8e7422fc284c9c"
-        self.defaultTarget = "9d472c1"
+        self.svnTargets["7a3319f"] = "https://github.com/mltframework/mlt.git||7a3319fc6dbfa2fbf8fe90b5b94344a210ce4f8c"
+        self.defaultTarget = "7a3319f"
 
-        self.patchToApply["9d472c1"] = []
-        if CraftCore.compiler.compiler.isMinGW:
-            self.patchToApply["9d472c1"] += [("revert-mingw-mysy2.diff", 1)]
+        self.patchToApply["7a3319f"] = []
 
     def setDependencies(self):
         self.buildDependencies["dev-utils/pkgconf"] = None

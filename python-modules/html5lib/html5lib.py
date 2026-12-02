@@ -21,13 +21,16 @@ class subinfo(info.infoclass):
             ("594.patch", 1),
         ]
 
-        self.svnTargets["master"] = ""
         self.defaultTarget = "1.1"
+        self.releaseManagerId = 8053
 
     def setDependencies(self):
         self.buildDependencies["python-modules/setuptools"] = None
         self.runtimeDependencies["python-modules/six"] = None
         self.runtimeDependencies["python-modules/webencodings"] = None
+        self.runtimeDependencies["virtual/base"] = None
+        self.buildDependencies["python-modules/pip"] = None
+        self.runtimeDependencies["libs/python"] = None
 
 
 class Package(PipPackageBase):
