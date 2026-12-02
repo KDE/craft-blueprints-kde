@@ -103,6 +103,8 @@ class Package(CMakePackageBase):
             "-DLLVM_OPTIMIZED_TABLEGEN=ON",
             # we use kshimgen on Windows
             "-DLLVM_USE_SYMLINKS=ON",
+            if CraftCore.compiler.platform.isMacOS:
+                "-DLLVM_ENABLE_RUNTIMES=openmp",
         ]
         # allow gcc < 5
         self.subinfo.options.configure.args += ["-DLLVM_TEMPORARILY_ALLOW_OLD_TOOLCHAIN=ON"]
