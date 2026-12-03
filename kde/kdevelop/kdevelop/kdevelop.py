@@ -82,5 +82,4 @@ class Package(CraftPackageObject.get("kde").pattern):
         ]
         self.defines["icon"] = self.blueprintDir() / "kdevelop.ico"
 
-
         return super().createPackage()

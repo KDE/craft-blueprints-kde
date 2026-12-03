@@ -31,5 +31,4 @@ class Package(CMakePackageBase):
         self.defines["file_types"] = [".HTML", ".HTML"]
         # NOTE: Would like to register http:// and https:// protocols, too
 
-
         return super().createPackage()

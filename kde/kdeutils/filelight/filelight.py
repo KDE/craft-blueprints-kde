@@ -40,7 +40,6 @@ class Package(CraftPackageObject.get("kde").pattern):
         self.defines["icon_png"] = self.blueprintDir() / ".assets/150-apps-filelight.png"
         self.defines["icon_png_44"] = self.blueprintDir() / ".assets/44-apps-filelight.png"
 
-
         # define executable alias for launching from terminal
         self.defines["alias"] = "filelight"
 

@@ -56,5 +56,4 @@ class Package(CMakePackageBase):
         ]
         self.blacklist_file.append(self.blueprintDir() / "blacklist.txt")
 
-
         return super().createPackage()

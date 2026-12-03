@@ -45,5 +45,4 @@ class Package(CMakePackageBase):
         self.defines["executable"] = "bin\\konversation.exe"
         self.defines["icon"] = self.blueprintDir() / "konversation.ico"
 
-
         return super().createPackage()
