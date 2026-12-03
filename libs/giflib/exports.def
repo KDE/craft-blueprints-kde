@@ -53,3 +53,6 @@ EXPORTS
     GifMakeSavedImage @52
     GifUnionColorMap @53
     openbsd_reallocarray @54
+    DGifGetGifVersion @55
+    DGifGetImageHeader @56
+    GifDrawBoxedText8x8 @57
