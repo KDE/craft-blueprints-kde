@@ -1,0 +1,11 @@
+--- xerces-c-3.3.0/CMakeLists.txt	2024-09-23 19:13:47.000000000 +0200
++++ xerces-c-3.3.0/CMakeLists.txt	2026-12-03 17:25:11.627535793 +0100
+@@ -23,7 +23,7 @@
+ 
+ # Try C++14, then fall back to C++11 and C++98.  Used for feature tests
+ # for optional features.
+-set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD 17)
+ 
+ # Use folders (for IDE project grouping)
+ set_property(GLOBAL PROPERTY USE_FOLDERS ON)
