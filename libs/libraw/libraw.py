@@ -30,7 +30,12 @@ class subinfo(info.infoclass):
         # 0.21.4
         self.svnTargets["0.21.4"] = "https://github.com/knro/LibRaw|cmake"
 
-        self.defaultTarget = "0.21.4"
+        self.targets["0.22.3"] = "https://www.libraw.org/data/LibRaw-0.22.3.tar.gz"
+        self.targetInstSrc["0.22.3"] = "LibRaw-0.22.3"
+        self.targetDigests["0.22.3"] = (["789f3c33466210a1a0907f747a97c715d21bbf4af712f257fcbbd90111b227e4"], CraftHash.HashAlgorithm.SHA256)
+        self.patchToApply["0.22.3"] = [("libraw-0.22.3-20261203.diff", 1)]
+
+        self.defaultTarget = "0.22.3"
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
