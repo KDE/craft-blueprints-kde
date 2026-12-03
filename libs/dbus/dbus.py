@@ -27,8 +27,8 @@ import os
 import info
 import utils
 from CraftCore import CraftCore
-from Package.AutoToolsPackageBase import AutoToolsPackageBase
 from Package.CMakePackageBase import CMakePackageBase
+from Package.MesonPackageBase import MesonPackageBase
 from Utils import CraftHash
 
 
@@ -37,26 +37,25 @@ class subinfo(info.infoclass):
         self.parent.package.categoryInfo.platforms = ~CraftCore.compiler.Platforms.Android
 
     def setTargets(self):
-        for ver in ["1.14.0", "1.14.4", "1.14.8", "1.14.10"]:
+        for ver in ["1.16.4"]:
             self.targets[ver] = f"http://dbus.freedesktop.org/releases/dbus/dbus-{ver}.tar.xz"
             self.targetInstSrc[ver] = f"dbus-{ver}"
 
         self.svnTargets["master"] = "git://anongit.freedesktop.org/git/dbus/dbus"
         self.targetSrcSuffix["master"] = "git"
 
-        self.targetDigests["1.14.0"] = (["ccd7cce37596e0a19558fd6648d1272ab43f011d80c8635aea8fd0bad58aebd4"], CraftHash.HashAlgorithm.SHA256)
-        self.targetDigests["1.14.10"] = (["ba1f21d2bd9d339da2d4aa8780c09df32fea87998b73da24f49ab9df1e36a50f"], CraftHash.HashAlgorithm.SHA256)
+        self.targetDigests["1.16.4"] = (["d08b05526c2cb7966a5fb79210d6112b1aca3d135f315c1b302e14b4b0297dac"], CraftHash.HashAlgorithm.SHA256)
 
-        self.patchToApply["1.14.0"] = [("0002-fix-macos-build.diff", 1)]
-        self.patchToApply["1.14.10"] = [("dbus-1.14.10-20251010.diff", 1)]
         self.description = "Freedesktop message bus system (daemon and clients)"
         self.webpage = "http://www.freedesktop.org/wiki/Software/dbus/"
-        self.defaultTarget = "1.14.10"
+        self.defaultTarget = "1.16.4"
 
     def setDependencies(self):
         self.buildDependencies["dev-utils/pkgconf"] = None
         self.runtimeDependencies["virtual/base"] = None
         self.runtimeDependencies["libs/expat"] = None
+        if not CraftCore.compiler.platform.isWindows:
+            self.buildDependencies["python-modules/meson"] = None
 
 
 class PackageCMake(CMakePackageBase):
@@ -98,25 +97,26 @@ class PackageCMake(CMakePackageBase):
         return True
 
 
-class PackageAutotools(AutoToolsPackageBase):
+class PackageMeson(MesonPackageBase):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.subinfo.options.configure.autoreconf = False
         self.subinfo.options.configure.args += [
-            "--disable-dependency-tracking",
-            "--disable-doxygen-docs",
-            "--disable-xml-docs",
-            "--enable-verbose-mode",
-            "--without-x",
-            "--disable-tests",
-            # disable selinux support
-            "--enable-selinux=no",
-            "--enable-libaudit=no",
+            "-Ddoxygen_docs=disabled",
+            "-Dducktype_docs=disabled",
+            "-Dqt_help=disabled",
+            "-Dxml_docs=disabled",
+            "-Dverbose_mode=true",
+            "-Dx11_autolaunch=disabled",
+            "-Dmodular_tests=disabled",
+            "-Dselinux=disabled",
+            "-Dapparmor=disabled",
+            "-Dlibaudit=disabled",
         ]
         if CraftCore.compiler.platform.isMacOS:
-            self.subinfo.options.configure.args += (
-                "--enable-launchd " f"--with-launchd-agent-dir='{CraftCore.standardDirs.craftRoot() / 'Library/LaunchAgents'}' "
-            )
+            self.subinfo.options.configure.args += [
+                "-Dlaunchd=enabled",
+                f"-Dlaunchd_agent_dir={CraftCore.standardDirs.craftRoot() / 'Library/LaunchAgents'}",
+            ]
 
     def postInstall(self):
         hardCodedFiles = []
@@ -132,7 +132,7 @@ class PackageAutotools(AutoToolsPackageBase):
 
 if not CraftCore.compiler.platform.isWindows:
 
-    class Package(PackageAutotools):
+    class Package(PackageMeson):
         pass
 
 else:
