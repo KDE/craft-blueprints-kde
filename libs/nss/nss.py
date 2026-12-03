@@ -12,8 +12,8 @@ from shells import BashShell
 from Utils import CraftHash
 from Utils.Arguments import Arguments
 
-nss_ver = "3.109"
-nspr_ver = "4.36"
+nss_ver = "3.134"
+nspr_ver = "4.41"
 
 
 class subinfo(info.infoclass):
@@ -30,13 +30,12 @@ class subinfo(info.infoclass):
 
         # always try to use latest nss with all security fixes
         ver = nss_ver
-        self.targets[ver] = f"https://ftp.mozilla.org/pub/security/nss/releases/NSS_3_109_RTM/src/nss-{ver}-with-nspr-{nspr_ver}.tar.gz"
+        self.targets[ver] = f"https://ftp.mozilla.org/pub/security/nss/releases/NSS_{ver.replace('.', '_')}_RTM/src/nss-{ver}-with-nspr-{nspr_ver}.tar.gz"
         self.targetInstSrc[ver] = f"nss-{ver}"
-        self.targetDigests[ver] = (["25be414ff9c207dd67355f19e9e71001db45957b6bb74adf5b094c92e05116b4"], CraftHash.HashAlgorithm.SHA256)
+        self.targetDigests[ver] = (["d37c4871ec83d72f5b98450458d09eb57e068a0b148a7f7cf5f6fa928af9664f"], CraftHash.HashAlgorithm.SHA256)
         if CraftCore.compiler.compiler.isMSVC:
             self.patchToApply[ver] = [("install-instead-of-nsinstall.diff", 1), ("cygwin-is-windows.diff", 1)]
         self.defaultTarget = ver
-        self.patchLevel[ver] = 2
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
