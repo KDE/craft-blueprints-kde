@@ -5,6 +5,10 @@ from Utils import CraftHash
 
 
 class subinfo(info.infoclass):
+    def registerOptions(self):
+        if CraftCore.compiler.compiler.isMSVC:
+            self.options.dynamic.setDefault("buildTests", False)
+
     def setTargets(self):
         for ver in ["2.0.0"]:
             self.targets[ver] = f"https://gnupg.org/ftp/gcrypt/qgpgme/qgpgme-{ver}.tar.xz"
