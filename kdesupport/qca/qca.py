@@ -9,16 +9,16 @@ class subinfo(info.infoclass):
 
         self.svnTargets["master"] = "https://invent.kde.org/libraries/qca.git"
 
-        for ver in ["2.3.7", "2.3.10"]:
+        for ver in ["2.3.7", "2.3.12"]:
             self.targets[ver] = f"https://download.kde.org/stable/qca/{ver}/qca-{ver}.tar.xz"
             self.targetInstSrc[ver] = f"qca-{ver}"
         self.targetDigests["2.3.7"] = (["fee2343b54687d5be3e30fb33ce296ee50ac7ae5e23d7ab725f63ffdf7af3f43"], CraftHash.HashAlgorithm.SHA256)
-        self.targetDigests["2.3.10"] = (["1c5b722da93d559365719226bb121c726ec3c0dc4c67dea34f1e50e4e0d14a02"], CraftHash.HashAlgorithm.SHA256)
-        self.patchToApply["2.3.10"] = [("qca-2.3.10-20251106.diff", 1)]  # diable messing with pdbs
+        self.targetDigests["2.3.12"] = (["d4a2b3aa0272d73ea0c4cd2140960177fa34ddc2030e59a48ecfb80c757572c3"], CraftHash.HashAlgorithm.SHA256)
+        self.patchToApply["2.3.12"] = [("qca-2.3.10-20251106.diff", 1)]  # diable messing with pdbs
 
         self.webpage = "https://invent.kde.org/libraries/qca"
         # latest stable version
-        self.defaultTarget = "2.3.10"
+        self.defaultTarget = "2.3.12"
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
