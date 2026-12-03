@@ -9,15 +9,14 @@ from Utils import CraftHash
 
 class subinfo(info.infoclass):
     def setTargets(self):
-        for ver in ["1.86.0"]:
+        for ver in ["1.92.0"]:
             self.targets[ver] = f"https://github.com/boostorg/boost/releases/download/boost-{ver}/boost-{ver}-cmake.tar.xz"
             self.targetDigestUrls[ver] = (
                 f"https://github.com/boostorg/boost/releases/download/boost-{ver}/boost-{ver}-cmake.tar.xz.txt",
                 CraftHash.HashAlgorithm.SHA256,
             )
             self.targetInstSrc[ver] = f"boost-{ver}"
-        self.defaultTarget = "1.86.0"
-        self.patchLevel["1.86.0"] = 3
+        self.defaultTarget = "1.92.0"
         self.webpage = "https://www.boost.org/"
 
         self.description = "Boost provides free peer-reviewed portable C++ source libraries."
