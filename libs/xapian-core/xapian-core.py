@@ -38,6 +38,7 @@ class Package(AutoToolsPackageBase):
         if CraftCore.compiler.compiler.isMSVC:
             self.shell.useMSVCCompatEnv = True
             self.subinfo.options.useShadowBuild = False
+            self.subinfo.options.configure.args += ["ac_cv_search_zlibVersion=-lzlib1"]
 
     def configure(self):
         if self.buildTarget == "master":
