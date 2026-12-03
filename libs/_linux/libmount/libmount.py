@@ -7,12 +7,11 @@ from Utils import CraftHash
 
 class subinfo(info.infoclass):
     def setTargets(self):
-        for ver in ["2.37.4"]:
-            # same as provided by alma9
+        for ver in ["2.42.4"]:
             self.targets[ver] = f"https://www.kernel.org/pub/linux/utils/util-linux/v{ver[:4]}/util-linux-{ver}.tar.xz"
             self.targetInstSrc[ver] = f"util-linux-{ver}"
-        self.targetDigests["2.37.4"] = (["634e6916ad913366c3536b6468e7844769549b99a7b2bf80314de78ab5655b83"], CraftHash.HashAlgorithm.SHA256)
-        self.defaultTarget = "2.37.4"
+        self.targetDigests["2.42.4"] = (["fbd62a100ab7bb8746ba0661255c3c48185b1e9021507c624da01fbc696330ec"], CraftHash.HashAlgorithm.SHA256)
+        self.defaultTarget = "2.42.4"
 
     def setDependencies(self):
         self.buildDependencies["virtual/base"] = None
