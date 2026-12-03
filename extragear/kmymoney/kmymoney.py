@@ -40,8 +40,6 @@ class subinfo(info.infoclass):
         self.defaultTarget = "master"
 
     def setDependencies(self):
-        if CraftCore.compiler.platform.isWindows:
-            self.buildDependencies["dev-utils/subversion"] = None
         self.buildDependencies["libs/python"] = None
         self.buildDependencies["dev-utils/system-python3"] = None
         self.runtimeDependencies["kde/frameworks/tier1/karchive"] = None
