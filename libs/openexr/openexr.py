@@ -10,19 +10,19 @@ class subinfo(info.infoclass):
             self.options.dynamic.setDefault("buildTests", False)
 
     def setTargets(self):
-        for ver in ["3.2.1", "3.2.4"]:
+        for ver in ["3.2.1", "3.5.5"]:
             self.targets[ver] = f"https://github.com/AcademySoftwareFoundation/openexr/archive/refs/tags/v{ver}.tar.gz"
             self.targetInstSrc[ver] = f"openexr-{ver}"
         self.targetDigests["3.2.1"] = (["61e175aa2203399fb3c8c2288752fbea3c2637680d50b6e306ea5f8ffdd46a9b"], CraftHash.HashAlgorithm.SHA256)
-        self.targetDigests["3.2.4"] = (["81e6518f2c4656fdeaf18a018f135e96a96e7f66dbe1c1f05860dd94772176cc"], CraftHash.HashAlgorithm.SHA256)
+        self.targetDigests["3.5.5"] = (["c31d62f76cec06f738d4521f4062b51977e3cf6fb2644a1d505de3d291d78e2d"], CraftHash.HashAlgorithm.SHA256)
 
         self.description = "The OpenEXR project provides the specification and reference implementation of the EXR file format, the professional-grade image storage format of the motion picture industry."
-        self.patchLevel["3.2.4"] = 1
-        self.defaultTarget = "3.2.4"
+        self.defaultTarget = "3.5.5"
 
     def setDependencies(self):
         self.runtimeDependencies["libs/zlib"] = None
         self.runtimeDependencies["libs/imath"] = None
+        self.runtimeDependencies["libs/libzstd"] = None
         self.runtimeDependencies["virtual/base"] = None
 
 
