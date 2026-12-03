@@ -35,10 +35,10 @@ class subinfo(info.infoclass):
         self.svnTargets["master"] = "git://git.freedesktop.org/git/poppler/poppler"
 
         # always try to use latest libpoppler with all security fixes
-        ver = "26.07.0"
+        ver = "26.12.0"
         self.targets[ver] = f"https://invent.kde.org/mirrors/poppler/-/archive/poppler-{ver}/poppler-poppler-{ver}.tar.bz2"
         self.targetInstSrc[ver] = f"poppler-poppler-{ver}"
-        self.targetDigests[ver] = (["1486fafea69b41dda904ecd48f9b9d7afbf6594e45aca3bd09384e2d0f8e0f7d"], CraftHash.HashAlgorithm.SHA256)
+        self.targetDigests[ver] = (["cb4003fc0a9f906b822f88bb6c750f175efd6bc9cfe0ac7d2360019c6f17f79a"], CraftHash.HashAlgorithm.SHA256)
         self.defaultTarget = ver
 
     def setDependencies(self):
