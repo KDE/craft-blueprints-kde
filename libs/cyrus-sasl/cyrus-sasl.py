@@ -20,10 +20,10 @@ class subinfo(info.infoclass):
             self.targetInstSrc[ver] = f"cyrus-sasl-{ver}"
 
         # Backport https://github.com/cyrusimap/cyrus-sasl/pull/709 which is an error, not warning for us
-        self.patchToApply["2.1.28"] = [("266f0acf7f5e029afbb3e263437039e50cd6c262.patch", 1), ("CVE-2026-107161.patch", 1)]
+        self.patchToApply["2.1.28"] = [("266f0acf7f5e029afbb3e263437039e50cd6c262.patch", 1), ("CVE-2026-107161.patch", 1), ("cyrus-sasl-2.1.28-no-digest-md5.diff", 1)]
         self.targetDigests["2.1.28"] = (["7ccfc6abd01ed67c1a0924b353e526f1b766b21f42d4562ee635a8ebfc5bb38c"], CraftHash.HashAlgorithm.SHA256)
 
-        self.patchLevel["2.1.28"] = 4
+        self.patchLevel["2.1.28"] = 5
 
         self.defaultTarget = "2.1.28"
         self.webpage = "https://github.com/cyrusimap/cyrus-sasl"
@@ -47,6 +47,7 @@ if CraftCore.compiler.compiler.isGCCLike:
                 "--without-pwcheck",
                 "--without-authdaemond",
                 "--with-dblib=lmdb",
+                "--disable-digest",
             ]
             if CraftCore.compiler.compiler.isMinGW:
                 self.subinfo.options.configure.args += ["--without-saslauthd"]

@@ -1,0 +1,12 @@
+diff --git a/plugins/NTMakefile b/plugins/NTMakefile
+index 554e936..c6dd5d9 100755
+--- a/plugins/NTMakefile
++++ b/plugins/NTMakefile
+@@ -45,7 +45,6 @@ SQLITE_LIBS = "/libpath:$(SQLITE_LIBPATH3)" libsqlite3.lib
+ PLUGINS=saslANONYMOUS.dll \
+ 	saslPLAIN.dll \
+ 	saslCRAMMD5.dll \
+-	saslDIGESTMD5.dll \
+ 	saslLOGIN.dll \
+ 	saslSCRAM.dll \
+ 	$(PLUGINS_EXT) \
