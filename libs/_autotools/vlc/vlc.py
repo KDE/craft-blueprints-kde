@@ -32,11 +32,11 @@ from Utils import CraftHash
 
 class subinfo(info.infoclass):
     def setTargets(self):
-        for ver in ["3.0.21", "3.0.23"]:
+        for ver in ["3.0.21", "3.0.24"]:
             self.targets[ver] = f"http://get.videolan.org/vlc/{ver}/vlc-{ver}.tar.xz"
             self.targetInstSrc[ver] = f"vlc-{ver}"
         self.targetDigests["3.0.21"] = (["24dbbe1d7dfaeea0994d5def0bbde200177347136dbfe573f5b6a4cee25afbb0"], CraftHash.HashAlgorithm.SHA256)
-        self.targetDigests["3.0.23"] = (["e891cae6aa3ccda69bf94173d5105cbc55c7a7d9b1d21b9b21666e69eff3e7e0"], CraftHash.HashAlgorithm.SHA256)
+        self.targetDigests["3.0.24"] = (["e7cab503d1d7d5849b89d2cf0e1ee60d0ef6d012407791b644b9cfc0cc225fdf"], CraftHash.HashAlgorithm.SHA256)
         self.patchToApply["3.0.21"] = [
             (
                 "5574.diff",
@@ -48,7 +48,7 @@ class subinfo(info.infoclass):
             ),  # upstream MR to fix compilation with stricter compilers: https://code.videolan.org/videolan/vlc/-/merge_requests/6168; retrieved 2025-09-08
         ]
         self.description = "VLC is a free and open source cross-platform multimedia player and framework that plays most multimedia files as well as DVDs, Audio CDs, VCDs, and various streaming protocols."
-        self.defaultTarget = "3.0.23"
+        self.defaultTarget = "3.0.24"
 
     def setDependencies(self):
         self.buildDependencies["dev-utils/msys"] = None
