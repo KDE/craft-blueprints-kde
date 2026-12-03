@@ -211,22 +211,13 @@ class Package(MakeFilePackageBase):
         return True
 
     def postInstall(self):
-        BuildSystemBase.patchInstallPrefix(
-            self, [self.installDir() / "lib/pkgconfig/nspr.pc"], [os.path.dirname(self.installDir()) + "/work/nss-" + nss_ver + "/dist/Release"]
-        )
+        if not BuildSystemBase.patchInstallPrefix(
+            self,
+            [self.installDir() / "lib/pkgconfig/nspr.pc"],
+            [self.buildRoot() / f"work/nss-{nss_ver}/dist/Release", self.sourceDir() / "dist/Release"],
+        ):
+            return False
         if CraftCore.compiler.compiler.isMSVC:
-            # The nspr libs are created as libnspr4.lib so we need to adapt the pc file
-            nsprpc = self.installDir() / "lib/pkgconfig/nspr.pc"
-            with open(nsprpc, "rt") as f:
-                content = f.read()
-
-            content = content.replace("-lplc4", "-llibplc4")
-            content = content.replace("-lplds4", "-llibplds4")
-            content = content.replace("-lnspr4", "-llibnspr4")
-
-            with open(nsprpc, "wt") as f:
-                f.write(content)
-
             # Fix the .lib files names (i.e. foo.dll.lib instead of foo.lib)
             for f in os.listdir(self.installDir() / "lib"):
                 full_path = os.path.join(self.installDir() / "lib", f)
