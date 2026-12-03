@@ -8,8 +8,6 @@ from Package.CMakePackageBase import CMakePackageBase
 
 class subinfo(info.infoclass):
     def setTargets(self):
-        svnurl = "https://ebook-tools.svn.sourceforge.net/svnroot/ebook-tools/"
-        self.svnTargets["svnHEAD"] = svnurl + "trunk/ebook-tools"
         for ver in ["0.2.1", "0.2.2"]:
             self.targets[ver] = f"https://downloads.sourceforge.net/ebook-tools/ebook-tools-{ver}.tar.gz"
             self.targetInstSrc[ver] = "ebook-tools-" + ver
