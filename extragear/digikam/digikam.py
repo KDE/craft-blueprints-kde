@@ -47,7 +47,6 @@ class subinfo(info.infoclass):
 
         if CraftCore.compiler.platform.isWindows or CraftCore.compiler.platform.isMacOS:
             self.buildDependencies["dev-utils/subversion"] = None
-            self.buildDependencies["dev-utils/ruby"] = None
 
         self.runtimeDependencies["virtual/base"] = None
         self.buildDependencies["kde/frameworks/extra-cmake-modules"] = None
