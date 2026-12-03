@@ -10,14 +10,14 @@ class subinfo(info.infoclass):
         self.svnTargets["master"] = "https://github.com/libgit2/libgit2.git"
 
         # try to use latest stable libgit2
-        for ver in ["1.7.1"]:
+        for ver in ["1.9.7"]:
             self.targets[ver] = f"https://github.com/libgit2/libgit2/archive/v{ver}.tar.gz"
             self.archiveNames[ver] = f"libgit2-{ver}.tar.gz"
             self.targetInstSrc[ver] = f"libgit2-{ver}"
 
-        self.targetDigests["1.7.1"] = (["17d2b292f21be3892b704dddff29327b3564f96099a1c53b00edc23160c71327"], CraftHash.HashAlgorithm.SHA256)
+        self.targetDigests["1.9.7"] = (["1a4fbe7589e814777ae76b64734ad80f4ecad22cd33a22682a2aaea4ae5375e7"], CraftHash.HashAlgorithm.SHA256)
 
-        self.defaultTarget = "1.7.1"
+        self.defaultTarget = "1.9.7"
 
     def setDependencies(self):
         self.buildDependencies["dev-utils/pkgconf"] = None
