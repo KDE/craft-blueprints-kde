@@ -12,11 +12,11 @@ from Utils import CraftHash
 class subinfo(info.infoclass):
     def setTargets(self):
         self.svnTargets["master"] = "https://gitlab.freedesktop.org/gstreamer/gstreamer.git"
-        for ver in ["1.28.4"]:
+        for ver in ["1.28.9"]:
             self.targets[ver] = f"https://gstreamer.freedesktop.org/src/gstreamer/gstreamer-{ver}.tar.xz"
             self.targetInstSrc[ver] = f"gstreamer-{ver}"
-        self.targetDigests["1.28.4"] = (["f5adc7e8f448c10260b3b25aa101c9d540674c8d9a54c2b77a86d04f2b3b50dd"], CraftHash.HashAlgorithm.SHA256)
-        self.defaultTarget = "1.28.4"
+        self.targetDigests["1.28.9"] = (["6dbf744f583131a34845cc641e803843766a9ba80ce00378a9043fd6d8d5fb38"], CraftHash.HashAlgorithm.SHA256)
+        self.defaultTarget = "1.28.9"
 
     def setDependencies(self):
         self.buildDependencies["virtual/base"] = None
