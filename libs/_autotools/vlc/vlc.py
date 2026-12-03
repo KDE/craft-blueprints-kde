@@ -47,6 +47,7 @@ class subinfo(info.infoclass):
                 1,
             ),  # upstream MR to fix compilation with stricter compilers: https://code.videolan.org/videolan/vlc/-/merge_requests/6168; retrieved 2025-09-08
         ]
+        self.patchToApply["3.0.24"] = [("vlc-3.0.24-20261203.diff", 1)]
         self.description = "VLC is a free and open source cross-platform multimedia player and framework that plays most multimedia files as well as DVDs, Audio CDs, VCDs, and various streaming protocols."
         self.defaultTarget = "3.0.24"
 
