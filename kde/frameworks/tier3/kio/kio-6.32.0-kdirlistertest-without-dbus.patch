@@ -1,0 +1,23 @@
+Guard testUpdateSearchResultOnDeleteAndRename with WITH_QTDBUS like the other KDirNotify tests,
+kio only builds KDirNotify with D-Bus (Linux/BSD), so the test breaks the build on Windows and macOS.
+
+--- a/autotests/kdirlistertest.cpp
++++ b/autotests/kdirlistertest.cpp
+@@ -2194,6 +2194,7 @@
+ 
+ void KDirListerTest::testUpdateSearchResultOnDeleteAndRename()
+ {
++#ifdef WITH_QTDBUS
+     // A search result view follows a file that is deleted or renamed elsewhere.
+     const QString fileA = tempPath() + QStringLiteral("search_hit_a");
+     const QString fileB = tempPath() + QStringLiteral("search_hit_b");
+@@ -2240,6 +2241,9 @@
+     QCOMPARE(dirLister.items().count(), 1);
+     QVERIFY(!listsUrl(urlB));
+     QVERIFY(listsUrl(urlBRenamed));
++#else
++    QSKIP("Test requires D-Bus");
++#endif
+ }
+ 
+ #include "moc_kdirlistertest.cpp"
