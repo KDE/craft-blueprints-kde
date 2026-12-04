@@ -6,6 +6,8 @@ from CraftCore import CraftCore
 class subinfo(info.infoclass):
     def registerOptions(self):
         self.parent.package.categoryInfo.platforms = ~CraftCore.compiler.Platforms.Android
+        if CraftCore.compiler.platform.isWindows:
+            self.options.dynamic.setDefault("buildTests", False)
 
     def setTargets(self):
         self.versionInfo.setDefaultValues()
