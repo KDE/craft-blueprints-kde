@@ -48,7 +48,7 @@ class subinfo(info.infoclass):
             self.runtimeDependencies["libs/uuid"] = None
 
         if not CraftCore.compiler.platform.isAndroid:
-            self.runtimeDependencies["libs/lua"] = None
+            self.runtimeDependencies["libs/luajit"] = None
             self.runtimeDependencies["libs/libarchive"] = None
 
 
@@ -61,4 +61,4 @@ class Package(MesonPackageBase):
             # Using libarchive causes linker errors on Android, but we don't need it right now
             self.subinfo.options.configure.args += ["-Dlua=disabled", "-Ddefault_library=static", "-Dlibarchive=disabled", "-Dcplayer=false"]
         else:
-            self.subinfo.options.configure.args += ["-Dlua=enabled"]
+            self.subinfo.options.configure.args += ["-Dlua=luajit"]
