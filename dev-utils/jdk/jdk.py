@@ -25,7 +25,7 @@ class subinfo(info.infoclass):
         else:
             raise NotImplementedError()
 
-        for ver in ["25.0.4.1+1"]:
+        for ver in ["25.0.5.1+2"]:
             urlVer = parse.quote(ver)
             tarVer = ver.replace("+", "_")
             self.targetInstSrc[ver] = f"jdk-{ver}"
@@ -64,7 +64,7 @@ class subinfo(info.infoclass):
             else:
                 raise NotImplementedError()
             self.targetInstallPath[ver] = "dev-utils/jdk"
-            self.defaultTarget = "25.0.4.1+1"
+            self.defaultTarget = "25.0.5.1+2"
         self.description = "Java Runtime Environment"
 
 
