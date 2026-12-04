@@ -1,44 +1,20 @@
-diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
-index e3d58e9..79a1696 100644
 --- a/src/CMakeLists.txt
 +++ b/src/CMakeLists.txt
-@@ -52,20 +52,6 @@ configure_file(${CMAKE_CURRENT_SOURCE_DIR}/cmark_version.h.in
- include(GNUInstallDirs)
- include (GenerateExportHeader)
+@@ -51,16 +51,7 @@
+ # path for OSS Fuzz.
+ add_custom_target(cmark_static DEPENDS cmark)
  
--add_executable(${PROGRAM} ${PROGRAM_SOURCES})
--cmark_add_compile_options(${PROGRAM})
--set_target_properties(${PROGRAM} PROPERTIES
--  OUTPUT_NAME "cmark")
+-add_executable(cmark_exe
+-  main.c)
+-cmark_add_compile_options(cmark_exe)
+-set_target_properties(cmark_exe PROPERTIES
+-  OUTPUT_NAME "cmark"
+-  INSTALL_RPATH "${Base_rpath}")
+-target_link_libraries(cmark_exe PRIVATE
+-  cmark)
 -
--if (CMARK_STATIC)
--  target_link_libraries(${PROGRAM} ${STATICLIBRARY})
--  # Disable the PUBLIC declarations when compiling the executable:
--  set_target_properties(${PROGRAM} PROPERTIES
--    COMPILE_FLAGS -DCMARK_STATIC_DEFINE)
--elseif (CMARK_SHARED)
--  target_link_libraries(${PROGRAM} ${LIBRARY})
--endif()
--
- # -fvisibility=hidden
- set(CMAKE_C_VISIBILITY_PRESET hidden)
- set(CMAKE_VISIBILITY_INLINES_HIDDEN 1)
-@@ -121,17 +107,12 @@ if (CMARK_STATIC)
-   list(APPEND CMARK_INSTALL ${STATICLIBRARY})
- endif()
- 
--if (MSVC)
--  set_property(TARGET ${PROGRAM}
--    APPEND PROPERTY LINK_FLAGS /INCREMENTAL:NO)
--endif(MSVC)
--
- if(NOT MSVC OR CMAKE_HOST_SYSTEM_NAME STREQUAL Windows)
-   set(CMAKE_INSTALL_SYSTEM_RUNTIME_LIBS_NO_WARNINGS ON)
-   include(InstallRequiredSystemLibraries)
- endif()
- 
--install(TARGETS ${PROGRAM} ${CMARK_INSTALL}
-+install(TARGETS ${CMARK_INSTALL}
+-install(TARGETS cmark_exe cmark
++install(TARGETS cmark
    EXPORT cmark-targets
    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
