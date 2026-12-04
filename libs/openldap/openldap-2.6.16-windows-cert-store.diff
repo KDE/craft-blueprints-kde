@@ -1,0 +1,14 @@
+diff -Nru openldap-2.6.16.orig/libraries/libldap/tls_o.c openldap-2.6.16/libraries/libldap/tls_o.c
+--- openldap-2.6.16.orig/libraries/libldap/tls_o.c	2026-10-21 21:41:17.000000000 +0200
++++ openldap-2.6.16/libraries/libldap/tls_o.c	2026-12-04 11:02:45.861647634 +0100
+@@ -463,6 +463,10 @@
+ 			tlso_report_error( errmsg );
+ 			return -1;
+ 		}
++#ifdef _WIN32
++		SSL_CTX_load_verify_store( ctx, "org.openssl.winstore:" );
++		ERR_clear_error();
++#endif
+ 	} else {
+ 		X509 *cert = NULL;
+ 		if ( lo->ldo_tls_cacert.bv_val ) {
