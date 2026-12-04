@@ -45,4 +45,4 @@ class Package(AutoToolsPackageBase):
         super().__init__(**kwargs)
         self.subinfo.options.configure.autoreconf = False
         self.subinfo.options.configure.args += ["--disable-debuginfod", "--enable-install-elfh"]
-        self.subinfo.options.configure.ldflags += " -lintl"
+        self.subinfo.options.configure.ldflags += " -Wl,--no-as-needed -lintl"
