@@ -44,7 +44,10 @@ class subinfo(info.infoclass):
 
         self.targetDigests["8-6-8"] = (["5e9da63f535cee07bfbc6d9f12a657b1065911e473550dc74968025bc5a0e447"], CraftHash.HashAlgorithm.SHA256)
         self.targetDigests["8-6-11"] = (["3b49ef3316bda17c1e004f0ea1aa5ba8fb3292329e923e7043147f99739b3241"], CraftHash.HashAlgorithm.SHA256)
-        self.defaultTarget = "8-6-11"
+        self.targets["8-6-18"] = "https://downloads.sourceforge.net/project/tcl/Tcl/8.6.18/tcl8.6.18-src.tar.gz"
+        self.targetInstSrc["8-6-18"] = "tcl8.6.18"
+        self.targetDigests["8-6-18"] = (["14f9af32b1767ff718477a8f974ad03c34341097e6b43f4ce54644ee974e268e"], CraftHash.HashAlgorithm.SHA256)
+        self.defaultTarget = "8-6-18"
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
