@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import info
+import utils
 from CraftCore import CraftCore
 from Package.AutoToolsPackageBase import AutoToolsPackageBase
 from Package.MSBuildPackageBase import MSBuildPackageBase
@@ -27,6 +28,11 @@ if CraftCore.compiler.compiler.isMSVC:
         def __init__(self, **kwargs):
             super().__init__(**kwargs)
             self.subinfo.options.configure.projectFile = self.sourceDir() / "msvc/libusb.sln"
+
+        def install(self):
+            if not super().install(installHeaders=False):
+                return False
+            return utils.copyFile(self.sourceDir() / "libusb/libusb.h", self.installDir() / "include/libusb-1.0/libusb.h")
 
 else:
 
