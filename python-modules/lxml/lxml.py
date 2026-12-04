@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+import os
+
 import info
 from CraftCore import CraftCore
 from Package.PipPackageBase import PipPackageBase
@@ -9,6 +11,7 @@ class subinfo(info.infoclass):
         for ver in ["6.1.3"]:
             self.svnTargets[ver] = ""
         self.description = "Powerful and Pythonic XML processing library combining libxml2/libxslt with the ElementTree API."
+        self.patchLevel["6.1.3"] = 1
         self.defaultTarget = "6.1.3"
         self.releaseManagerId = 3914
 
@@ -35,7 +38,9 @@ class Package(PipPackageBase):
         self.allowPrebuildBinaries = CraftCore.compiler.compiler.isMSVC
 
         if not self.allowPrebuildBinaries:
+            craftInclude = CraftCore.standardDirs.craftRoot() / "include"
+            includeDirs = [craftInclude.as_posix(), (craftInclude / "libxml2").as_posix()]
             self.subinfo.options.configure.args += [
                 "--config-settings=--global-option=build_ext",
-                f"--config-settings=--global-option=--include-dirs={CraftCore.standardDirs.craftRoot()}/include/libxml2",
+                f"--config-settings=--global-option=--include-dirs={os.pathsep.join(includeDirs)}",
             ]
