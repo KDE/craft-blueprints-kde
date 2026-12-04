@@ -7,15 +7,14 @@ from Utils import CraftHash
 
 class subinfo(info.infoclass):
     def setTargets(self):
-        for ver in ["3.0.1"]:
+        for ver in ["3.0.2"]:
             self.targets[ver] = f"https://www.gnupg.org/ftp/gcrypt/libassuan/libassuan-{ver}.tar.bz2"
             self.targetInstSrc[ver] = f"libassuan-{ver}"
 
-        self.targetDigests["3.0.1"] = (["c8f0f42e6103dea4b1a6a483cb556654e97302c7465308f58363778f95f194b1"], CraftHash.HashAlgorithm.SHA256)
-        self.patchToApply["3.0.1"] = ("0001-Remove-an-declaration-for-an-unused-function.patch", 1)
+        self.targetDigests["3.0.2"] = (["d2931cdad266e633510f9970e1a2f346055e351bb19f9b78912475b8074c36f6"], CraftHash.HashAlgorithm.SHA256)
 
         self.description = "An IPC library used by some of the other GnuPG related packages"
-        self.defaultTarget = "3.0.1"
+        self.defaultTarget = "3.0.2"
 
     def setDependencies(self):
         self.buildDependencies["dev-utils/msys"] = None
