@@ -42,7 +42,8 @@ class subinfo(info.infoclass):
             self.targets[ver] = f"https://github.com/sqlcipher/sqlcipher/archive/v{ver}.zip"
             self.archiveNames[ver] = f"sqlcipher-{ver}.zip"
             self.targetInstSrc[ver] = f"sqlcipher-{ver}"
-            self.patchLevel[ver] = 1
+            self.patchLevel[ver] = 2
+        self.patchToApply["4.21.0"] = [("sqlcipher-4.21.0-tclconfig-stdin.patch", 1)]
 
         self.targetDigests["4.21.0"] = (["c0c968215b92915e00b6a6803e3d2aaa6b3f9c32c93f4cf7a545c4c4fddfe451"], CraftHash.HashAlgorithm.SHA256)
         self.defaultTarget = "4.21.0"
@@ -50,8 +51,6 @@ class subinfo(info.infoclass):
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
         self.runtimeDependencies["libs/openssl"] = None
-        if not CraftCore.compiler.platform.isAndroid:
-            self.runtimeDependencies["libs/tcl"] = None
         self.runtimeDependencies["libs/icu"] = None
         self.runtimeDependencies["libs/sqlite"] = None
         if CraftCore.compiler.compiler.isMinGW:
@@ -302,10 +301,8 @@ class PackageMSVC(MakeFilePackageBase):
                 "USE_ICU=1",
                 f'ICUINCDIR="{includeDir}"',
                 f'ICULIBDIR="{libDir}"',
-                f'TCLINCDIR="{includeDir}"',
-                f'TCLLIBDIR="{libDir}"',
                 f'LTLIBPATHS="/LIBPATH:{libDir}"',
-                'LTLIBS="libssl.lib libcrypto.lib tcl86.lib icuuc.lib icuin.lib"',
+                'LTLIBS="libssl.lib libcrypto.lib icuuc.lib icuin.lib"',
             ]
         )
         return utils.system(f"nmake -f Makefile.msc {macros}")
