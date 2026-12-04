@@ -8,11 +8,10 @@ from Package.PipPackageBase import PipPackageBase
 
 class subinfo(info.infoclass):
     def setTargets(self):
-        for ver in ["6.1.3"]:
+        for ver in ["6.2.1"]:
             self.svnTargets[ver] = ""
         self.description = "Powerful and Pythonic XML processing library combining libxml2/libxslt with the ElementTree API."
-        self.patchLevel["6.1.3"] = 1
-        self.defaultTarget = "6.1.3"
+        self.defaultTarget = "6.2.1"
         self.releaseManagerId = 3914
 
     def setDependencies(self):
