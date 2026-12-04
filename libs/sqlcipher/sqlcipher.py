@@ -38,14 +38,14 @@ from Utils import CraftHash
 
 class subinfo(info.infoclass):
     def setTargets(self):
-        for ver in ["4.16.0"]:
+        for ver in ["4.21.0"]:
             self.targets[ver] = f"https://github.com/sqlcipher/sqlcipher/archive/v{ver}.zip"
             self.archiveNames[ver] = f"sqlcipher-{ver}.zip"
             self.targetInstSrc[ver] = f"sqlcipher-{ver}"
             self.patchLevel[ver] = 1
 
-        self.targetDigests["4.16.0"] = (["9f51a0960cc3cebaea62ff2bfa2ec3ef502b1be808d562d89cb876a18ed09d9c"], CraftHash.HashAlgorithm.SHA256)
-        self.defaultTarget = "4.16.0"
+        self.targetDigests["4.21.0"] = (["c0c968215b92915e00b6a6803e3d2aaa6b3f9c32c93f4cf7a545c4c4fddfe451"], CraftHash.HashAlgorithm.SHA256)
+        self.defaultTarget = "4.21.0"
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
@@ -85,6 +85,8 @@ class PackageAutotools(AutoToolsPackageBase):
             f"CFLAGS={cFlags}",
             f"LDFLAGS={ldFlags}",
         ]
+        if not CraftCore.compiler.platform.isAndroid:
+            self.subinfo.options.configure.args += ["--disable-tcl"]
 
         if CraftCore.compiler.compiler.isMinGW:
             self.subinfo.options.make.supportsMultijob = False
