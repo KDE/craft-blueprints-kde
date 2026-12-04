@@ -23,6 +23,7 @@ class subinfo(info.infoclass):
             ("autotools_is_awesome.diff", 1),
         ]
         self.patchToApply["2.6.16"] = list(self.patchToApply["2.6.10"])
+        self.patchToApply["2.6.16"] += [("openldap-2.6.16-bundled-lmdb.diff", 1)]
         if CraftCore.compiler.platform.isWindows:
             self.patchToApply["2.6.16"] += [("openldap-2.6.16-20261204.diff", 1), ("openldap-2.6.16-windows-cert-store.diff", 1)]
 
@@ -39,7 +40,7 @@ class subinfo(info.infoclass):
 
         self.patchLevel["2.4.45"] = 1
         self.patchLevel["2.6.10"] = 1
-        self.patchLevel["2.6.16"] = 2
+        self.patchLevel["2.6.16"] = 3
         self.defaultTarget = "2.6.16"
 
     def setDependencies(self):

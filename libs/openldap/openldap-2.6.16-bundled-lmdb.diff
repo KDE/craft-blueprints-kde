@@ -1,0 +1,12 @@
+diff -Nru openldap-2.6.16.orig/servers/slapd/back-mdb/back-mdb.h openldap-2.6.16/servers/slapd/back-mdb/back-mdb.h
+--- openldap-2.6.16.orig/servers/slapd/back-mdb/back-mdb.h	2026-10-21 21:41:17.000000000 +0200
++++ openldap-2.6.16/servers/slapd/back-mdb/back-mdb.h	2026-12-04 11:55:14.742263425 +0100
+@@ -19,7 +19,7 @@
+ 
+ #include <portable.h>
+ #include "slap.h"
+-#include "lmdb.h"
++#include "../../../libraries/liblmdb/lmdb.h"
+ 
+ LDAP_BEGIN_DECL
+ 
