@@ -39,7 +39,7 @@ class subinfo(info.infoclass):
 
         self.patchToApply["6.30.0"] = [("c13ace9a9d0f2b0a2d5776f083cfdec62b6df756.patch", 1)]
         self.patchLevel["6.30.0"] = 1
-        self.patchToApply["6.32.0"] = [("kio-6.32.0-kdirlistertest-without-dbus.patch", 1)]
+        self.patchToApply["6.32.0"] = [("kio-6.32.0-kdirlistertest-without-dbus.patch", 1), ("kio-6.32.0-jobtest-mingw.patch", 1)]
 
 
 class Package(CraftPackageObject.get("kde/frameworks").pattern):
