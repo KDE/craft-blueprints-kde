@@ -33,13 +33,13 @@ if not CraftCore.compiler.compiler.isMSVC:
 
     class subinfo(info.infoclass):
         def setTargets(self):
-            for ver in ["2.0.1"]:
+            for ver in ["2.3.1"]:
                 self.targets[ver] = f"https://www.gnupg.org/ftp/gcrypt/gpgme/gpgme-{ver}.tar.bz2"
                 self.targetInstSrc[ver] = f"gpgme-{ver}"
 
-            self.targetDigests["2.0.1"] = (["821ab0695c842eab51752a81980c92b0410c7eadd04103f791d5d2a526784966"], CraftHash.HashAlgorithm.SHA256)
+            self.targetDigests["2.3.1"] = (["2bf94e0e677e5a8fc31f79dd323f91c5416b36fb851058bc1e8bce39f2642434"], CraftHash.HashAlgorithm.SHA256)
 
-            self.defaultTarget = "2.0.1"
+            self.defaultTarget = "2.3.1"
 
         def setDependencies(self):
             self.buildDependencies["dev-utils/msys"] = None
