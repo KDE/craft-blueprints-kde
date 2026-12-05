@@ -1,0 +1,14 @@
+Use the Win32 file mapping in FileIo::mmap on Windows, as FileIo::munmap already does,
+otherwise a sys/mman.h from mman-win32 in the include path selects ::mmap without linking libmman.
+
+--- a/src/basicio.cpp
++++ b/src/basicio.cpp
+@@ -237,7 +237,7 @@ byte* FileIo::mmap(bool isWriteable) {
+   if (p_->isWriteable_ && p_->switchMode(Impl::opWrite) != 0) {
+     throw Error(ErrorCode::kerFailedToMapFileForReadWrite, path(), strError());
+   }
+-#if __has_include(<sys/mman.h>)
++#if !defined _WIN32 && __has_include(<sys/mman.h>)
+   int prot = PROT_READ;
+   if (p_->isWriteable_) {
+     prot |= PROT_WRITE;

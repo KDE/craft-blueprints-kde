@@ -13,6 +13,7 @@ class subinfo(info.infoclass):
 
         self.targetDigests["0.27.5"] = (["1da1721f84809e4d37b3f106adb18b70b1b0441c860746ce6812bb3df184ed6c"], CraftHash.HashAlgorithm.SHA256)
         self.targetDigests["0.28.9"] = (["700b76b97695b2fab4ef8c79619c68ae57d09e0c130724791cafbd39e0eb4aef"], CraftHash.HashAlgorithm.SHA256)
+        self.patchToApply["0.28.9"] = [("exiv2-0.28.9-win32-mmap.patch", 1)]
 
         self.svnTargets["master"] = "https://github.com/Exiv2/exiv2.git"
 
