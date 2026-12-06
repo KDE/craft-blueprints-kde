@@ -1,4 +1,5 @@
 import info
+from CraftCore import CraftCore
 from Package.CMakePackageBase import CMakePackageBase
 from Utils import CraftHash
 
@@ -15,12 +16,14 @@ class subinfo(info.infoclass):
         self.targetInstSrc["2.6"] = "leo_sutic-bigsh0t-d973312f2c1f"
         self.patchToApply["2.6"] = [("cmake-install-plugins-2.6.diff", 1)]
         self.patchToApply["2.6"] += [("fix-mingw-include.diff", 1)]
-        self.patchLevel["2.6"] = 1
+        self.patchLevel["2.6"] = 2
 
         self.defaultTarget = "2.6"
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
+        if CraftCore.compiler.platform.isMacOS:
+            self.runtimeDependencies["libs/llvm"] = None
 
 
 class Package(CMakePackageBase):
