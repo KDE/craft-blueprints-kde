@@ -55,7 +55,7 @@ diff --git a/src/context.cpp b/src/context.cpp
 index bdcfabed..85601557 100644
 --- a/src/context.cpp
 +++ b/src/context.cpp
-@@ -782,9 +782,12 @@ Error Context::startPasswd(const Key &key)
+@@ -792,9 +792,12 @@ Error Context::startPasswd(const Key &key)
      return Error(d->lasterr = gpgme_op_passwd_start(d->ctx, key.impl(), 0U));
  }
  
@@ -71,7 +71,7 @@ index bdcfabed..85601557 100644
  
  Error Context::edit(const Key &key, std::unique_ptr<EditInteractor> func, Data &data)
  {
-@@ -843,7 +846,11 @@ Error Context::startCardEditing(const Key &key, std::unique_ptr<EditInteractor>
+@@ -853,7 +856,11 @@ Error Context::startCardEditing(const Key &key, std::unique_ptr<EditInteractor>
                                dp ? dp->data : nullptr));
  }
  
