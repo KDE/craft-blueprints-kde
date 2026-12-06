@@ -68,6 +68,7 @@ class subinfo(info.infoclass):
         self.patchLevel["16.0.1"] = 2
         self.patchLevel["18.1.2"] = 2
         self.patchLevel["18.1.8"] = 1
+        self.patchLevel["23.1.7"] = 1
 
         self.description = "The LLVM Project is a collection of modular and reusable compiler and toolchain technologies. Despite its name, LLVM has little to do with traditional virtual machines."
         self.webpage = "http://llvm.org/"
@@ -111,6 +112,12 @@ class Package(CMakePackageBase):
             # we use kshimgen on Windows
             "-DLLVM_USE_SYMLINKS=ON",
         ]
+        # allow openMP on MacOS
+        if CraftCore.compiler.platform.isMacOS:
+            self.subinfo.options.configure.args += [
+                "-DLLVM_ENABLE_RUNTIMES=openmp",
+            ]
+
         # allow gcc < 5
         self.subinfo.options.configure.args += ["-DLLVM_TEMPORARILY_ALLOW_OLD_TOOLCHAIN=ON"]
 
