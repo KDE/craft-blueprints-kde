@@ -115,7 +115,7 @@ class Package(CMakePackageBase):
         # allow openMP on MacOS
         if CraftCore.compiler.platform.isMacOS:
             self.subinfo.options.configure.args += [
-                "-DLLVM_ENABLE_RUNTIMES=openmp",
+                "-DLLVM_ENABLE_RUNTIMES=compiler-rt;openmp",
             ]
 
         # allow gcc < 5
