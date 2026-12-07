@@ -1,4 +1,5 @@
 import info
+from CraftCore import CraftCore
 from Package.CMakePackageBase import CMakePackageBase
 from Utils import CraftHash
 
@@ -21,6 +22,8 @@ class subinfo(info.infoclass):
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
+        if CraftCore.compiler.platform.isMacOS:
+            self.runtimeDependencies["libs/llvm"] = None
 
 
 class Package(CMakePackageBase):

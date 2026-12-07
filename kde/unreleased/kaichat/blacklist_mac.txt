@@ -1,1 +1,7 @@
 .*PlugIns/kf5/org\.kde\.kwindowsystem\.platforms.*
+bin/.*\.py
+bin/.*-config
+bin/qt-cmake.*
+bin/qt-configure-module
+bin/(autopoint|c_rehash|cairo-trace|gdbus-codegen|gettextize|gettext\.sh|glib-genmarshal|glib-gettextize|glib-mkenums|gtester-report|po-fetch|spit)
+bin/(xz(diff|grep|less|more)|zstd(grep|less))
