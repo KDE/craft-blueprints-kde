@@ -5,7 +5,7 @@ from Utils import CraftHash
 
 class subinfo(info.infoclass):
     def setTargets(self):
-        for ver in ["1.2.0", "1.3.0", "1.4.3", "1.5.3", "1.5.4"]:
+        for ver in ["1.2.0", "1.3.0", "1.4.3", "1.5.3", "1.5.4", "1.5.5"]:
             self.targets[ver] = f"https://code.videolan.org/videolan/dav1d/-/archive/{ver}/dav1d-{ver}.tar.bz2"
             self.targetInstSrc[ver] = f"dav1d-{ver}"
         self.targetDigests["1.2.0"] = (["05cedc43127e00a86c68b8a49a5f68e2dc22b9baa10b1e12a5e3bc5b37876a6b"], CraftHash.HashAlgorithm.SHA256)
@@ -13,8 +13,9 @@ class subinfo(info.infoclass):
         self.targetDigests["1.4.3"] = (["2a7e68a17b22d1c060d31a7af84c8e033a145fca1d63ef36d57f0f39eb4dd0df"], CraftHash.HashAlgorithm.SHA256)
         self.targetDigests["1.5.3"] = (["e099f53253f6c247580c554d53a13f1040638f2066edc3c740e4c2f15174ce22"], CraftHash.HashAlgorithm.SHA256)
         self.targetDigests["1.5.4"] = (["2abfb0c89212e6e4733a54e0ae509ec00a5b845a6360946f918806e14aedb011"], CraftHash.HashAlgorithm.SHA256)
+        self.targetDigests["1.5.5"] = (["afc5378daba30eafd11d7b4f0ec863270d7b175f38393a2e1e0ff76f3a45c8b9"], CraftHash.HashAlgorithm.SHA256)
         self.description = "dav1d is the fastest AV1 decoder on all platforms"
-        self.defaultTarget = "1.5.4"
+        self.defaultTarget = "1.5.5"
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
