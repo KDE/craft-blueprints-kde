@@ -203,6 +203,9 @@ class Package(AutoToolsPackageBase):
             self.subinfo.options.configure.args += ["--enable-vaapi", "--enable-vdpau"]
 
     def configure(self):
+        if CraftCore.compiler.compiler.isMSVC:
+            # ffmpeg >= 9 treats link.exe's LNK4044 warning for -L as a failed link test, LIB already contains the craft root
+            self.shell.environment["LDFLAGS"] = " ".join(flag for flag in self.shell.environment["LDFLAGS"].split() if not flag.startswith("-L"))
         with utils.ScopedEnv(self._ffmpegEnv()):
             return super().configure()
 
