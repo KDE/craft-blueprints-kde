@@ -39,6 +39,7 @@ class subinfo(info.infoclass):
         self.targets[ver] = f"https://invent.kde.org/mirrors/poppler/-/archive/poppler-{ver}/poppler-poppler-{ver}.tar.bz2"
         self.targetInstSrc[ver] = f"poppler-poppler-{ver}"
         self.targetDigests[ver] = (["cb4003fc0a9f906b822f88bb6c750f175efd6bc9cfe0ac7d2360019c6f17f79a"], CraftHash.HashAlgorithm.SHA256)
+        self.patchToApply[ver] = [("poppler-26.12.0-20261208.diff", 1)]
         self.defaultTarget = ver
 
     def setDependencies(self):
