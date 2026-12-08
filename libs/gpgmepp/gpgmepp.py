@@ -6,6 +6,8 @@ from Utils import CraftHash
 
 class subinfo(info.infoclass):
     def setTargets(self):
+        self.webpage = "https://gnupg.org/software/gpgme/"
+        self.releaseManagerId = 378536
         for ver in ["2.2.0"]:
             self.targets[ver] = f"https://gnupg.org/ftp/gcrypt/gpgmepp/gpgmepp-{ver}.tar.xz"
             self.targetInstSrc[ver] = f"gpgmepp-{ver}"
@@ -21,7 +23,7 @@ class subinfo(info.infoclass):
     def setDependencies(self):
         self.runtimeDependencies["libs/assuan2"] = None
         self.runtimeDependencies["libs/gpg-error"] = None
-        self.runtimeDependencies["libs/gpgme/gpgme"] = None
+        self.runtimeDependencies["libs/gpgme"] = None
         self.runtimeDependencies["virtual/base"] = None
         self.runtimeDependencies["libs/gnupg"] = None
 
