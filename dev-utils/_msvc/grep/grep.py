@@ -1,11 +1,13 @@
 import info
 import utils
 from Package.BinaryPackageBase import BinaryPackageBase
+from VersionInfo import VersionInfo
 
 
 class subinfo(info.infoclass):
     def setTargets(self):
-        self.addCachedBuild("https://files.kde.org/craft/prebuilt/packages/26.10", packageName="dev-utils/_autotools/grep", targetInstallPath="dev-utils")
+        version = VersionInfo(subinfo=self, fileName=self.parent.package.blueprintRoot / "libs/_msvc/version.ini").defaultTarget()
+        self.addCachedBuild(f"https://files.kde.org/craft/prebuilt/packages/{version}", packageName="dev-utils/_autotools/grep", targetInstallPath="dev-utils")
 
     def setDependencies(self):
         self.buildDependencies["virtual/base"] = None
