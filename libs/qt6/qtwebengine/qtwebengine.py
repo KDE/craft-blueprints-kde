@@ -65,6 +65,8 @@ class subinfo(info.infoclass):
             self.patchToApply[ver] += [("qtwebengine-6.11.2-20261019.diff", 1)]
         # https://code.videolan.org/videolan/dav1d/-/commit/a34e0685
         self.patchToApply["6.140.0"] += [("qtwebengine-6.140.0-20261208.diff", 1)]
+        # https://chromium.googlesource.com/chromium/src/+/24ba0573aba5
+        self.patchToApply["6.140.0"] += [("chromium-24ba0573aba5.diff", 1)]
 
         self.patchLevel["6.6.1"] = 1
         self.patchLevel["6.8.1"] = 1

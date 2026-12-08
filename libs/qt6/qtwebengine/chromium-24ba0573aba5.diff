@@ -1,0 +1,46 @@
+diff -Nrub src.orig/src/3rdparty/chromium/components/autofill/core/browser/metrics/quality_metrics.cc src/src/3rdparty/chromium/components/autofill/core/browser/metrics/quality_metrics.cc
+--- src.orig/src/3rdparty/chromium/components/autofill/core/browser/metrics/quality_metrics.cc	2026-12-08 22:26:18.697324942 +0100
++++ src/src/3rdparty/chromium/components/autofill/core/browser/metrics/quality_metrics.cc	2026-12-08 22:26:18.710789803 +0100
+@@ -77,8 +77,9 @@
+                         base::TimeTicks interaction_time,
+                         base::TimeTicks submission_time) {
+   size_t num_detected_field_types =
+-      std::ranges::count_if(form, &FieldHasMeaningfulPossibleFieldTypes,
+-                            &std::unique_ptr<AutofillField>::operator*);
++      std::ranges::count_if(form, [](const auto& field) {
++        return FieldHasMeaningfulPossibleFieldTypes(*field);
++      });
+   bool form_has_autofilled_fields = std::ranges::any_of(
+       form, [](const auto& field) { return field->is_autofilled(); });
+   bool has_observed_one_time_code_field =
+diff -Nrub src.orig/src/3rdparty/chromium/content/browser/cookie_store/cookie_store_manager.cc src/src/3rdparty/chromium/content/browser/cookie_store/cookie_store_manager.cc
+--- src.orig/src/3rdparty/chromium/content/browser/cookie_store/cookie_store_manager.cc	2026-12-08 22:26:18.682325122 +0100
++++ src/src/3rdparty/chromium/content/browser/cookie_store/cookie_store_manager.cc	2026-12-08 22:26:18.710747995 +0100
+@@ -231,9 +231,10 @@
+     auto new_subscription = std::make_unique<CookieChangeSubscription>(
+         std::move(mojo_subscription), service_worker_registration->id());
+ 
+-    auto existing_subscription_it = std::ranges::find(
+-        subscriptions, *new_subscription,
+-        &std::unique_ptr<CookieChangeSubscription>::operator*);
++    auto existing_subscription_it = std::ranges::find_if(
++        subscriptions, [&new_subscription](const auto& sub) {
++          return *sub == *new_subscription;
++        });
+     if (existing_subscription_it == subscriptions.end())
+       subscriptions.push_back(std::move(new_subscription));
+   }
+@@ -329,9 +330,10 @@
+   }
+ 
+   for (auto& subscription : all_subscriptions) {
+-    auto target_subscription_it = std::ranges::find(
+-        target_subscriptions, *subscription,
+-        &std::unique_ptr<CookieChangeSubscription>::operator*);
++    auto target_subscription_it = std::ranges::find_if(
++        target_subscriptions,
++        [&subscription](const auto& sub) { return *sub == *subscription; });
++
+     if (target_subscription_it == target_subscriptions.end()) {
+       // The subscription is not marked for deletion.
+       live_subscriptions.push_back(std::move(subscription));
