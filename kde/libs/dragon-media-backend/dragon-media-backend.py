@@ -18,6 +18,7 @@ class subinfo(info.infoclass):
             self.targetInstSrc[ver] = f"dragon-media-backend-{ver}"
 
         self.targetDigests["0.90.1"] = (["accec83b29d0a55cf4f70de1bc32b3d7d876fe76c033fda94a376e9181c2d9a3"], CraftHash.HashAlgorithm.SHA256)
+        self.patchToApply["0.90.1"] = [("dragon-media-backend-0.90.1-20261208.diff", 1)]
         self.defaultTarget = "0.90.1"
 
     def setDependencies(self):

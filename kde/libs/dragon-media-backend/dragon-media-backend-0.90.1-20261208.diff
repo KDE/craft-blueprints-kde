@@ -1,0 +1,30 @@
+diff --git a/src/threadname.h b/src/threadname.h
+index ef5508b..6f3a01b 100644
+--- a/src/threadname.h
++++ b/src/threadname.h
+@@ -33,4 +33,25 @@ inline void set(std::string_view name)
+     pthread_setname_np(pthread_self(), std::string(name).c_str());
+ }
+ }
++
++#elif defined(__APPLE__)
++#include <pthread.h>
++#include <string>
++
++namespace ThreadName
++{
++inline void set(std::string_view name)
++{
++    pthread_setname_np(std::string(name).c_str());
++}
++}
++
++#else
++
++namespace ThreadName
++{
++inline void set(std::string_view)
++{
++}
++}
+ #endif
