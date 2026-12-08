@@ -42,8 +42,8 @@ class subinfo(info.infoclass):
             self.targets[ver] = f"https://github.com/sqlcipher/sqlcipher/archive/v{ver}.zip"
             self.archiveNames[ver] = f"sqlcipher-{ver}.zip"
             self.targetInstSrc[ver] = f"sqlcipher-{ver}"
-            self.patchLevel[ver] = 2
-        self.patchToApply["4.21.0"] = [("sqlcipher-4.21.0-tclconfig-stdin.patch", 1)]
+            self.patchLevel[ver] = 3
+        self.patchToApply["4.21.0"] = [("sqlcipher-4.21.0-tclconfig-stdin.patch", 1), ("sqlcipher-4.21.0-darwin-dll-basename.patch", 1)]
 
         self.targetDigests["4.21.0"] = (["c0c968215b92915e00b6a6803e3d2aaa6b3f9c32c93f4cf7a545c4c4fddfe451"], CraftHash.HashAlgorithm.SHA256)
         self.defaultTarget = "4.21.0"
@@ -60,6 +60,7 @@ class subinfo(info.infoclass):
 class PackageAutotools(AutoToolsPackageBase):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
+        self.subinfo.options.qmerge.allowOverwrite = False
         craftRoot = OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())
 
         cFlags = (
@@ -81,6 +82,7 @@ class PackageAutotools(AutoToolsPackageBase):
         self.subinfo.options.configure.args += [
             "--with-tempstore=yes",
             "--dll-basename=libsqlcipher",
+            f"--includedir={craftRoot}/include/sqlcipher",
             f"CFLAGS={cFlags}",
             f"LDFLAGS={ldFlags}",
         ]
@@ -88,6 +90,7 @@ class PackageAutotools(AutoToolsPackageBase):
             self.subinfo.options.configure.args += ["--disable-tcl"]
 
         if CraftCore.compiler.compiler.isMinGW:
+            self.subinfo.options.configure.args += ["--out-implib=libsqlcipher"]
             self.subinfo.options.make.supportsMultijob = False
 
         if CraftCore.compiler.platform.isAndroid:
@@ -211,38 +214,22 @@ class PackageAutotools(AutoToolsPackageBase):
 
         return isConfigured
 
-    def postInstall(self):
+    def install(self):
+        if not super().install():
+            return False
         installDir = self.installDir()
         exeSuffix = ".exe" if CraftCore.compiler.compiler.isMinGW else ""
         shellSrc = installDir / f"bin/sqlite3{exeSuffix}"
         if shellSrc.exists():
-            utils.rmtree(installDir / f"bin/sqlcipher{exeSuffix}")
             utils.moveFile(shellSrc, installDir / f"bin/sqlcipher{exeSuffix}")
 
         staticLib = installDir / "lib/libsqlite3.a"
         if staticLib.exists():
-            utils.rmtree(installDir / "lib/libsqlcipher.a")
             utils.moveFile(staticLib, installDir / "lib/libsqlcipher.a")
 
-        if CraftCore.compiler.compiler.isMinGW:
-            libDir = installDir / "lib"
-            dllImportLib = libDir / "libsqlcipher.dll.a"
-            staticLibSqlCipher = libDir / "libsqlcipher.a"
-
-            oldDllImport = libDir / "libsqlite3.dll.a"
-            if oldDllImport.exists():
-                utils.moveFile(oldDllImport, dllImportLib)
-
-            if dllImportLib.exists() and not staticLibSqlCipher.exists():
-                utils.copyFile(dllImportLib, staticLibSqlCipher)
-
-        includeDir = installDir / "include"
-        if (includeDir / "sqlite3.h").exists():
-            utils.createDir(includeDir / "sqlcipher")
-            for header in ("sqlite3.h", "sqlite3ext.h"):
-                headerFile = includeDir / header
-                if headerFile.exists():
-                    utils.moveFile(headerFile, includeDir / "sqlcipher" / header)
+        manPage = installDir / "share/man/man1/sqlite3.1"
+        if manPage.exists():
+            utils.moveFile(manPage, manPage.with_name("sqlcipher.1"))
 
         pkgConfigDir = installDir / "lib/pkgconfig"
         sqlitePc = pkgConfigDir / "sqlite3.pc"
@@ -252,18 +239,16 @@ class PackageAutotools(AutoToolsPackageBase):
                 content = f.read()
             content = content.replace("Name: SQLite", "Name: SQLCipher")
             content = content.replace("-lsqlite3", "-lsqlcipher")
-            content = content.replace("Cflags: -I${includedir}", "Cflags: -I${includedir}/sqlcipher")
-            utils.rmtree(sqlitePc)
+            utils.deleteFile(sqlitePc)
             with open(sqlcipherPc, "wt") as f:
                 f.write(content)
-
-        cmakes = [sqlcipherPc] if sqlcipherPc.exists() else []
-        return self.patchInstallPrefix(cmakes, OsUtils.toMSysPath(self.subinfo.buildPrefix)[:-1], OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())[:-1])
+        return True
 
 
 class PackageMSVC(MakeFilePackageBase):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
+        self.subinfo.options.qmerge.allowOverwrite = False
 
     def configure(self):
         self.enterSourceDir()
@@ -295,6 +280,10 @@ class PackageMSVC(MakeFilePackageBase):
             [
                 f'OPTS="{opts}"',
                 "CODEC_TYPE=CODEC_TYPE_SQLCIPHER",
+                "SQLITE3DLL=libsqlcipher.dll",
+                "SQLITE3LIB=libsqlcipher.lib",
+                "SQLITE3EXE=sqlcipher.exe",
+                "SQLITE3EXEPDB=/pdb:sqlcipher.pdb",
                 "USE_CRT_DLL=1",
                 "USE_DEF=1",
                 "TCLSH=jimsh0.exe",
@@ -308,6 +297,8 @@ class PackageMSVC(MakeFilePackageBase):
         return utils.system(f"nmake -f Makefile.msc {macros}")
 
     def install(self):
+        if not self.cleanImage():
+            return False
         instDir = self.installDir()
         srcDir = self.sourceDir()
 
@@ -315,13 +306,13 @@ class PackageMSVC(MakeFilePackageBase):
         utils.createDir(instDir / "lib")
         utils.createDir(instDir / "include/sqlcipher")
 
-        if (srcDir / "sqlite3.exe").exists():
-            utils.copyFile(srcDir / "sqlite3.exe", instDir / "bin/sqlcipher.exe")
-        if (srcDir / "sqlite3.dll").exists():
-            utils.copyFile(srcDir / "sqlite3.dll", instDir / "bin/libsqlcipher.dll")
-        if (srcDir / "sqlite3.lib").exists():
-            utils.copyFile(srcDir / "sqlite3.lib", instDir / "lib/libsqlcipher.lib")
-            utils.copyFile(srcDir / "sqlite3.lib", instDir / "lib/sqlcipher.lib")
+        if not (
+            utils.copyFile(srcDir / "sqlcipher.exe", instDir / "bin/sqlcipher.exe")
+            and utils.copyFile(srcDir / "libsqlcipher.dll", instDir / "bin/libsqlcipher.dll")
+            and utils.copyFile(srcDir / "libsqlcipher.lib", instDir / "lib/libsqlcipher.lib")
+            and utils.copyFile(srcDir / "libsqlcipher.lib", instDir / "lib/sqlcipher.lib")
+        ):
+            return False
 
         for h in ("sqlite3.h", "sqlite3ext.h"):
             if (srcDir / h).exists():
@@ -333,24 +324,22 @@ class PackageMSVC(MakeFilePackageBase):
         pkgConfigFile = pkgConfigDir / "sqlcipher.pc"
         utils.createDir(pkgConfigDir)
 
-        pcIn = srcDir / "sqlite3.pc.in"
-        if pcIn.exists():
-            utils.copyFile(pcIn, pkgConfigFile)
-            with open(pkgConfigFile, "rt") as f:
-                content = f.read()
-            craftRootUnix = OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())
-            content = content.replace(r"@prefix@", craftRootUnix)
-            content = content.replace(r"@exec_prefix@", r"${prefix}/bin")
-            content = content.replace(r"@libdir@", r"${prefix}/lib")
-            content = content.replace(r"@includedir@", r"${prefix}/include")
-            content = content.replace(r"@PACKAGE_VERSION@", self.version)
-            content = content.replace("Name: SQLite", "Name: SQLCipher")
-            content = content.replace("-lsqlite3", "-lsqlcipher")
-            content = content.replace("-I${includedir}", "-I${includedir}/sqlcipher")
-
-            with open(pkgConfigFile, "wt") as f:
-                f.write(content)
-
+        with open(srcDir / "sqlite3.pc.in", "rt") as f:
+            content = f.read()
+        with open(srcDir / "VERSION", "rt") as f:
+            sqliteVersion = f.read().strip()
+        values = {
+            "prefix": OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot()),
+            "exec_prefix": "${prefix}",
+            "libdir": "${prefix}/lib",
+            "includedir": "${prefix}/include/sqlcipher",
+            "PACKAGE_VERSION": sqliteVersion,
+        }
+        content = re.sub(r"@(\w+)@", lambda m: values.get(m.group(1), ""), content)
+        content = content.replace("Name: SQLite", "Name: SQLCipher")
+        content = content.replace("-lsqlite3", "-lsqlcipher")
+        with open(pkgConfigFile, "wt") as f:
+            f.write(content)
         return True
 
 
