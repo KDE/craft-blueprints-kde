@@ -14,7 +14,7 @@ class subinfo(info.infoclass):
         self.svnTargets["master"] = "https://github.com/ccache/ccache.git"
         self.targetInstallPath["master"] = "dev-utils"
 
-        for ver in ["4.6", "4.9", "4.12.1", "4.14", "4.14.1"]:
+        for ver in ["4.6", "4.9", "4.12.1", "4.14", "4.14.1", "4.14.4"]:
             self.targets[ver] = f"https://github.com/ccache/ccache/releases/download/v{ver}/ccache-{ver}.tar.gz"
             self.targetInstSrc[ver] = f"ccache-{ver}"
             self.targetInstallPath[ver] = "dev-utils"
@@ -23,10 +23,11 @@ class subinfo(info.infoclass):
         self.targetDigests["4.12.1"] = (["a3da50ab0fb0d42f60c17d1450312e6ace9b681f6221cb77c8a09a845f9d760c"], CraftHash.HashAlgorithm.SHA256)
         self.targetDigests["4.14"] = (["fca63f36a83fb2f4b3cc4c01b2c7a1cd6e3629e7f7bd1e01a2eb8810f947c5ab"], CraftHash.HashAlgorithm.SHA256)
         self.targetDigests["4.14.1"] = (["dfd2b9e446b2cf68e83e21b25317d8f868de6f1b246c7e99e04d07f4e1b0b97e"], CraftHash.HashAlgorithm.SHA256)
+        self.targetDigests["4.14.4"] = (["8363eae5113ba3d11671fc71ef12f80bcd4c7fa68b5caf9a3ac184f8b9c03da1"], CraftHash.HashAlgorithm.SHA256)
 
         self.webpage = "https://ccache.dev/"
         self.releaseManagerId = 257
-        self.defaultTarget = "4.14.1"
+        self.defaultTarget = "4.14.4"
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
