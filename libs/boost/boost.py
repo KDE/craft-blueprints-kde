@@ -55,12 +55,12 @@ class Package(CMakePackageBase):
             "thread",
             "uuid",
         ]
-        enablePython = not CraftCore.compiler.platform.isAndroid
+        enablePython = CraftCore.compiler.platform.isAndroid.inverted
         if enablePython:
             libs.append("python")
         self.subinfo.options.configure.args += [
             f"-DBOOST_INCLUDE_LIBRARIES={';'.join(libs)}",
-            f"-DBOOST_ENABLE_PYTHON={'ON' if enablePython else 'OFF'}",
+            f"-DBOOST_ENABLE_PYTHON={enablePython.asOnOff}",
             "-DCMAKE_CXX_STANDARD=17",
         ]
 
