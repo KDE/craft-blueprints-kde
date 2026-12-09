@@ -50,22 +50,20 @@ class subinfo(info.infoclass):
         self.runtimeDependencies["libs/libzip"] = None
         self.runtimeDependencies["libs/liblz4"] = None
         # netcdf installation is broken for MSVC atm
-        if not CraftCore.compiler.compiler.isMSVC and not CraftCore.compiler.platform.isMacOS:
+        if not CraftCore.compiler.compiler.isMSVC:
             self.runtimeDependencies["libs/netcdf"] = None
-        if not CraftCore.compiler.platform.isMacOS:
-            self.runtimeDependencies["libs/hdf5"] = None
-            self.runtimeDependencies["libs/orcus"] = None
-            self.runtimeDependencies["libs/cfitsio"] = None
-            self.runtimeDependencies["libs/libfftw"] = None
+        self.runtimeDependencies["libs/hdf5"] = None
+        self.runtimeDependencies["libs/orcus"] = None
+        self.runtimeDependencies["libs/cfitsio"] = None
+        self.runtimeDependencies["libs/libfftw"] = None
 
         if CraftCore.compiler.platform.isMacOS:
             self.runtimeDependencies["libs/expat"] = None
             self.runtimeDependencies["libs/webp"] = None
 
         self.runtimeDependencies["kde/applications/cantor"] = None
-        if not CraftCore.compiler.platform.isMacOS:
-            self.runtimeDependencies["libs/qt6/qtserialport"] = None
-            self.runtimeDependencies["libs/qt6/qtmqtt"] = None
+        self.runtimeDependencies["libs/qt6/qtserialport"] = None
+        self.runtimeDependencies["libs/qt6/qtmqtt"] = None
         self.runtimeDependencies["kde/frameworks/tier1/breeze-icons"] = None
         self.runtimeDependencies["kde/frameworks/tier1/karchive"] = None
         self.runtimeDependencies["kde/frameworks/tier1/kconfig"] = None
@@ -76,10 +74,9 @@ class subinfo(info.infoclass):
         self.runtimeDependencies["kde/frameworks/tier2/kcrash"] = None
         self.runtimeDependencies["kde/frameworks/tier3/kiconthemes"] = None
         self.runtimeDependencies["kde/plasma/breeze"] = None
-        if not CraftCore.compiler.platform.isMacOS:
-            self.runtimeDependencies["qt-libs/poppler"] = None
-            self.runtimeDependencies["libs/matio"] = None
-            self.runtimeDependencies["libs/discount"] = None
+        self.runtimeDependencies["qt-libs/poppler"] = None
+        self.runtimeDependencies["libs/matio"] = None
+        self.runtimeDependencies["libs/discount"] = None
         if CraftCore.compiler.platform.isWindows:
             self.runtimeDependencies["libs/qt6/qtwebsockets"] = None
         # required on macOS currently
