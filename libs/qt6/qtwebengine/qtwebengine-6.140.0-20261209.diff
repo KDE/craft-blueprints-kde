@@ -1,0 +1,21 @@
+diff -Nrub src.orig/src/3rdparty/chromium/content/browser/file_system_access/file_system_access_manager_impl.h src/src/3rdparty/chromium/content/browser/file_system_access/file_system_access_manager_impl.h
+--- src.orig/src/3rdparty/chromium/content/browser/file_system_access/file_system_access_manager_impl.h	2026-12-09 09:28:14.165429446 +0100
++++ src/src/3rdparty/chromium/content/browser/file_system_access/file_system_access_manager_impl.h	2026-12-09 09:28:14.176776561 +0100
+@@ -448,15 +448,8 @@
+       ArgsMinusCallback&&... args) {
+     // Wrap the passed in callback in one that posts a task back to the
+     // current sequence.
+-    auto wrapped_callback = base::BindRepeating(
+-        [](scoped_refptr<base::SequencedTaskRunner> runner,
+-           const base::RepeatingCallback<void(CallbackArgs...)>& callback,
+-           CallbackArgs... args) {
+-          runner->PostTask(
+-              FROM_HERE,
+-              base::BindOnce(callback, std::forward<CallbackArgs>(args)...));
+-        },
+-        base::SequencedTaskRunner::GetCurrentDefault(), std::move(callback));
++    auto wrapped_callback =
++        base::BindPostTaskToCurrentDefault(std::move(callback));
+ 
+     // And then post a task to the sequence bound operation runner to run the
+     // provided method with the provided arguments (and the wrapped callback).
