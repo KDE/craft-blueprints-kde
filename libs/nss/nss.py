@@ -91,88 +91,13 @@ class Package(MakeFilePackageBase):
         if CraftCore.compiler.platform.isAndroid:
             # Otherwise gyp isn't found
             self._shell.environment["PATH"] += ":~/.local/bin/"
-            if CraftCore.compiler.architecture.isX86_64:
-                buildArgs += ["--target=x64", "-DOS=android"]
-            else:
-                buildArgs += ["--target=" + CraftCore.compiler.architecture.androidArchitecture, "-DOS=android"]
-
-            # Inspired by craft's own AutoToolsBuildSystem.py
-            if CraftCore.compiler.architecture.isArm32:
-                androidtarget = "arm-linux-androideabi"
-            elif CraftCore.compiler.architecture.isArm64:
-                androidtarget = "aarch64-linux-android"
-            elif CraftCore.compiler.architecture.isX86_32:
-                androidtarget = "i686-linux-android"
-            else:
-                androidtarget = f"{CraftCore.compiler.architecture.androidArchitecture}-linux-android"
-
-            ndkDir = os.environ.get("ANDROID_NDK")
-            toolchainDir = ndkDir + "/toolchains/llvm/prebuilt/" + os.environ.get("ANDROID_NDK_HOST")
-            # We need the version so we can call the proper clang compiler
-            ndkPlatformVersion = os.environ.get("ANDROID_NDK_PLATFORM").replace("android-", "")
-
-            nsprsh = self.sourceDir() / "nss/coreconf/nspr.sh"
-            with open(nsprsh, "rt") as f:
-                content = f.read()
-            # Tell nspr where the ndk, toolchain and platform are
-            newParams = (
-                "--target="
-                + androidtarget
-                + " --with-android-ndk="
-                + ndkDir
-                + " --with-android-toolchain="
-                + toolchainDir
-                + " --with-android-platform="
-                + toolchainDir
-                + "/sysroot"
-            )
-            if CraftCore.compiler.architecture.isX86_64:
-                newParams += " --enable-64bit"
-            content = content.replace('extra_params=(--prefix="$dist_dir"/$target)', f'extra_params=(--prefix="$dist_dir"/$target {newParams})')
-            with open(nsprsh, "wt") as f:
-                f.write(content)
-
-            nsprconf = self.sourceDir() / "nspr/configure"
-            with open(nsprconf, "rt") as f:
-                content = f.read()
-            # Accept stuff like aarch64-unknown-linux-android, arm-unknown-linux-androideabi, etc.
-            content = content.replace("-linux*-android*)", "-*linux*-android*)")
-            content = content.replace("-linux*-android*|", "-*linux*-android*|")
-            if CraftCore.compiler.architecture.isArm32:
-                # For some reason the armv7 compilers have a different name than stuff like ar or ranlib so we need to do a different replacement here ...
-                # Call the proper clang, gcc is no longer supported
-                content = content.replace(
-                    'CC="$android_toolchain"/bin/"$android_tool_prefix"-gcc',
-                    'CC="$android_toolchain"/bin/armv7a-linux-androideabi' + ndkPlatformVersion + "-clang",
-                )
-                content = content.replace(
-                    'CXX="$android_toolchain"/bin/"$android_tool_prefix"-g++',
-                    'CXX="$android_toolchain"/bin/armv7a-linux-androideabi' + ndkPlatformVersion + "-clang++",
-                )
-            else:
-                # Call the proper clang, gcc is no longer supported
-                content = content.replace(
-                    'CC="$android_toolchain"/bin/"$android_tool_prefix"-gcc',
-                    'CC="$android_toolchain"/bin/"$android_tool_prefix"' + ndkPlatformVersion + "-clang",
-                )
-                content = content.replace(
-                    'CXX="$android_toolchain"/bin/"$android_tool_prefix"-g++',
-                    'CXX="$android_toolchain"/bin/"$android_tool_prefix"' + ndkPlatformVersion + "-clang++",
-                )
-            # Remove useless toolchain mangling
-            content = content.replace('android_tool_prefix="i686-android-linux"', ":")
-
-            # Adapt to NDK >= r25 having no GCC binutils anymore
-            content = content.replace('AR="$android_toolchain"/bin/"$android_tool_prefix"-ar', 'AR="$android_toolchain"/bin/llvm-ar')
-            content = content.replace('RANLIB="$android_toolchain"/bin/"$android_tool_prefix"-ranlib', 'RANLIB="$android_toolchain"/bin/llvm-ranlib')
-            content = content.replace('STRIP="$android_toolchain"/bin/"$android_tool_prefix"-strip', 'STRIP="$android_toolchain"/bin/llvm-strip')
-
-            # No cpp tool
-            content = content.replace('CPP="$android_toolchain"/bin/"$android_tool_prefix"-cpp', "CPP=")
-            # Remove -mandroid in CFLAGS/CXXFLAGS/LDFLAGS
-            content = content.replace('FLAGS="-mandroid ', 'FLAGS="')
-            with open(nsprconf, "wt") as f:
-                f.write(content)
+            nssArch = {"x86": "ia32", "x86_64": "x64", "arm": "arm", "arm64": "arm64"}[CraftCore.compiler.architecture.androidArchitecture]
+            buildArgs += [
+                "--target-os=android",
+                f"--target={nssArch}",
+                f"--android-ndk={os.environ['ANDROID_NDK']}",
+                f"--android-api={os.environ['ANDROID_NDK_PLATFORM'].replace('android-', '')}",
+            ]
 
         build = Arguments([self.sourceDir() / "nss/build.sh"])
         return self._shell.execute(self.buildDir(), build, buildArgs)
