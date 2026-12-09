@@ -36,12 +36,33 @@ class Package(CMakePackageBase):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         # https://github.com/boostorg/cmake
-        self.subinfo.options.configure.args += [
-            "-DBOOST_INCLUDE_LIBRARIES=atomic;chrono;circular_buffer;date_time;filesystem;interprocess;iostreams;locale;program_options;python;random;regex;safe_numerics;serialization;signals2;system;thread;uuid",
-            "-DCMAKE_CXX_STANDARD=17"
+        libs = [
+            "atomic",
+            "chrono",
+            "circular_buffer",
+            "date_time",
+            "filesystem",
+            "interprocess",
+            "iostreams",
+            "locale",
+            "program_options",
+            "random",
+            "regex",
+            "safe_numerics",
+            "serialization",
+            "signals2",
+            "system",
+            "thread",
+            "uuid",
         ]
-        if not CraftCore.compiler.platform.isAndroid:
-            self.subinfo.options.configure.args += ["-DBOOST_ENABLE_PYTHON=ON"]
+        enablePython = not CraftCore.compiler.platform.isAndroid
+        if enablePython:
+            libs.append("python")
+        self.subinfo.options.configure.args += [
+            f"-DBOOST_INCLUDE_LIBRARIES={';'.join(libs)}",
+            f"-DBOOST_ENABLE_PYTHON={'ON' if enablePython else 'OFF'}",
+            "-DCMAKE_CXX_STANDARD=17",
+        ]
 
         if CraftCore.compiler.platform.isWindows:
             cxx_flags = ["-D_WIN32_WINNT=0x0A00", "-DWINVER=0x0A00", "-D_WIN32_IE=0x0A00"]
