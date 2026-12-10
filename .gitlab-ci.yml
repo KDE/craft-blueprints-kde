@@ -218,6 +218,17 @@ build-package-windows_qt6_x86_64:
     paths:
       - ".logs/"
 
+build-package-windows_qt6_msvc2026:
+  extends: .build-package-windows_qt6
+  image: s3.kde.org/ci-vm-images/windows-msvc2026-qt612
+  variables:
+    KDECI_CRAFT_PLATFORM: windows-msvc2026_64-cl
+  artifacts:
+    expire_in: 3 days
+    when: always
+    paths:
+      - ".logs/"
+
 build-package-windows_qt6_mingw64:
   extends: .build-package-windows_qt6
   variables:

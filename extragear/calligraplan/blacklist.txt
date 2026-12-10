@@ -16,12 +16,6 @@ share\\xml\\.*
 share\\locale\\.*
 man\\.*
 
-# don't ship any data potential created by running the app in situ before packaging
-data\\ib.*
-data\\mysql\\.*
-data\\performance\_schema\\.*
-data\\test\\.*
-
 # cmake stuff
 share\\apps\\cmake\\.*
 

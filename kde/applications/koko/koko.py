@@ -50,7 +50,6 @@ class Package(CraftPackageObject.get("kde").pattern):
     def createPackage(self):
         self.defines["executable"] = r"bin\koko.exe"
         self.addExecutableFilter(r"(bin|libexec)/(?!(koko|update-mime-database)).*")
-        self.ignoredPackages.append("binary/mysql")
         if not CraftCore.compiler.platform.isLinux:
             self.ignoredPackages.append("libs/dbus")
         return super().createPackage()

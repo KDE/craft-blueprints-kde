@@ -34,5 +34,4 @@ class Package(CraftPackageObject.get("kde").pattern):
         self.blacklist_file.append(self.blueprintDir() / "blacklist.txt")
         self.defines["executable"] = r"bin\kontrast.exe"
         self.addExecutableFilter(r"(bin|libexec)/(?!(kontrast|update-mime-database)).*")
-        self.ignoredPackages.append("binary/mysql")
         self.ignoredPackages.append("libs/dbus")

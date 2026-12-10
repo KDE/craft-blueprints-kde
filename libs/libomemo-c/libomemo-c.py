@@ -8,6 +8,7 @@ from Utils import CraftHash
 class subinfo(info.infoclass):
     def registerOptions(self):
         self.options.dynamic.setDefault("buildStatic", CraftCore.compiler.platform.isWindows)
+        self.options.dynamic.setDefault("buildTests", False)
 
     def setDependencies(self):
         self.buildDependencies["libs/libprotobuf-c"] = None

@@ -43,12 +43,6 @@ class subinfo(info.infoclass):
         self.description = "Professional Photo Management with the Power of Open Source"
 
     def setDependencies(self):
-        # For i18n extraction
-
-        if CraftCore.compiler.platform.isWindows or CraftCore.compiler.platform.isMacOS:
-            self.buildDependencies["dev-utils/subversion"] = None
-            self.buildDependencies["dev-utils/ruby"] = None
-
         self.runtimeDependencies["virtual/base"] = None
         self.buildDependencies["kde/frameworks/extra-cmake-modules"] = None
         self.buildDependencies["dev-utils/flexbison"] = None
@@ -133,10 +127,6 @@ class subinfo(info.infoclass):
         # Marble application will be removed at packaging stage.
 
         self.runtimeDependencies["kde/applications/marble"] = None
-
-        # To support Mysql database
-
-        self.runtimeDependencies["binary/mysql"] = None
 
 
 class Package(CMakePackageBase):

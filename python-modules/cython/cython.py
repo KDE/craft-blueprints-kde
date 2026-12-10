@@ -5,10 +5,10 @@ from Package.PipPackageBase import PipPackageBase
 
 class subinfo(info.infoclass):
     def setTargets(self):
-        for ver in ["3.3.0"]:
+        for ver in ["3.3.2"]:
             self.svnTargets[ver] = ""
         self.description = "The Cython compiler for writing C extensions in the Python language."
-        self.defaultTarget = "3.3.0"
+        self.defaultTarget = "3.3.2"
         self.releaseManagerId = 36699
 
     def setDependencies(self):

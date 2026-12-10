@@ -1,22 +1,18 @@
 import info
-from CraftCore import CraftCore
 from Package.CMakePackageBase import CMakePackageBase
 from Utils import CraftHash
 
 
 class subinfo(info.infoclass):
     def setTargets(self):
-        for ver in ["5.2.1"]:
+        for ver in ["6.1.3"]:
             self.targets[ver] = f"https://downloads.sourceforge.net/sourceforge/giflib/giflib-{ver}.tar.gz"
             self.targetInstSrc[ver] = "giflib-" + ver
-        self.targetDigests["5.2.1"] = (["31da5562f44c5f15d63340a09a4fd62b48c45620cd302f77a6d9acf0077879bd"], CraftHash.HashAlgorithm.SHA256)
-        # patches are from https://github.com/microsoft/vcpkg/tree/master/ports/giflib
-        self.patchToApply["5.2.1"] = [("disable-GifDrawBoxedText8x8-win32.patch", 1), ("msvc-guard-unistd-h.patch", 1), ("giflib-5.2.1-20211120.diff", 1)]
-        if CraftCore.compiler.compiler.isMSVC:
-            self.patchToApply["5.2.1"] += [("fix-compile-error.patch", 1)]
+        self.targetDigests["6.1.3"] = (["b65b66b99f0424b93525f987386f22fc5efb9da2bfc92ad4a532249aaffbab0e"], CraftHash.HashAlgorithm.SHA256)
+        self.patchToApply["6.1.3"] = [("giflib-6.1.3-20261203.diff", 1)]
 
         self.description = "GIF file manipulation library (utilities and docs)"
-        self.defaultTarget = "5.2.1"
+        self.defaultTarget = "6.1.3"
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None

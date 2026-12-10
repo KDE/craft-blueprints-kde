@@ -81,7 +81,6 @@ class Package(CMakePackageBase):
         if CraftCore.compiler.platform.isMacOS:
             self.blacklist_file.append(self.blueprintDir() / "blacklist_mac.txt")
 
-        self.ignoredPackages.append("binary/mysql")
         if not CraftCore.compiler.platform.isLinux:
             self.ignoredPackages.append("libs/dbus")
 

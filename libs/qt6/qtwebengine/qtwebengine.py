@@ -5,6 +5,7 @@ import utils
 from Blueprints.CraftPackageObject import BlueprintException, CraftPackageObject
 from Blueprints.CraftVersion import CraftVersion
 from CraftCore import CraftCore
+from Utils import CraftHash
 from Utils.CraftShortPath import CraftShortPath
 
 
@@ -16,6 +17,12 @@ class subinfo(info.infoclass):
 
     def setTargets(self):
         self.versionInfo.setDefaultValues()
+
+        for ver in ["6.140.0"]:
+            majorMinor = ver.rsplit(".", 1)[0]
+            self.targets[ver] = f"https://download.qt.io/official_releases/qtwebengine/{majorMinor}/{ver}/src/qtwebengine-everywhere-src-{ver}.tar.xz"
+            self.targetInstSrc[ver] = f"qtwebengine-everywhere-src-{ver}"
+        self.targetDigests["6.140.0"] = (["82352854a1d01dfe6abeefaf023554e4722c1d7df48ba3ce0078f6c0a9c7e1a3"], CraftHash.HashAlgorithm.SHA256)
 
         for ver in self.targets.keys():
             self.patchToApply[ver] = []
@@ -50,17 +57,22 @@ class subinfo(info.infoclass):
         # https://bugreports.qt.io/browse/QTBUG-128907
         self.patchToApply["6.8.0"] += [("bfeea6231dfacb37de3ca5ee2e0167c71b540b90.patch", 1)]
         if CraftCore.compiler.platform.isLinux:
-            for ver in ["6.10.1", "6.10.2", "6.11.1", "6.11.2", "6.11.3", "6.12.0-beta1"]:
+            for ver in ["6.10.1", "6.10.2", "6.11.1", "6.11.2", "6.11.3", "6.12.0-beta1", "6.140.0"]:
                 # https://qt-project.atlassian.net/browse/QTBUG-146971
                 self.patchToApply[ver] += [("qtwebengine-6.10.1-20251209.diff", 1)]
 
-        self.patchToApply["6.11.2"] += [("qtwebengine-6.11.2-20261019.diff", 1)]
+        for ver in ["6.11.2", "6.140.0"]:
+            self.patchToApply[ver] += [("qtwebengine-6.11.2-20261019.diff", 1)]
+        # https://code.videolan.org/videolan/dav1d/-/commit/a34e0685
+        self.patchToApply["6.140.0"] += [("qtwebengine-6.140.0-20261208.diff", 1)]
+        # https://chromium.googlesource.com/chromium/src/+/24ba0573aba5
+        self.patchToApply["6.140.0"] += [("chromium-24ba0573aba5.diff", 1)]
 
         self.patchLevel["6.6.1"] = 1
         self.patchLevel["6.8.1"] = 1
 
         # qtwebengine hast a creative new release cycle, so the version is not always the same as qtbase
-        self.defaultTarget = "6.11.2"
+        self.defaultTarget = "6.140.0"
 
     def setDependencies(self):
         self.buildDependencies["dev-utils/gperf"] = None
@@ -136,12 +148,15 @@ class Package(CraftPackageObject.get("libs/qt6").pattern):
         else:
             self.subinfo.options.configure.args += ["-DQT_FEATURE_webengine_system_icu=OFF"]
 
-        if CraftCore.compiler.compiler.isMSVC and CraftVersion(self.buildTarget) < CraftVersion("6.7.0"):
+        if CraftCore.compiler.compiler.isMSVC:
+            # full paths, CMake would drop its cache when configure runs again with a bare name
+            clangCl = (CraftCore.standardDirs.craftRoot() / "bin/clang-cl.exe").as_posix()
+            lldLink = (CraftCore.standardDirs.craftRoot() / "bin/lld-link.exe").as_posix()
             self.subinfo.options.configure.args += [
-                "-DCMAKE_CXX_COMPILER=clang-cl",
-                "-DCMAKE_C_COMPILER=clang-cl",
-                "-DCMAKE_C_LINK_EXECUTABLE=lld-link",
-                "-DCMAKE_CXX_LINK_EXECUTABLE=lld-link",
+                f"-DCMAKE_CXX_COMPILER={clangCl}",
+                f"-DCMAKE_C_COMPILER={clangCl}",
+                f"-DCMAKE_C_LINK_EXECUTABLE={lldLink}",
+                f"-DCMAKE_CXX_LINK_EXECUTABLE={lldLink}",
             ]
 
         if (
@@ -174,7 +189,8 @@ class Package(CraftPackageObject.get("libs/qt6").pattern):
                 for x in [
                     # shims in here might use relative paths to dev-utils
                     CraftShortPath(CraftCore.standardDirs.craftRoot() / "dev-utils").shortPath / "bin",
-                    CraftShortPath(CraftCore.standardDirs.craftRoot() / "bin").shortPath,
+                    # clang-cl looks for its headers in ../lib, relative to the path it was started from
+                    CraftShortPath(CraftCore.standardDirs.craftRoot()).shortPath / "bin",
                     os.environ["PATH"],
                 ]
             )

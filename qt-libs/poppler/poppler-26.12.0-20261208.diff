@@ -1,0 +1,28 @@
+https://gitlab.freedesktop.org/poppler/poppler/-/merge_requests/2470
+
+diff --git a/poppler/Object.cc b/poppler/Object.cc
+index cf36ca5c7f83f018a1d215d486751d82d9f5aff4..7c48e9bbf005f1f40c27c4536996b65cfc1d8258 100644
+--- a/poppler/Object.cc
++++ b/poppler/Object.cc
+@@ -40,6 +40,8 @@
+ 
+ static const char *objTypeNames[numObjTypes] = { "boolean", "integer", "real", "string", "name", "null", "array", "dictionary", "stream", "ref", "cmd", "error", "eof", "none", "integer64", "hexString", "dead" };
+ 
++Object::Object(std::unique_ptr<Array> arrayA) : type { objArray }, data { std::shared_ptr<Array>(std::move(arrayA)) } { }
++
+ Object Object::copy() const
+ {
+     CHECK_NOT_DEAD;
+diff --git a/poppler/Object.h b/poppler/Object.h
+index c3700343344ec84c6c86714be5464854586ac5b7..f771495dac017e2264f754834a61a8f1459ad726 100644
+--- a/poppler/Object.h
++++ b/poppler/Object.h
+@@ -148,7 +148,7 @@ public:
+ 
+     explicit Object(long long int64gA) : type { objInt64 }, data { int64gA } { }
+ 
+-    explicit Object(std::unique_ptr<Array> arrayA) : type { objArray }, data { std::shared_ptr<Array>(std::move(arrayA)) } { }
++    explicit Object(std::unique_ptr<Array> arrayA);
+ 
+     explicit Object(std::unique_ptr<Dict> &&dictA) : type { objDict }, data { std::shared_ptr<Dict>(std::move(dictA)) } { }
+ 

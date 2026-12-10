@@ -10,7 +10,7 @@ class subinfo(info.infoclass):
         self.parent.package.categoryInfo.platforms = CraftCore.compiler.Platforms.Linux
 
     def setTargets(self):
-        for ver in ["0.181", "0.185", "0.188"]:
+        for ver in ["0.181", "0.185", "0.188", "0.196"]:
             self.targets[ver] = f"https://sourceware.org/elfutils/ftp/{ver}/elfutils-{ver}.tar.bz2"
             self.targetInstSrc[ver] = "elfutils-" + ver
             self.patchLevel[ver] = 0
@@ -24,10 +24,11 @@ class subinfo(info.infoclass):
             CraftHash.HashAlgorithm.SHA512,
         )
         self.targetDigests["0.188"] = (["fb8b0e8d0802005b9a309c60c1d8de32dd2951b56f0c3a3cb56d21ce01595dff"], CraftHash.HashAlgorithm.SHA256)
+        self.targetDigests["0.196"] = (["fd5cc6b77ad6773cac93cb3f415f9318ac3b3455eecf801f6b4a742c4f6c7209"], CraftHash.HashAlgorithm.SHA256)
 
         self.description = "elfutils is a collection of utilities and libraries to read, create and modify ELF binary files, find and handle DWARF debug data, symbols, thread state and stacktraces for processes and core files on GNU/Linux."
         self.patchLevel["0.188"] = 1
-        self.defaultTarget = "0.188"
+        self.defaultTarget = "0.196"
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
@@ -45,4 +46,4 @@ class Package(AutoToolsPackageBase):
         super().__init__(**kwargs)
         self.subinfo.options.configure.autoreconf = False
         self.subinfo.options.configure.args += ["--disable-debuginfod", "--enable-install-elfh"]
-        self.subinfo.options.configure.ldflags += " -lintl"
+        self.subinfo.options.configure.ldflags += " -Wl,--no-as-needed -lintl"

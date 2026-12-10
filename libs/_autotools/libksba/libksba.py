@@ -29,13 +29,13 @@ from Utils import CraftHash
 
 class subinfo(info.infoclass):
     def setTargets(self):
-        for ver in ["1.6.7"]:
+        for ver in ["1.9.1"]:
             self.targets[ver] = f"https://www.gnupg.org/ftp/gcrypt/libksba/libksba-{ver}.tar.bz2"
             self.targetInstSrc[ver] = f"libksba-{ver}"
 
-        self.targetDigests["1.6.7"] = (["cf72510b8ebb4eb6693eef765749d83677a03c79291a311040a5bfd79baab763"], CraftHash.HashAlgorithm.SHA256)
+        self.targetDigests["1.9.1"] = (["9afdd398b4a076735e1e7fd29c7f6e7670b6c382aee2d3a55aa937b283f43e5b"], CraftHash.HashAlgorithm.SHA256)
 
-        self.defaultTarget = "1.6.7"
+        self.defaultTarget = "1.9.1"
 
     def setDependencies(self):
         self.buildDependencies["dev-utils/msys"] = None

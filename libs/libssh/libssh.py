@@ -30,14 +30,14 @@ class subinfo(info.infoclass):
     def setTargets(self):
         self.svnTargets["master"] = "git://git.libssh.org/projects/libssh.git"
 
-        for ver in ["0.9.5", "0.11.3"]:
+        for ver in ["0.9.5", "0.11.5"]:
             major, minor, patch = ver.split(".")
             self.targets[ver] = f"https://www.libssh.org/files/{major}.{minor}/libssh-{ver}.tar.xz"
             self.targetInstSrc[ver] = f"libssh-{ver}"
         self.targetDigests["0.9.5"] = (["acffef2da98e761fc1fd9c4fddde0f3af60ab44c4f5af05cd1b2d60a3fa08718"], CraftHash.HashAlgorithm.SHA256)
-        self.targetDigests["0.11.3"] = (["7d8a1361bb094ec3f511964e78a5a4dba689b5986e112afabe4f4d0d6c6125c3"], CraftHash.HashAlgorithm.SHA256)
+        self.targetDigests["0.11.5"] = (["6898ba9dd836d618b71dc7a4bb786a502c173cef5cafbf20fe5e0567ba4ea30c"], CraftHash.HashAlgorithm.SHA256)
         self.patchToApply["0.9.5"] = [("fix-clang15.patch", 1)]
-        self.defaultTarget = "0.11.3"
+        self.defaultTarget = "0.11.5"
 
         self.releaseManagerId = 1729
         self.description = "a working SSH implementation by the mean of a library"

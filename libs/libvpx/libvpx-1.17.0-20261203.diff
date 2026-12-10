@@ -1,0 +1,11 @@
+diff -Nrub libvpx-1.17.0.orig/build/make/Makefile libvpx-1.17.0/build/make/Makefile
+--- libvpx-1.17.0.orig/build/make/Makefile	2026-12-03 14:43:57.083598147 +0100
++++ libvpx-1.17.0/build/make/Makefile	2026-12-03 14:43:57.116146267 +0100
+@@ -351,6 +351,7 @@
+ 	$(qexec)$$(LD) -dynamiclib $$(LDFLAGS) \
+ 	    -exported_symbols_list $$(EXPORTS_FILE) \
+         -Wl,-headerpad_max_install_names,-compatibility_version,1.0,-current_version,$$(VERSION_MAJOR) \
++        -Wl,-install_name,@rpath/$$(notdir $$@) \
+         -o $$@ \
+         $$(filter %.o,$$^) $$(extralibs)
+ endef

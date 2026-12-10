@@ -33,7 +33,6 @@ class Package(CraftPackageObject.get("kde").pattern):
         super().__init__(**kwargs)
         self.defines["executable"] = r"bin\ktrip.exe"
         self.addExecutableFilter(r"(bin|libexec)/(?!(ktrip|update-mime-database)).*")
-        self.ignoredPackages.append("binary/mysql")
         self.ignoredPackages.append("libs/dbus")
         self.defines["icon"] = self.buildDir() / "src/ktrip.ico"
         self.defines["icon_png"] = self.sourceDir() / "src" / "150-org.kde.ktrip.png"

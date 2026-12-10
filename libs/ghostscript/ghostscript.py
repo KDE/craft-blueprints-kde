@@ -29,7 +29,7 @@ class subinfo(info.infoclass):
         self.releaseManagerId = 1157
 
         self.svnTargets["master"] = "git://git.ghostscript.com/ghostpdl.git"
-        for ver in ["10.08.0"]:
+        for ver in ["10.08.1"]:
             ver2 = ver.replace(".", "")
             self.targets[ver] = f"https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs{ver2}/ghostscript-{ver}.tar.xz"
             self.targetInstSrc[ver] = f"ghostscript-{ver}"
@@ -37,8 +37,10 @@ class subinfo(info.infoclass):
                 [f"https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs{ver2}/SHA512SUMS"],
                 CraftHash.HashAlgorithm.SHA512,
             )
+        if CraftCore.compiler.compiler.isMSVC:
+            self.patchToApply["10.08.1"] = [("0001-Work-around-MSVC-19.52-internal-compiler-error-in-gdevtsep.patch", 1)]
 
-        self.defaultTarget = "10.08.0"
+        self.defaultTarget = "10.08.1"
 
 
 class PackageMSVC(CMakePackageBase):
@@ -58,8 +60,7 @@ class PackageMSVC(CMakePackageBase):
         # because of where we are, rc /should/ be in the path, so we'll just use that.
         if CraftCore.compiler.compiler.isMSVC:
             extraArgs.append("RCOMP=rc.exe")
-        utils.system(["nmake", "-f", "psi\\msvc.mak"] + extraArgs)
-        return True
+        return utils.system(["nmake", "-f", "psi\\msvc.mak"] + extraArgs)
 
     def install(self):
         src = self.sourceDir()

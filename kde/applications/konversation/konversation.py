@@ -45,6 +45,4 @@ class Package(CMakePackageBase):
         self.defines["executable"] = "bin\\konversation.exe"
         self.defines["icon"] = self.blueprintDir() / "konversation.ico"
 
-        self.ignoredPackages.append("binary/mysql")
-
         return super().createPackage()

@@ -11,6 +11,7 @@ class subinfo(info.infoclass):
     def setTargets(self):
         self.versionInfo.setDefaultValues()
         self.patchToApply["6.11.1"] = [("qtopenapi-6.11.1-20260914.diff", 1)]
+        self.patchToApply["6.12.1"] = [("qtopenapi-6.12.1-20261202.diff", 1)]
 
     def setDependencies(self):
         self.runtimeDependencies["libs/qt6/qtbase"] = None

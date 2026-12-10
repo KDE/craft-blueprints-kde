@@ -52,6 +52,5 @@ class Package(CMakePackageBase):
         # self.defines["icon"] = os.path.join(self.blueprintDir(), "kexi.ico")
         # TODO:  find a way to extend the default script
         # self.scriptname = os.path.join(self.blueprintDir(), "NullsoftInstaller.nsi")
-        # self.ignoredPackages.append("binary/mysql")
 
         return super().createPackage()

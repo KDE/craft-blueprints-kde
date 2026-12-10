@@ -14,7 +14,7 @@ class subinfo(info.infoclass):
         )
 
     def setTargets(self):
-        for ver in ["16.15.1", "22.14.0"]:
+        for ver in ["16.15.1", "22.14.0", "22.23.5"]:
             if CraftCore.compiler.platform.isWindows:
                 self.targets[ver] = f"https://nodejs.org/dist/v{ver}/node-v{ver}-win-x64.zip"
                 self.targetInstSrc[ver] = f"node-v{ver}-win-x64"
@@ -38,7 +38,7 @@ class subinfo(info.infoclass):
         self.patchLevel["16.15.1"] = 1
 
         self.releaseManagerId = 8251
-        self.defaultTarget = "22.14.0"
+        self.defaultTarget = "22.23.5"
 
 
 class Package(BinaryPackageBase):

@@ -64,7 +64,6 @@ class Package(CraftPackageObject.get("kde").pattern):
         self.defines["file_types"] = [".chessament"]
 
         self.addExecutableFilter(r"(bin|libexec)/(?!(chessament|bbpPairings|update-mime-database|snoretoast)).*")
-        self.ignoredPackages.append("binary/mysql")
 
         if not CraftCore.compiler.platform.isLinux:
             self.ignoredPackages.append("libs/dbus")

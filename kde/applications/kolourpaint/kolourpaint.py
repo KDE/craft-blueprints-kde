@@ -33,5 +33,4 @@ class Package(CraftPackageObject.get("kde").pattern):
         self.defines["icon"] = self.blueprintDir() / "kolourpaint.ico"
         self.addExecutableFilter(r"bin/(?!(kolourpaint|kioworker|update-mime-database)).*")
 
-        self.ignoredPackages.append("binary/mysql")
         return super().createPackage()

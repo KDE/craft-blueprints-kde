@@ -1,0 +1,11 @@
+--- a/autosetup/proj.tcl
++++ b/autosetup/proj.tcl
+@@ -1629,7 +1629,7 @@
+   lappend shBody "exit"
+   set shBody [join $shBody "\n"]
+   #puts "shBody=$shBody\n"; exit
+-  eval [exec echo $shBody | sh]
++  eval [exec sh << $shBody]
+ }
+ 
+ #

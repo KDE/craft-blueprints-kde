@@ -1,46 +1,46 @@
-diff --git a/build/make/configure.sh b/build/make/configure.sh
-index 8220d5c..cc5bf6c 100644
---- a/build/make/configure.sh
-+++ b/build/make/configure.sh
-@@ -832,7 +832,7 @@ process_common_toolchain() {
+diff -Nrub libvpx-1.17.0.orig/build/make/configure.sh libvpx-1.17.0/build/make/configure.sh
+--- libvpx-1.17.0.orig/build/make/configure.sh	2026-12-03 14:41:05.891964283 +0100
++++ libvpx-1.17.0/build/make/configure.sh	2026-12-03 14:41:05.918891315 +0100
+@@ -832,7 +832,7 @@
          tgt_isa=x86_64
          tgt_os=`echo $gcctarget | sed 's/.*\(darwin1[0-9]\).*/\1/'`
          ;;
--      *darwin2[0-4]*)
-+      *darwin2[0-6]*)
+-      *darwin2[0-5]*)
++      *darwin2[0-9]*)
          tgt_isa=`uname -m`
          tgt_os=`echo $gcctarget | sed 's/.*\(darwin2[0-9]\).*/\1/'`
          ;;
-@@ -991,7 +991,7 @@ EOF
+@@ -991,7 +991,7 @@
        add_cflags  "-mmacosx-version-min=10.15"
        add_ldflags "-mmacosx-version-min=10.15"
        ;;
--    *-darwin2[0-4]-*)
-+    *-darwin2[0-6]-*)
+-    *-darwin2[0-5]-*)
++    *-darwin2[0-9]-*)
        add_cflags  "-arch ${toolchain%%-*}"
        add_ldflags "-arch ${toolchain%%-*}"
        ;;
-diff --git a/configure b/configure
-index 97e7899..457bd6b 100755
---- a/configure
-+++ b/configure
-@@ -103,7 +103,9 @@ all_platforms="${all_platforms} arm64-darwin20-gcc"
- all_platforms="${all_platforms} arm64-darwin21-gcc"
- all_platforms="${all_platforms} arm64-darwin22-gcc"
+diff -Nrub libvpx-1.17.0.orig/configure libvpx-1.17.0/configure
+--- libvpx-1.17.0.orig/configure	2026-12-03 14:41:05.890669126 +0100
++++ libvpx-1.17.0/configure	2026-12-03 14:41:05.928077356 +0100
+@@ -105,6 +105,10 @@
  all_platforms="${all_platforms} arm64-darwin23-gcc"
  all_platforms="${all_platforms} arm64-darwin24-gcc"
-+all_platforms="${all_platforms} arm64-darwin25-gcc"
+ all_platforms="${all_platforms} arm64-darwin25-gcc"
 +all_platforms="${all_platforms} arm64-darwin26-gcc"
++all_platforms="${all_platforms} arm64-darwin27-gcc"
++all_platforms="${all_platforms} arm64-darwin28-gcc"
++all_platforms="${all_platforms} arm64-darwin29-gcc"
  all_platforms="${all_platforms} arm64-linux-gcc"
  all_platforms="${all_platforms} arm64-win64-gcc"
  all_platforms="${all_platforms} arm64-win64-vs15"
-@@ -167,7 +168,9 @@ all_platforms="${all_platforms} x86_64-darwin20-gcc"
- all_platforms="${all_platforms} x86_64-darwin21-gcc"
- all_platforms="${all_platforms} x86_64-darwin22-gcc"
+@@ -174,6 +178,10 @@
  all_platforms="${all_platforms} x86_64-darwin23-gcc"
  all_platforms="${all_platforms} x86_64-darwin24-gcc"
-+all_platforms="${all_platforms} x86_64-darwin25-gcc"
+ all_platforms="${all_platforms} x86_64-darwin25-gcc"
 +all_platforms="${all_platforms} x86_64-darwin26-gcc"
++all_platforms="${all_platforms} x86_64-darwin27-gcc"
++all_platforms="${all_platforms} x86_64-darwin28-gcc"
++all_platforms="${all_platforms} x86_64-darwin29-gcc"
  all_platforms="${all_platforms} x86_64-iphonesimulator-gcc"
  all_platforms="${all_platforms} x86_64-linux-gcc"
  all_platforms="${all_platforms} x86_64-linux-icc"

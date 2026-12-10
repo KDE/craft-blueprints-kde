@@ -27,3 +27,4 @@ class subinfo(info.infoclass):
 class Package(CraftPackageObject.get("kde/frameworks").pattern):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
+        self.subinfo.options.configure.args += ["-DCMAKE_DISABLE_FIND_PACKAGE_KF6TextWidgets=ON"]

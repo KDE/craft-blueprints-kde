@@ -1,0 +1,24 @@
+Subject: [PATCH] Work around an MSVC 19.52 internal compiler error in gdevtsep.c
+
+cl 19.52 (MSVC 14.52.37025) crashes with C1001 while optimizing
+build_cmyk_raster_line_fromplanar_4bpc, with /O1 and /O2 alike.
+Compile only that function without optimizations.
+---
+--- a/devices/gdevtsep.c
++++ b/devices/gdevtsep.c
+@@ -1954,6 +1954,7 @@
+     }
+ }
+ 
++#pragma optimize("", off)
+ static void
+ build_cmyk_raster_line_fromplanar_4bpc(gs_get_bits_params_t *params, byte * dest,
+                                        int width, int num_comp,
+@@ -2003,6 +2004,7 @@
+         *dest++ = (yellow<<4) | black;
+     }
+ }
++#pragma optimize("", on)
+ 
+  /*
+  * This function prints out CMYK value with separation name for every

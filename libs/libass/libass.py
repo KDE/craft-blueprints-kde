@@ -7,12 +7,12 @@ from Utils import CraftHash
 
 class subinfo(info.infoclass):
     def setTargets(self):
-        for ver in ["0.17.4"]:
+        for ver in ["0.17.5"]:
             self.targets[ver] = f"https://github.com/libass/libass/releases/download/{ver}/libass-{ver}.tar.gz"
             self.targetInstSrc[ver] = "libass-" + ver
-        self.targetDigests["0.17.4"] = (["a886b3b80867f437bc55cff3280a652bfa0d37b43d2aff39ddf3c4f288b8c5a8"], CraftHash.HashAlgorithm.SHA256)
+        self.targetDigests["0.17.5"] = (["caab4b993dd7be6187c55623b789ed75dddefea6e65938af134637c732fe094a"], CraftHash.HashAlgorithm.SHA256)
         self.description = "Portable subtitle renderer"
-        self.defaultTarget = "0.17.4"
+        self.defaultTarget = "0.17.5"
 
     def setDependencies(self):
         self.buildDependencies["dev-utils/nasm"] = None

@@ -78,7 +78,6 @@ class Package(CraftPackageObject.get("kde").pattern):
             self.defines["icon_png"] = self.blueprintDir() / "150-apps-neochat.png"
             self.defines["icon_png_44"] = self.blueprintDir() / "44-apps-neochat.png"
         self.addExecutableFilter(r"(bin|libexec)/(?!(neochat|update-mime-database|snoretoast)).*")
-        self.ignoredPackages.append("binary/mysql")
         if not CraftCore.compiler.platform.isLinux:
             self.ignoredPackages.append("libs/dbus")
 

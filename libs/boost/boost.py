@@ -9,15 +9,14 @@ from Utils import CraftHash
 
 class subinfo(info.infoclass):
     def setTargets(self):
-        for ver in ["1.86.0"]:
+        for ver in ["1.92.0"]:
             self.targets[ver] = f"https://github.com/boostorg/boost/releases/download/boost-{ver}/boost-{ver}-cmake.tar.xz"
             self.targetDigestUrls[ver] = (
                 f"https://github.com/boostorg/boost/releases/download/boost-{ver}/boost-{ver}-cmake.tar.xz.txt",
                 CraftHash.HashAlgorithm.SHA256,
             )
             self.targetInstSrc[ver] = f"boost-{ver}"
-        self.defaultTarget = "1.86.0"
-        self.patchLevel["1.86.0"] = 3
+        self.defaultTarget = "1.92.0"
         self.webpage = "https://www.boost.org/"
 
         self.description = "Boost provides free peer-reviewed portable C++ source libraries."
@@ -37,11 +36,33 @@ class Package(CMakePackageBase):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         # https://github.com/boostorg/cmake
-        self.subinfo.options.configure.args += [
-            "-DBOOST_INCLUDE_LIBRARIES=atomic;chrono;circular_buffer;date_time;filesystem;interprocess;iostreams;program_options;python;random;regex;safe_numerics;serialization;signals2;system;thread;uuid",
+        libs = [
+            "atomic",
+            "chrono",
+            "circular_buffer",
+            "date_time",
+            "filesystem",
+            "interprocess",
+            "iostreams",
+            "locale",
+            "program_options",
+            "random",
+            "regex",
+            "safe_numerics",
+            "serialization",
+            "signals2",
+            "system",
+            "thread",
+            "uuid",
         ]
-        if not CraftCore.compiler.platform.isAndroid:
-            self.subinfo.options.configure.args += ["-DBOOST_ENABLE_PYTHON=ON"]
+        enablePython = CraftCore.compiler.platform.isAndroid.inverted
+        if enablePython:
+            libs.append("python")
+        self.subinfo.options.configure.args += [
+            f"-DBOOST_INCLUDE_LIBRARIES={';'.join(libs)}",
+            f"-DBOOST_ENABLE_PYTHON={enablePython.asOnOff}",
+            "-DCMAKE_CXX_STANDARD=17",
+        ]
 
         if CraftCore.compiler.platform.isWindows:
             cxx_flags = ["-D_WIN32_WINNT=0x0A00", "-DWINVER=0x0A00", "-D_WIN32_IE=0x0A00"]

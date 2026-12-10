@@ -15,12 +15,12 @@ class subinfo(info.infoclass):
         self.options.dynamic.setDefault("buildTests", False)
 
     def setTargets(self):
-        for ver in ["0.12.0"]:
+        for ver in ["0.13.0"]:
             self.targets[ver] = f"https://github.com/libjxl/libjxl/archive/refs/tags/v{ver}.tar.gz"
             self.targetInstSrc[ver] = f"libjxl-{ver}"
-        self.targetDigests["0.12.0"] = (["03e9be69a30be4011f559da75328b6d7cea8ad921fabfbd551ce10bf45cdc992"], CraftHash.HashAlgorithm.SHA256)
+        self.targetDigests["0.13.0"] = (["24d18c9af2d1f5a17730b3f8d3f70a5c16e5ac303f5d9d5fe9dc00cf7ca82af2"], CraftHash.HashAlgorithm.SHA256)
         self.description = "JPEG XL image format reference implementation"
-        self.defaultTarget = "0.12.0"
+        self.defaultTarget = "0.13.0"
 
     def setDependencies(self):
         self.runtimeDependencies["libs/brotli"] = None

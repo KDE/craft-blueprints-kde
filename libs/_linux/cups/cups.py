@@ -9,14 +9,16 @@ from Utils import CraftHash
 
 class subinfo(info.infoclass):
     def setTargets(self):
-        for ver in ["2.4.7"]:
+        for ver in ["2.4.20"]:
             self.targets[ver] = f"https://github.com/OpenPrinting/cups/releases/download/v{ver}/cups-{ver}-source.tar.gz"
             self.targetInstSrc[ver] = f"cups-{ver}"
-        self.targetDigests["2.4.7"] = (["dd54228dd903526428ce7e37961afaed230ad310788141da75cebaa08362cf6c"], CraftHash.HashAlgorithm.SHA256)
+        self.targetDigests["2.4.20"] = (["ab4d9cd7f3e58060091d2b24972223d6401675f11c49b65abf4f6ef31dea22ff"], CraftHash.HashAlgorithm.SHA256)
+        # Fix the build without DNS-SD, https://github.com/OpenPrinting/cups/pull/1740
+        self.patchToApply["2.4.20"] = [("23a183b63a4c94ae7cd0f36c63ee7eb905be60fd.patch", 1)]
 
         self.description = "The Common Unix Printing System"
 
-        self.defaultTarget = "2.4.7"
+        self.defaultTarget = "2.4.20"
 
     def setDependencies(self):
         self.buildDependencies["dev-utils/automake"] = None

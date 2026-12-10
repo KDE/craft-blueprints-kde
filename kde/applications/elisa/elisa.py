@@ -53,7 +53,6 @@ class Package(CraftPackageObject.get("kde").pattern):
 
         self.blacklist_file.append(self.blueprintDir() / "blacklist.txt")
 
-        self.ignoredPackages.append("binary/mysql")
         self.ignoredPackages.append("libs/dbus")
 
         return super().createPackage()

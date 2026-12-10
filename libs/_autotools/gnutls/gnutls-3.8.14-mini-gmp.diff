@@ -1,0 +1,68 @@
+--- a/lib/nettle/int/mr.c
++++ b/lib/nettle/int/mr.c
+@@ -37,12 +37,12 @@
+ 		return MR_COMPOSITE_WITH_FACTOR;
+ 
+ 	mpz_t x, z;
+-	mpz_inits(x, z, NULL);
++	mpz_init(x), mpz_init(z);
+ 
+ 	/* z = b^m mod w; if z is 1 or w-1, this round passes. */
+ 	mpz_powm(z, b, m, w);
+ 	if (mpz_cmp_ui(z, 1) == 0 || mpz_cmp(z, w_minus_1) == 0) {
+-		mpz_clears(x, z, NULL);
++		mpz_clear(x), mpz_clear(z);
+ 		return MR_PROBABLY_PRIME;
+ 	}
+ 
+@@ -53,13 +53,13 @@
+ 		mpz_powm_ui(z, x, 2, w);
+ 
+ 		if (mpz_cmp(z, w_minus_1) == 0) {
+-			mpz_clears(x, z, NULL);
++			mpz_clear(x), mpz_clear(z);
+ 			return MR_PROBABLY_PRIME;
+ 		}
+ 		if (mpz_cmp_ui(z, 1) == 0) {
+ 			mpz_sub_ui(x, x, 1);
+ 			mpz_gcd(factor, x, w);
+-			mpz_clears(x, z, NULL);
++			mpz_clear(x), mpz_clear(z);
+ 			return MR_COMPOSITE_WITH_FACTOR;
+ 		}
+ 	}
+@@ -72,7 +72,7 @@
+ 		/* x is a nontrivial square root of 1. */
+ 		mpz_sub_ui(x, x, 1);
+ 		mpz_gcd(factor, x, w);
+-		mpz_clears(x, z, NULL);
++		mpz_clear(x), mpz_clear(z);
+ 		return MR_COMPOSITE_WITH_FACTOR;
+ 	}
+ 
+@@ -83,7 +83,7 @@
+ 				     MR_COMPOSITE_WITH_FACTOR :
+ 				     MR_COMPOSITE_NOT_PRIME_POWER;
+ 
+-	mpz_clears(x, z, NULL);
++	mpz_clear(x), mpz_clear(z);
+ 	return res;
+ }
+ 
+@@ -106,7 +106,7 @@
+ 		return MR_ERROR;
+ 
+ 	mpz_t w_minus_1, m, b;
+-	mpz_inits(w_minus_1, m, b, NULL);
++	mpz_init(w_minus_1), mpz_init(m), mpz_init(b);
+ 
+ 	/* a: largest integer with 2^a | w-1; m = (w-1) / 2^a */
+ 	mpz_sub_ui(w_minus_1, w, 1);
+@@ -132,6 +132,6 @@
+ 			break;
+ 	}
+ 
+-	mpz_clears(w_minus_1, m, b, NULL);
++	mpz_clear(w_minus_1), mpz_clear(m), mpz_clear(b);
+ 	return res;
+ }

@@ -34,7 +34,6 @@ class Package(CMakePackageBase):
     def createPackage(self):
         self.defines["executable"] = r"bin\plasma-phonebook.exe"
         self.addExecutableFilter(r"(bin|libexec)/(?!(plasma-phonebook|update-mime-database|snoretoast)).*")
-        self.ignoredPackages.append("binary/mysql")
         if not CraftCore.compiler.platform.isLinux:
             self.ignoredPackages.append("libs/dbus")
         return super().createPackage()

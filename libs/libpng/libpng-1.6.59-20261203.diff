@@ -1,0 +1,51 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 6a1a940..d4b7229 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1091,12 +1091,21 @@ endif()
+ # We use the same files like ./configure, so we have to set its vars.
+ # Only do this on Windows for Cygwin - the files don't make much sense
+ # outside of a UNIX look-alike.
+-if(NOT WIN32 OR CYGWIN OR MINGW)
++if(NOT WIN32 OR CYGWIN OR MINGW OR MSVC)
+   set(prefix "${CMAKE_INSTALL_PREFIX}")
+   set(exec_prefix "${CMAKE_INSTALL_PREFIX}")
+   set(libdir "${CMAKE_INSTALL_FULL_LIBDIR}")
+   set(includedir "${CMAKE_INSTALL_FULL_INCLUDEDIR}")
+-  set(LIBS "-lz -lm")
++  if(MSVC)
++    set(LIBS "")
++  else()
++    set(LIBS "-lz -lm")
++  endif()
++  if(PNG_SHARED)
++    set(PNG_PC_LIB_NAME "${PNG_SHARED_OUTPUT_NAME}")
++  else()
++    set(PNG_PC_LIB_NAME "${PNG_STATIC_OUTPUT_NAME}")
++  endif()
+   configure_file("${CMAKE_CURRENT_SOURCE_DIR}/libpng.pc.in"
+                  "${CMAKE_CURRENT_BINARY_DIR}/libpng${PNGLIB_ABI_VERSION}.pc"
+                  @ONLY)
+@@ -1177,6 +1186,10 @@ if(NOT SKIP_INSTALL_FILES AND NOT SKIP_INSTALL_ALL)
+             DESTINATION "${CMAKE_INSTALL_LIBDIR}/pkgconfig")
+     install(PROGRAMS "${CMAKE_CURRENT_BINARY_DIR}/libpng${PNGLIB_ABI_VERSION}-config"
+             DESTINATION "${CMAKE_INSTALL_BINDIR}")
++  elseif(MSVC)
++    install(FILES "${CMAKE_CURRENT_BINARY_DIR}/libpng.pc"
++                  "${CMAKE_CURRENT_BINARY_DIR}/libpng${PNGLIB_ABI_VERSION}.pc"
++            DESTINATION "${CMAKE_INSTALL_LIBDIR}/pkgconfig")
+   endif()
+ endif()
+ 
+diff --git a/libpng.pc.in b/libpng.pc.in
+index de127d4..31e1317 100644
+--- a/libpng.pc.in
++++ b/libpng.pc.in
+@@ -7,6 +7,6 @@ Name: libpng
+ Description: Loads and saves PNG files
+ Version: @PNGLIB_VERSION@
+ Requires.private: zlib
+-Libs: -L${libdir} -lpng@PNGLIB_MAJOR@@PNGLIB_MINOR@
++Libs: -L${libdir} -l@PNG_PC_LIB_NAME@
+ Libs.private: @LIBS@
+ Cflags: -I${includedir}

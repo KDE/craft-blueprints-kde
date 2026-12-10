@@ -30,12 +30,13 @@ class subinfo(info.infoclass):
             self.targetInstSrc[ver] = f"bison-{ver}"
         self.patchToApply["3.0.4"] = [("vasnprintf-macos.diff", 1), ("bison-3.0.4-20180904.diff", 1)]
         self.patchToApply["3.3.2"] = [("bison-3.0.4-20180904.diff", 1)]
+        self.patchToApply["3.8.2"] = [("bison-3.8.2-20261203.diff", 1)]
         self.targetDigests["3.0.4"] = (["a72428c7917bdf9fa93cb8181c971b6e22834125848cf1d03ce10b1bb0716fe1"], CraftHash.HashAlgorithm.SHA256)
         self.targetDigests["3.3.2"] = (["039ee45b61d95e5003e7e8376f9080001b4066ff357bde271b7faace53b9d804"], CraftHash.HashAlgorithm.SHA256)
         self.targetDigests["3.7.6"] = (["67d68ce1e22192050525643fc0a7a22297576682bef6a5c51446903f5aeef3cf"], CraftHash.HashAlgorithm.SHA256)
         self.targetDigests["3.8.2"] = (["9bba0214ccf7f1079c5d59210045227bcf619519840ebfa80cd3849cff5a5bf2"], CraftHash.HashAlgorithm.SHA256)
 
-        self.defaultTarget = "3.7.6"
+        self.defaultTarget = "3.8.2"
 
 
 class Package(AutoToolsPackageBase):

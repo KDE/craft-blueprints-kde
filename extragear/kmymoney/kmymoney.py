@@ -40,8 +40,6 @@ class subinfo(info.infoclass):
         self.defaultTarget = "master"
 
     def setDependencies(self):
-        if CraftCore.compiler.platform.isWindows:
-            self.buildDependencies["dev-utils/subversion"] = None
         self.buildDependencies["libs/python"] = None
         self.buildDependencies["dev-utils/system-python3"] = None
         self.runtimeDependencies["kde/frameworks/tier1/karchive"] = None
@@ -58,9 +56,9 @@ class subinfo(info.infoclass):
         self.runtimeDependencies["kde/frameworks/tier3/knotifications"] = None
         self.runtimeDependencies["kde/frameworks/tier3/kxmlgui"] = None
         self.runtimeDependencies["kde/frameworks/tier3/ktextwidgets"] = None
-        self.runtimeDependencies["libs/gpgme/gpgme"] = None
-        self.runtimeDependencies["libs/gpgme/gpgmepp"] = None
-        self.runtimeDependencies["libs/gpgme/qgpgme"] = None
+        self.runtimeDependencies["libs/gpgme"] = None
+        self.runtimeDependencies["libs/gpgmepp"] = None
+        self.runtimeDependencies["libs/qgpgme"] = None
         self.runtimeDependencies["kde/frameworks/tier1/kholidays"] = None
         self.runtimeDependencies["kde/frameworks/tier2/kcontacts"] = None
         if CraftCore.compiler.compiler.isMSVC:
@@ -155,7 +153,6 @@ class Package(CMakePackageBase):
 
         self.blacklist_file.append(self.blueprintDir() / "blacklist.txt")
         self.addExecutableFilter(r"(bin|libexec)/(?!(.*/)*(kmymoney|update-mime-database|kioworker|kdeinit5|QtWebEngineProcess)).*")
-        self.ignoredPackages.append("binary/mysql")
 
         if CraftCore.compiler.platform.isMacOS:
             from pathlib import Path

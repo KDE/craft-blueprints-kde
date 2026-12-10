@@ -36,6 +36,5 @@ class Package(CraftPackageObject.get("kde").pattern):
     def createPackage(self):
         self.defines["executable"] = r"bin\kwordquiz.exe"
         self.addExecutableFilter(r"(bin|libexec)/(?!(kwordquiz)).*")
-        self.ignoredPackages.append("binary/mysql")
         self.ignoredPackages.append("libs/dbus")
         return super().createPackage()

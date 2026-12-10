@@ -1,0 +1,43 @@
+--- a/src/formats/libinchi/inchi_dll.c
++++ b/src/formats/libinchi/inchi_dll.c
+@@ -3741,40 +3741,6 @@
+ 
+ 
+ /****************************************************************************/
+-int PASCAL pasc_Get_inchi_Input_FromAuxInfo( char *szInchiAuxInfo,
+-                                                int bDoNotAddH,
+-                                                int bDiffUnkUndfStereo,
+-                                                InchiInpData *pInchiInp )
+-{
+-    return Get_inchi_Input_FromAuxInfo( szInchiAuxInfo, bDoNotAddH,
+-                                            bDiffUnkUndfStereo, pInchiInp );
+-}
+-
+-
+-/****************************************************************************/
+-int PASCAL pasc_Get_std_inchi_Input_FromAuxInfo( char *szInchiAuxInfo,
+-                                                int bDoNotAddH,
+-                                                InchiInpData *pInchiInp )
+-{
+-    return Get_std_inchi_Input_FromAuxInfo( szInchiAuxInfo, bDoNotAddH, pInchiInp );
+-}
+-
+-
+-/****************************************************************************/
+-void PASCAL pasc_Free_inchi_Input( inchi_Input *pInp )
+-{
+-    Free_inchi_Input( pInp );
+-}
+-
+-
+-/****************************************************************************/
+-void PASCAL pasc_Free_std_inchi_Input( inchi_Input *pInp )
+-{
+-    Free_std_inchi_Input( pInp );
+-}
+-
+-
+-/****************************************************************************/
+ void PASCAL pasc_FreeStructFromINCHI( inchi_OutputStruct *out )
+ {
+     FreeStructFromINCHI( out );

@@ -15,15 +15,16 @@ class subinfo(info.infoclass):
         self.webpage = "https://docs.gtk.org/glib/"
         self.releaseManagerId = 10024
 
-        for ver in ["2.86.0", "2.89.0"]:
+        for ver in ["2.86.0", "2.89.0", "2.90.2"]:
             majorMinorStr = ".".join(ver.split(".")[0:2])
             self.targets[ver] = f"https://download.gnome.org/sources/glib/{majorMinorStr}/glib-{ver}.tar.xz"
             self.targetInstSrc[ver] = f"glib-{ver}"
 
         self.targetDigests["2.86.0"] = (["b5739972d737cfb0d6fd1e7f163dfe650e2e03740bb3b8d408e4d1faea580d6d"], CraftHash.HashAlgorithm.SHA256)
         self.targetDigests["2.89.0"] = (["205bf5dab175de68f11e33be7bb36d4ad4c5a5097d8c0c88a8682b257b6293dc"], CraftHash.HashAlgorithm.SHA256)
+        self.targetDigests["2.90.2"] = (["edf473b4f5ee70a31d2410622ee605dc4a2c8c46dbc0ec53c9abbaf3960232fd"], CraftHash.HashAlgorithm.SHA256)
 
-        self.defaultTarget = "2.89.0"
+        self.defaultTarget = "2.90.2"
 
     def setDependencies(self):
         self.buildDependencies["virtual/base"] = None

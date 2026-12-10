@@ -6,18 +6,19 @@ from Utils import CraftHash
 
 class subinfo(info.infoclass):
     def setTargets(self):
-        for ver in ["0.27.5", "0.28.5"]:
+        for ver in ["0.27.5", "0.28.9"]:
             self.targets[ver] = f"https://github.com/Exiv2/exiv2/archive/refs/tags/v{ver}.tar.gz"
             self.archiveNames[ver] = f"v{ver}.tar.gz"
             self.targetInstSrc[ver] = f"exiv2-{ver}"
 
         self.targetDigests["0.27.5"] = (["1da1721f84809e4d37b3f106adb18b70b1b0441c860746ce6812bb3df184ed6c"], CraftHash.HashAlgorithm.SHA256)
-        self.targetDigests["0.28.5"] = (["e1671f744e379a87ba0c984617406fdf8c0ad0c594e5122f525b2fb7c28d394d"], CraftHash.HashAlgorithm.SHA256)
+        self.targetDigests["0.28.9"] = (["700b76b97695b2fab4ef8c79619c68ae57d09e0c130724791cafbd39e0eb4aef"], CraftHash.HashAlgorithm.SHA256)
+        self.patchToApply["0.28.9"] = [("exiv2-0.28.9-win32-mmap.patch", 1)]
 
         self.svnTargets["master"] = "https://github.com/Exiv2/exiv2.git"
 
         self.description = "an image metadata library"
-        self.defaultTarget = "0.28.5"
+        self.defaultTarget = "0.28.9"
 
     def setDependencies(self):
         self.runtimeDependencies["libs/iconv"] = None

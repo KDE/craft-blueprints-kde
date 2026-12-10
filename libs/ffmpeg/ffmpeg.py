@@ -11,7 +11,7 @@ from Utils import CraftHash
 
 class subinfo(info.infoclass):
     def setTargets(self):
-        for ver in ["6.1.1", "7.0.1", "7.1", "8.0.1", "8.1.1", "8.1.3"]:
+        for ver in ["6.1.1", "7.0.1", "7.1", "8.0.1", "8.1.1", "8.1.3", "8.1.4", "9.1"]:
             self.targets[ver] = f"https://ffmpeg.org/releases/ffmpeg-{ver}.tar.bz2"
             self.targetInstSrc[ver] = f"ffmpeg-{ver}"
             self.patchToApply[ver] = []
@@ -23,6 +23,8 @@ class subinfo(info.infoclass):
         self.targetDigests["8.0.1"] = (["65ff433fab5727fb2dc41f1d508dc60e6192fea44cab2e0301194feee4bcf1d7"], CraftHash.HashAlgorithm.SHA256)
         self.targetDigests["8.1.1"] = (["b08594a47ca475ddda21c7990d8e9e3ceb5cd74f9709b4b5995b24d11cafa467"], CraftHash.HashAlgorithm.SHA256)
         self.targetDigests["8.1.3"] = (["f3dff3070372593fe579535a9f03b76ec3600c82b7170f8ff8f5aa6927e18fe2"], CraftHash.HashAlgorithm.SHA256)
+        self.targetDigests["8.1.4"] = (["b8d3569db0adc489e3a0b718fe33e2690be6634c33d8613bad3e64714672913b"], CraftHash.HashAlgorithm.SHA256)
+        self.targetDigests["9.1"] = (["1ba978f21a9cdf3506a98afb6b410f62c42a7225b08952ff437204156dfe7bef"], CraftHash.HashAlgorithm.SHA256)
 
         if CraftCore.compiler.compiler.isMSVC:
             for ver in self.targets:
@@ -38,7 +40,7 @@ class subinfo(info.infoclass):
 
         # Fix rotation metadata lost on transcoding
         # https://code.ffmpeg.org/FFmpeg/FFmpeg/issues/23383
-        for ver in ["8.1.1", "8.1.3"]:
+        for ver in ["8.1.1", "8.1.3", "8.1.4"]:
             self.patchToApply[ver] += [("ffmpeg-8.1.1-metadata.diff", 1)]
 
         self.patchLevel["6.1.1"] = 2
@@ -48,7 +50,7 @@ class subinfo(info.infoclass):
 
         self.description = "A complete, cross-platform solution to record, convert and stream audio and video."
         self.webpage = "https://ffmpeg.org/"
-        self.defaultTarget = "8.1.3"
+        self.defaultTarget = "9.1"
 
     def setDependencies(self):
         self.buildDependencies["dev-utils/msys"] = None
@@ -109,12 +111,12 @@ class Package(AutoToolsPackageBase):
             self.subinfo.options.configure.args += ["--disable-programs"]
         if "CC" in os.environ:
             cc = os.environ["CC"]
-            if CraftCore.compiler.platform.isMacOS and not CraftCore.compiler.architecture.isNative:
+            if CraftCore.compiler.platform.isMacOS and not CraftCore.compiler.isHostArchitecture:
                 cc = f"{cc} -arch {CraftCore.compiler.architecture.key.name.lower()}"
             self.subinfo.options.configure.args += [f"--cc={cc}"]
         if "CXX" in os.environ:
             cxx = os.environ["CXX"]
-            if CraftCore.compiler.platform.isMacOS and not CraftCore.compiler.architecture.isNative:
+            if CraftCore.compiler.platform.isMacOS and not CraftCore.compiler.isHostArchitecture:
                 cxx = f"{cxx} -arch {CraftCore.compiler.architecture.key.name.lower()}"
             self.subinfo.options.configure.args += [f"--cxx={cxx}"]
 
@@ -202,6 +204,9 @@ class Package(AutoToolsPackageBase):
             self.subinfo.options.configure.args += ["--enable-vaapi", "--enable-vdpau"]
 
     def configure(self):
+        if CraftCore.compiler.compiler.isMSVC:
+            # ffmpeg >= 9 treats link.exe's LNK4044 warning for -L as a failed link test, LIB already contains the craft root
+            self.shell.environment["LDFLAGS"] = " ".join(flag for flag in self.shell.environment["LDFLAGS"].split() if not flag.startswith("-L"))
         with utils.ScopedEnv(self._ffmpegEnv()):
             return super().configure()
 

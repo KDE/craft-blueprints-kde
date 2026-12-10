@@ -8,13 +8,13 @@ from Utils import CraftHash
 
 class subinfo(info.infoclass):
     def setTargets(self):
-        for ver in ["1.23.4"]:
+        for ver in ["1.23.7"]:
             self.targets[ver] = f"https://github.com/strukturag/libheif/releases/download/v{ver}/libheif-{ver}.tar.gz"
             self.targetInstSrc[ver] = f"libheif-{ver}"
-        self.targetDigests["1.23.4"] = (["d0c02b4b0e978f34a1974b6f3eea7975a537bf7a9195ffeea38e7242ff316fdd"], CraftHash.HashAlgorithm.SHA256)
-        self.patchToApply["1.23.4"] = [("libheif-1.18.2-20250415.diff", 1)]
+        self.targetDigests["1.23.7"] = (["f7483e818503ea6224c8863e4a56ac02c7089021a98472c811c12aa19faf2475"], CraftHash.HashAlgorithm.SHA256)
+        self.patchToApply["1.23.7"] = [("libheif-1.18.2-20250415.diff", 1)]
         self.description = "libheif is an HEIF and AVIF file format decoder and encoder"
-        self.defaultTarget = "1.23.4"
+        self.defaultTarget = "1.23.7"
 
     def setDependencies(self):
         self.runtimeDependencies["libs/zlib"] = None

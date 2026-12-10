@@ -39,6 +39,5 @@ class Package(CraftPackageObject.get("kde").pattern):
         self.addExecutableFilter(r"bin/(?!(okteta|kbuildsycoca5|update-mime-database|kioworker)).*")
         # self.defines["icon"] = os.path.join(self.blueprintDir(), "okular.ico")
 
-        self.ignoredPackages.append("binary/mysql")
         self.ignoredPackages.append("dev-utils/sed")
         return super().createPackage()

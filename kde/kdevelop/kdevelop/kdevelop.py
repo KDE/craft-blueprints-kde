@@ -82,6 +82,4 @@ class Package(CraftPackageObject.get("kde").pattern):
         ]
         self.defines["icon"] = self.blueprintDir() / "kdevelop.ico"
 
-        self.ignoredPackages.append("binary/mysql")
-
         return super().createPackage()

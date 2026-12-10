@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: BSD-2-Clause
 
 import info
+from CraftCore import CraftCore
 from Package.AutoToolsPackageBase import AutoToolsPackageBase
 from Utils import CraftHash
 
@@ -9,13 +10,12 @@ from Utils import CraftHash
 class subinfo(info.infoclass):
     def setTargets(self):
         self.svnTargets["master"] = "https://github.com/jedisct1/libsodium"
-        for ver in ["1.0.18"]:
-            self.targets[ver] = "https://github.com/jedisct1/libsodium/archive/refs/tags/%s-RELEASE.zip" % ver
-            self.archiveNames[ver] = "libsodium-%s-RELEASE.zip" % ver
-            self.targetInstSrc[ver] = "libsodium-%s-RELEASE" % ver
-        self.targetDigests["1.0.18"] = (["7728976ead51b0de60bede2421cd2a455c2bff3f1bc0320a1d61e240e693bce9"], CraftHash.HashAlgorithm.SHA256)
+        for ver in ["1.0.22"]:
+            self.targets[ver] = f"https://github.com/jedisct1/libsodium/releases/download/{ver}-RELEASE/libsodium-{ver}.tar.gz"
+            self.targetInstSrc[ver] = f"libsodium-{ver}"
+        self.targetDigests["1.0.22"] = (["adbdd8f16149e81ac6078a03aca6fc03b592b89ef7b5ed83841c086191be3349"], CraftHash.HashAlgorithm.SHA256)
 
-        self.defaultTarget = "1.0.18"
+        self.defaultTarget = "1.0.22"
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
@@ -25,3 +25,6 @@ class Package(AutoToolsPackageBase):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.subinfo.options.configure.autoreconf = False
+        if CraftCore.compiler.compiler.isMSVC:
+            self.subinfo.options.configure.cflags += " -FS"
+            self.subinfo.options.configure.args += ["ac_cv_func_getpid=no"]

@@ -1,0 +1,10 @@
+--- a/libpng.pc.in
++++ b/libpng.pc.in
+@@ -6,7 +6,6 @@
+ Name: libpng
+ Description: Loads and saves PNG files
+ Version: @PNGLIB_VERSION@
+-Requires.private: zlib
+ Libs: -L${libdir} -l@PNG_PC_LIB_NAME@
+ Libs.private: @LIBS@
+ Cflags: -I${includedir}

@@ -30,13 +30,13 @@ from Utils import CraftHash
 
 class subinfo(info.infoclass):
     def setTargets(self):
-        for ver in ["2.4.8"]:
+        for ver in ["2.5.24"]:
             self.targets[ver] = f"https://www.gnupg.org/ftp/gcrypt/gnupg/gnupg-{ver}.tar.bz2"
             self.targetInstSrc[ver] = f"gnupg-{ver}"
 
-        self.targetDigests["2.4.8"] = (["b58c80d79b04d3243ff49c1c3fc6b5f83138eb3784689563bcdd060595318616"], CraftHash.HashAlgorithm.SHA256)
+        self.targetDigests["2.5.24"] = (["bf149d01a2b9fcc0e4589b8ae8697d3d5c557ea48ed95a3fa55dd3b1187e6039"], CraftHash.HashAlgorithm.SHA256)
 
-        self.defaultTarget = "2.4.8"
+        self.defaultTarget = "2.5.24"
 
     def setDependencies(self):
         self.buildDependencies["dev-utils/msys"] = None

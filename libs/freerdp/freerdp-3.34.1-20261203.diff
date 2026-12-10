@@ -1,0 +1,11 @@
+--- freerdp-3.34.1.orig/winpr/include/winpr/platform.h	2026-12-03 22:57:28.691943062 +0100
++++ freerdp-3.34.1/winpr/include/winpr/platform.h	2026-12-03 22:57:28.703294668 +0100
+@@ -738,7 +738,7 @@
+ // It is only used for VirtualChannelInit, and all FreeRDP channels use VirtualChannelInitEx
+ // The old virtual channel API is only realistically used on Windows where TLS is available
+ #if defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 201112L) && \
+-    !defined(__STDC_NO_THREADS__) // C11
++    !defined(__STDC_NO_THREADS__) && !defined(__MINGW32__) // C11
+ #include <threads.h>
+ 
+ #define WINPR_TLS thread_local

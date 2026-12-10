@@ -81,6 +81,5 @@ class Package(CraftPackageObject.get("kde").pattern):
         # this requires an 310x150 variant in addition!
         # self.defines["icon_png_310x310"] = os.path.join(self.sourceDir(), "ui", "data", "icons", "310-apps-okular.png")
 
-        self.ignoredPackages.append("binary/mysql")
         self.ignoredPackages.append("dev-utils/sed")
         return super().createPackage()

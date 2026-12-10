@@ -40,7 +40,6 @@ class Package(CMakePackageBase):
     def createPackage(self):
         self.defines["executable"] = r"bin\keysmith.exe"
         self.addExecutableFilter(r"(bin|libexec)/(?!(keysmith|update-mime-database)).*")
-        self.ignoredPackages.append("binary/mysql")
         if not CraftCore.compiler.platform.isLinux:
             self.ignoredPackages.append("libs/dbus")
         return super().createPackage()

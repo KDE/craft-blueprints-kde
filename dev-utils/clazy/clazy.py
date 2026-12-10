@@ -18,12 +18,11 @@ class subinfo(info.infoclass):
         self.svnTargets["master"] = "https://invent.kde.org/sdk/clazy.git"
         self.targetUpdatedRepoUrl["master"] = (["https://anongit.kde.org/clazy"], "https://invent.kde.org/sdk/clazy.git")
 
-        for ver in ["1.16"]:
+        for ver in ["1.17.1"]:
             self.targets[ver] = f"https://download.kde.org/stable/clazy/{ver}/src/clazy-v{ver}.tar.xz"
             self.targetDigestUrls[ver] = f"https://download.kde.org/stable/clazy/{ver}/src/clazy-v{ver}.tar.xz.sha256"
             self.targetInstSrc[ver] = f"clazy-v{ver}"
-        self.patchToApply["1.16"] = [("0001-Don-t-require-gnu-coreutils-on-mac.patch", 1)]
-        self.defaultTarget = "1.16"
+        self.defaultTarget = "1.17.1"
 
 
 class Package(CMakePackageBase):

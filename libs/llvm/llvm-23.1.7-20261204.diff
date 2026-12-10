@@ -1,0 +1,19 @@
+diff -Nrub llvm-project-23.1.7.src.orig/llvm/lib/Support/CMakeLists.txt llvm-project-23.1.7.src/llvm/lib/Support/CMakeLists.txt
+--- llvm-project-23.1.7.src.orig/llvm/lib/Support/CMakeLists.txt	2026-12-04 00:05:47.599304194 +0100
++++ llvm-project-23.1.7.src/llvm/lib/Support/CMakeLists.txt	2026-12-04 00:05:47.611854083 +0100
+@@ -367,10 +367,13 @@
+   # CMAKE_BUILD_TYPE is only meaningful to single-configuration generators.
+   if(CMAKE_BUILD_TYPE)
+     string(TOUPPER ${CMAKE_BUILD_TYPE} build_type)
+-    get_property(zstd_library TARGET ${zstd_target} PROPERTY LOCATION_${build_type})
++    get_property(zstd_library TARGET ${zstd_target} PROPERTY IMPORTED_IMPLIB_${build_type})
++  endif()
++  if(NOT zstd_library AND build_type STREQUAL "RELEASE")
++    get_property(zstd_library TARGET ${zstd_target} PROPERTY IMPORTED_IMPLIB_RELWITHDEBINFO)
+   endif()
+   if(NOT zstd_library)
+-    get_property(zstd_library TARGET ${zstd_target} PROPERTY LOCATION)
++    get_property(zstd_library TARGET ${zstd_target} PROPERTY IMPORTED_IMPLIB)
+   endif()
+   if (zstd_target STREQUAL zstd::libzstd_shared)
+     get_library_name(${zstd_library} zstd_library)

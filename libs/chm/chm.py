@@ -11,8 +11,8 @@ class subinfo(info.infoclass):
             # the server does not support https
             self.targets[ver] = f"https://files.kde.org/craft/sources/libs/chm/chmlib-{ver}.tar.bz2"
             self.targetInstSrc[ver] = f"chmlib-{ver}"
-        self.patchToApply["0.40"] = ("chm-cmake.diff", 0)
-        self.patchLevel["0.40"] = 1
+        self.patchToApply["0.40"] = [("chm-cmake.diff", 0), ("chmlib-0.40-CVE-2025-48172.diff", 1)]
+        self.patchLevel["0.40"] = 2
         self.targetDigests["0.40"] = (["3449d64b0cf71578b2c7e3ddc048d4af3661f44a83941ea074a7813f3a59ffa3"], CraftHash.HashAlgorithm.SHA256)
 
         self.releaseManagerId = 17678

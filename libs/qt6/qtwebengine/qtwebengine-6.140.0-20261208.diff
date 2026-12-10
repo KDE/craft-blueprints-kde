@@ -1,0 +1,14 @@
+diff -Nrub src.orig/src/3rdparty/chromium/third_party/dav1d/libdav1d/include/compat/msvc/stdatomic.h src/src/3rdparty/chromium/third_party/dav1d/libdav1d/include/compat/msvc/stdatomic.h
+--- src.orig/src/3rdparty/chromium/third_party/dav1d/libdav1d/include/compat/msvc/stdatomic.h	2026-12-08 17:46:36.769576119 +0100
++++ src/src/3rdparty/chromium/third_party/dav1d/libdav1d/include/compat/msvc/stdatomic.h	2026-12-08 17:46:36.793061577 +0100
+@@ -32,6 +32,10 @@
+ #pragma warning(push)
+ #pragma warning(disable:4067)    /* newline for __has_include_next */
+ 
++#ifndef __has_include_next
++#define __has_include_next(x) 0
++#endif
++
+ #if defined(__clang__) && __has_include_next(<stdatomic.h>)
+    /* use the clang stdatomic.h with clang-cl*/
+ #  include_next <stdatomic.h>
