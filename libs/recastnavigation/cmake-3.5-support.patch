@@ -1,0 +1,18 @@
+commit 6bff925678071ef9cdfecc7cd3e4bd517b2a4926
+Author: Graham Pentheny <graham.pentheny@gmail.com>
+Date:   Sun Mar 30 16:05:12 2025 -0400
+
+    CMake: Set minimum cmake version to 3.5
+    
+    Since newer cmake versions dropped support for anything before that.
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 596aa9c..7948845 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,4 +1,4 @@
+-cmake_minimum_required(VERSION 3.1)
++cmake_minimum_required(VERSION 3.5)
+ 
+ project(RecastNavigation)
+ 
