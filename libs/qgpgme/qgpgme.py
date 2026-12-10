@@ -20,6 +20,7 @@ class subinfo(info.infoclass):
         if CraftCore.compiler.compiler.isMSVC:
             self.patchToApply["2.2.0"] = [
                 ("msvc.patch", 1),
+                ("0001-Workaround-compile-errors-with-MSVC-2026.patch", 1),
             ]
 
         self.defaultTarget = "2.2.0"
