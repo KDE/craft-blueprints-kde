@@ -14,10 +14,10 @@ class subinfo(info.infoclass):
     def setTargets(self):
         self.description = "libintl lite - gettext replacement for Android"
 
-        self.svnTargets["ba15146"] = "https://github.com/j-jorge/libintl-lite.git||ba1514607d02ce3711d828e784a7e9e2bb25aa84"
+        self.svnTargets["edbb306"] = "https://github.com/j-jorge/libintl-lite.git||edbb3064b2ee7ed42ffc5a4b9e0b8c3616d54cbf"
         self.svnTargets["master"] = "https://github.com/j-jorge/libintl-lite.git"
 
-        self.defaultTarget = "ba15146"
+        self.defaultTarget = "edbb306"
 
     def setDependencies(self):
         self.buildDependencies["virtual/base"] = None
