@@ -56,6 +56,7 @@ class subinfo(info.infoclass):
         self.runtimeDependencies["libs/orcus"] = None
         self.runtimeDependencies["libs/cfitsio"] = None
         self.runtimeDependencies["libs/libfftw"] = None
+        self.runtimeDependencies["libs/arrow"] = None
 
         if CraftCore.compiler.platform.isMacOS:
             self.runtimeDependencies["libs/expat"] = None
