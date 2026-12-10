@@ -67,7 +67,6 @@ class subinfo(info.infoclass):
         self.patchToApply["6.140.0"] += [("qtwebengine-6.140.0-20261208.diff", 1)]
         # https://chromium.googlesource.com/chromium/src/+/24ba0573aba5
         self.patchToApply["6.140.0"] += [("chromium-24ba0573aba5.diff", 1)]
-        self.patchToApply["6.140.0"] += [("qtwebengine-6.140.0-20261209.diff", 1)]
 
         self.patchLevel["6.6.1"] = 1
         self.patchLevel["6.8.1"] = 1
@@ -149,12 +148,15 @@ class Package(CraftPackageObject.get("libs/qt6").pattern):
         else:
             self.subinfo.options.configure.args += ["-DQT_FEATURE_webengine_system_icu=OFF"]
 
-        if CraftCore.compiler.compiler.isMSVC and CraftVersion(self.buildTarget) < CraftVersion("6.7.0"):
+        if CraftCore.compiler.compiler.isMSVC:
+            # full paths, CMake would drop its cache when configure runs again with a bare name
+            clangCl = (CraftCore.standardDirs.craftRoot() / "bin/clang-cl.exe").as_posix()
+            lldLink = (CraftCore.standardDirs.craftRoot() / "bin/lld-link.exe").as_posix()
             self.subinfo.options.configure.args += [
-                "-DCMAKE_CXX_COMPILER=clang-cl",
-                "-DCMAKE_C_COMPILER=clang-cl",
-                "-DCMAKE_C_LINK_EXECUTABLE=lld-link",
-                "-DCMAKE_CXX_LINK_EXECUTABLE=lld-link",
+                f"-DCMAKE_CXX_COMPILER={clangCl}",
+                f"-DCMAKE_C_COMPILER={clangCl}",
+                f"-DCMAKE_C_LINK_EXECUTABLE={lldLink}",
+                f"-DCMAKE_CXX_LINK_EXECUTABLE={lldLink}",
             ]
 
         if (
@@ -187,7 +189,8 @@ class Package(CraftPackageObject.get("libs/qt6").pattern):
                 for x in [
                     # shims in here might use relative paths to dev-utils
                     CraftShortPath(CraftCore.standardDirs.craftRoot() / "dev-utils").shortPath / "bin",
-                    CraftShortPath(CraftCore.standardDirs.craftRoot() / "bin").shortPath,
+                    # clang-cl looks for its headers in ../lib, relative to the path it was started from
+                    CraftShortPath(CraftCore.standardDirs.craftRoot()).shortPath / "bin",
                     os.environ["PATH"],
                 ]
             )
