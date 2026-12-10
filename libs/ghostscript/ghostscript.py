@@ -37,6 +37,8 @@ class subinfo(info.infoclass):
                 [f"https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs{ver2}/SHA512SUMS"],
                 CraftHash.HashAlgorithm.SHA512,
             )
+        if CraftCore.compiler.compiler.isMSVC:
+            self.patchToApply["10.08.1"] = [("0001-Work-around-MSVC-19.52-internal-compiler-error-in-gdevtsep.patch", 1)]
 
         self.defaultTarget = "10.08.1"
 
