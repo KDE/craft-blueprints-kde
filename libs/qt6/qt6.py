@@ -11,6 +11,8 @@ class Pattern(CMakePackageBase):
         # Updating this always needs a corresponding change to the host tools in the CI image!
         if CraftCore.compiler.platform.isAndroid:
             self.subinfo.defaultTarget = "6.11.2"
+            # needed for Gradle to work with Qt >= 6.12
+            self.subinfo.options.configure.args += ["-DQT_ALLOW_DOWNLOAD=ON"]
         elif CraftCore.compiler.platform.isWindows:
             self.subinfo.options.configure.args += ["-DQT_GENERATE_SBOM=OFF"]
 
