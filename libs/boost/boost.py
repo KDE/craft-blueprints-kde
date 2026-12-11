@@ -44,7 +44,6 @@ class Package(CMakePackageBase):
             "filesystem",
             "interprocess",
             "iostreams",
-            "locale",
             "program_options",
             "random",
             "regex",
@@ -55,6 +54,8 @@ class Package(CMakePackageBase):
             "thread",
             "uuid",
         ]
+        if not CraftCore.compiler.platform.isAndroid:
+            libs.append("locale")
         enablePython = CraftCore.compiler.platform.isAndroid.inverted
         if enablePython:
             libs.append("python")
