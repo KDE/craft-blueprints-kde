@@ -41,6 +41,7 @@ class Package(CMakePackageBase):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.subinfo.options.configure.args += [
+            "--compile-no-warning-as-error",
             # Single shared onnxruntime lib with its dependencies baked in
             # (onnxruntime's own switch; buildStatic covers BUILD_SHARED_LIBS).
             "-Donnxruntime_BUILD_SHARED_LIB=ON",
