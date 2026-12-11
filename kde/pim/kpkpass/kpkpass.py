@@ -8,6 +8,10 @@ class subinfo(info.infoclass):
 
         self.description = "KPkpas"
 
+        # TODO also needed for 26.12.0
+        self.patchToApply["26.08.3"] = [("ecm-cmake-settings.patch", 1)]
+        self.patchLevel["26.08.3"] = 1
+
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
         self.buildDependencies["kde/frameworks/extra-cmake-modules"] = None
