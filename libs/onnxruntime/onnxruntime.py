@@ -21,11 +21,11 @@ class subinfo(info.infoclass):
         self.description = " ONNX Runtime: cross-platform, high performance ML inferencing and training accelerator "
         self.webpage = "https://github.com/microsoft/onnxruntime"
 
-        VERSION = "1.27.0"
+        VERSION = "1.32.0"
         for ver in [VERSION]:
             self.targets[ver] = f"https://github.com/microsoft/onnxruntime/archive/refs/tags/v{ver}.zip"
             self.targetInstSrc[ver] = "onnxruntime-" + ver
-            self.targetDigests[ver] = ("14146bc2a9e0597a6bbbd58be60b37d629666497408ee7de030725f79a08ba3c", CraftHash.HashAlgorithm.SHA256)
+            self.targetDigests[ver] = ("63b55c8a095e729e7d26fec8ed1f6ea1dda310780c48bf0e4d1129d98abb8a46", CraftHash.HashAlgorithm.SHA256)
             self.targetConfigurePath[ver] = "cmake"
         self.defaultTarget = VERSION
 
