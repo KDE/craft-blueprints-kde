@@ -1,0 +1,42 @@
+commit 3c00ea18a2ac893d79f75c69308ad4be0bd26509
+Author: Volker Krause <vkrause@kde.org>
+Date:   Fri Dec 11 16:26:51 2026 +0100
+
+    Include KDECMakeSettings before the first find_package call
+    
+    Fixes the Android build with CMake 4, which otherwise fails on the
+    implicit find_package calls for Qt in the other included CMake files
+    here.
+    
+    (cherry picked from commit 271872648fd14d79a02b68bfa58695cb87aa0fef)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 550ba7d..f2cc9c5 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -21,6 +21,7 @@ set(CMAKE_MODULE_PATH ${ECM_MODULE_PATH})
+ 
+ include(KDECompilerSettings NO_POLICY_SCOPE)
+ include(KDEInstallDirs)
++include(KDECMakeSettings)
+ include(ECMAddTests)
+ include(ECMGenerateHeaders)
+ include(ECMQtDeclareLoggingCategory)
+@@ -29,6 +30,8 @@ include(ECMFeatureSummary)
+ include(ECMSetupVersion)
+ include(ECMQmlModule)
+ include(ECMGenerateQDoc)
++include(ECMGenerateExportHeader)
++
+ file(
+     GLOB_RECURSE ALL_CLANG_FORMAT_SOURCE_FILES
+     src/*.cpp
+@@ -94,8 +97,6 @@ if(GIT_SOURCE_TARBALL)
+         endif()
+     endif()
+ endif()
+-include(KDECMakeSettings)
+-include(ECMGenerateExportHeader)
+ 
+ include(ECMCheckOutboundLicense)
+ file(
