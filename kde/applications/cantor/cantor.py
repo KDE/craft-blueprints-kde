@@ -27,9 +27,7 @@ class subinfo(info.infoclass):
         if CraftCore.compiler.platform.isMacOS:
             self.runtimeDependencies["libs/expat"] = None
             self.runtimeDependencies["libs/webp"] = None
-        if CraftCore.compiler.platform.isWindows:
-            self.runtimeDependencies["binary/r-base"] = None
-        else:
+        if CraftCore.compiler.platform.isLinux:
             self.runtimeDependencies["libs/r-base"] = None
         self.runtimeDependencies["kde/frameworks/tier1/kconfig"] = None
         self.runtimeDependencies["kde/frameworks/tier2/kcrash"] = None
