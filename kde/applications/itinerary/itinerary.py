@@ -11,6 +11,10 @@ class subinfo(info.infoclass):
         self.versionInfo.setDefaultValues(gitUrl="https://invent.kde.org/pim/itinerary.git")
         self.description = "Digital travel assistant app"
 
+        # TODO also needed for 26.12.0
+        self.patchToApply["26.08.3"] = [("android-cmake-4-fix.patch", 1)]
+        self.patchLevel["26.08.3"] = 1
+
     def setDependencies(self):
         self.buildDependencies["virtual/base"] = None
         self.buildDependencies["kde/frameworks/extra-cmake-modules"] = None

@@ -1,0 +1,19 @@
+commit c5e2a5e9b6aa7e869ebf06ab1e3868f33e8ca339
+Author: Volker Krause <vkrause@kde.org>
+Date:   Fri Dec 11 16:59:30 2026 +0100
+
+    Fix CMake 4 build on Android
+    
+    (cherry picked from commit 9d300e59145c445b999d83c7c448948168a71613)
+
+diff --git a/src/kjniextras/CMakeLists.txt b/src/kjniextras/CMakeLists.txt
+index 404ead51e..ec8ed6dc2 100644
+--- a/src/kjniextras/CMakeLists.txt
++++ b/src/kjniextras/CMakeLists.txt
+@@ -5,5 +5,5 @@ if(NOT ANDROID)
+     return()
+ endif()
+ 
+-add_executable(kjnitest kjnitest.cpp)
++add_library(kjnitest kjnitest.cpp)
+ target_link_libraries(kjnitest PRIVATE Qt6::Core)
