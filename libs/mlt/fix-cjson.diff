@@ -1,0 +1,15 @@
+diff --git a/src/modules/plusgpl/CMakeLists.txt b/src/modules/plusgpl/CMakeLists.txt
+index e9bd982e40..cb28b83e08 100644
+--- a/src/modules/plusgpl/CMakeLists.txt
++++ b/src/modules/plusgpl/CMakeLists.txt
+@@ -10,6 +10,10 @@ add_library(mltplusgpl MODULE
+   image.c
+   utils.c utils.h
+ )
++# Prevent conflicts with external cjson
++if(NOT MSVC)
++  set_source_files_properties(cJSON.c PROPERTIES COMPILE_OPTIONS "-fvisibility=hidden")
++endif()
+ 
+ file(GLOB YML "*.yml")
+ add_custom_target(Other_plsugpl_Files SOURCES

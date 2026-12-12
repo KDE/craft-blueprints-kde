@@ -19,10 +19,11 @@ class subinfo(info.infoclass):
 
         self.svnTargets["master"] = "https://github.com/mltframework/mlt.git"
 
-        self.svnTargets["7a3319f"] = "https://github.com/mltframework/mlt.git||7a3319fc6dbfa2fbf8fe90b5b94344a210ce4f8c"
-        self.defaultTarget = "7a3319f"
+        self.svnTargets["c2eb239"] = "https://github.com/mltframework/mlt.git||c2eb23979eacbfaf5b06ba997f6e71651ed2ea60"
+        self.defaultTarget = "c2eb239"
 
-        self.patchToApply["7a3319f"] = []
+        self.patchToApply["c2eb239"] = []
+        self.patchToApply["c2eb239"] += [("fix-cjson.diff", 1)]
 
     def setDependencies(self):
         self.buildDependencies["dev-utils/pkgconf"] = None
