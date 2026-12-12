@@ -48,6 +48,7 @@ class Package(CMakePackageBase):
             "random",
             "regex",
             "safe_numerics",
+            "scope_exit",
             "serialization",
             "signals2",
             "system",

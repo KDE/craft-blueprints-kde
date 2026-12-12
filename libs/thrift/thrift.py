@@ -42,5 +42,5 @@ class Package(CMakePackageBase):
             "-DBUILD_JAVA=OFF",
             "-DBUILD_JAVASCRIPT=OFF",
             "-DWITH_QT5=OFF",
-            f"-DBoost_INCLUDE_DIR={CraftCore.standardDirs.craftRoot()}/include",
+            f"-DBoost_INCLUDE_DIR={CraftCore.standardDirs.craftRoot()}/include/boost-1_92",
         ]
