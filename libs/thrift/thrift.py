@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Stefan Gerlach <stefan.gerlach@uni.kn>
 
 import info
+from CraftCore import CraftCore
 from Package.CMakePackageBase import CMakePackageBase
 from Utils import CraftHash
 
@@ -40,5 +41,6 @@ class Package(CMakePackageBase):
             "-DBUILD_KOTLIN=OFF",
             "-DBUILD_JAVA=OFF",
             "-DBUILD_JAVASCRIPT=OFF",
-            "-DWITH_QT5=OFF"
+            "-DWITH_QT5=OFF",
+            f"-DBoost_INCLUDE_DIR={CraftCore.standardDirs.craftRoot()}/include",
         ]
