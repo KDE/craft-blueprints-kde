@@ -116,11 +116,11 @@ class Package(CMakePackageBase):
 
         # TODO: use available versions
         self.subinfo.options.configure.args += [
-            f"-DIxion_INCLUDE_DIR={OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/ixion-0.20",
-            f"-DOrcus_INCLUDE_DIR={OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/orcus-0.20",
+            f"-DIxion_INCLUDE_DIR={OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/ixion-0.21",
+            f"-DOrcus_INCLUDE_DIR={OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/orcus-0.22",
         ]
         if CraftCore.compiler.compiler.isMSVC:
-            self.subinfo.options.configure.args += f'-DCMAKE_CXX_FLAGS="-I{OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/boost-1_86 -EHsc"'
+            self.subinfo.options.configure.args += f'-DCMAKE_CXX_FLAGS="-I{OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/boost-1_92 -EHsc"'
 
     # required on macOS to find type_traits
     def _getEnv(self):
@@ -129,7 +129,7 @@ class Package(CMakePackageBase):
             return env
         sdk = subprocess.check_output(["xcrun", "--show-sdk-path"], text=True).strip()
         env["SDKROOT"] = sdk
-        env["PYTHONPATH"] = CraftCore.standardDirs.craftRoot() / "lib/python3.12/site-packages"
+        env["PYTHONPATH"] = CraftCore.standardDirs.craftRoot() / "lib/python3.14/site-packages"
         return env
 
     def configure(self):
