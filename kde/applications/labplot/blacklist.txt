@@ -15,7 +15,6 @@ lib/site-packages/.*
 bin/qmlls/.*
 bin/multimedia/.*
 bin/qtwebengine_devtools_resources\.pak
-bin/harfbuzz-subset\.dll
 bin/Qt6QmlCompiler\.dll
 bin/QtQuick/Controls/designer/.*
 
@@ -47,7 +46,6 @@ bin/kdewin\.dll
 bin/kdewin-qt\.dll
 bin/libgcrypt.*
 bin/phonon4qt5.*
-bin/brotlienc\.dll
 lib/cfitsio\.dll
 # used on macOS?
 #lib/.*
