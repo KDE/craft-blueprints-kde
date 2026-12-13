@@ -57,6 +57,10 @@ class Package(CMakePackageBase):
         # self.subinfo.options.configure.args += [f"-DR_EXECUTABLE={OsUtils.toUnixPath(os.path.join(self.r_dir, "R.exe"))}"]
         # self.subinfo.options.configure.args += [f"-DR_R_LIBRARY={OsUtils.toUnixPath(os.path.join(self.r_dir, "R.dll"))}"]
 
+        # explicitely disable R backend by setting R_EXECUTABLE to NOTFOUND
+        if not CraftCore.compiler.platform.isLinux:
+            self.subinfo.options.configure.args += ["-DR_EXECUTABLE=R_EXECUTABLE-NOTFOUND"]
+
         # pythonPath = CraftCore.settings.get("Paths", "PYTHON")
         self.subinfo.options.configure.args += [f"-DPython3_ROOT_DIR={CraftCore.standardDirs.craftRoot()}"]
 
