@@ -129,7 +129,10 @@ class Package(CMakePackageBase):
             return env
         sdk = subprocess.check_output(["xcrun", "--show-sdk-path"], text=True).strip()
         env["SDKROOT"] = sdk
-        env["PYTHONPATH"] = CraftCore.standardDirs.craftRoot() / "lib/python3.14/site-packages"
+        # Find Python site-packages dynamically
+        pythonSitePackages = glob.glob(os.path.join(CraftCore.standardDirs.craftRoot(), "lib/python*/site-packages"))
+        if pythonSitePackages:
+            env["PYTHONPATH"] = pythonSitePackages[0]
         return env
 
     def configure(self):
@@ -336,13 +339,20 @@ class Package(CMakePackageBase):
             defines = self.setDefaults(self.defines)
             appPath = self.getMacAppPath(defines)
 
-            # Remove python3.12 directory that MacDylibBundler wrongly copied to Frameworks
-            # (it copies lib/python3.12/site-packages as Frameworks/python3.12/site-packages,
+            # Remove any pythonX.Y directories that MacDylibBundler wrongly copied to Frameworks
+            # (it copies lib/pythonX.Y/site-packages as Frameworks/pythonX.Y/site-packages,
             # which rcodesign tries to treat as a bundle and fails because it lacks Info.plist)
-            wrongPythonDir = appPath / "Contents" / "Frameworks" / "python3.12"
-            if wrongPythonDir.exists():
-                shutil.rmtree(wrongPythonDir)
-                CraftCore.log.info(f"preArchive: Removed {wrongPythonDir} (wrong bundler artifact)")
+            frameworksDir = appPath / "Contents" / "Frameworks"
+            if frameworksDir.exists():
+                for item in frameworksDir.iterdir():
+                    if item.is_dir() and item.name.startswith("python3."):
+                        shutil.rmtree(item)
+                        CraftCore.log.info(f"preArchive: Removed {item} (wrong bundler artifact)")
+                # Also remove Python.framework if present (invalid structure for code signing)
+                pythonFramework = frameworksDir / "Python.framework"
+                if pythonFramework.exists():
+                    shutil.rmtree(pythonFramework)
+                    CraftCore.log.info(f"preArchive: Removed {pythonFramework} (invalid framework structure)")
 
             # Copy entitlements next to .app for signing
             entitlementsSource = self.sourceDir() / "labplot.entitlements"
@@ -353,9 +363,18 @@ class Package(CMakePackageBase):
             else:
                 CraftCore.log.warning(f"Entitlements source not found at: {entitlementsSource}")
 
+            # Find the Python version dynamically
             pythonSitePackageLocations = glob.glob(os.path.join(CraftCore.standardDirs.craftRoot(), "lib/python*/site-packages"))
-            pysideLocation = os.path.join(pythonSitePackageLocations[0], "PySide6")
-            shibokenLocation = os.path.join(pythonSitePackageLocations[0], "shiboken6")
+            if not pythonSitePackageLocations:
+                CraftCore.log.error("preArchive: No Python site-packages found")
+                return False
+            pythonSitePackages = pythonSitePackageLocations[0]
+            # Extract version from path (e.g., "lib/python3.14/site-packages" -> "3.14")
+            pythonVersion = os.path.basename(os.path.dirname(pythonSitePackages)).replace("python", "")
+            CraftCore.log.info(f"preArchive: Detected Python version {pythonVersion}")
+
+            pysideLocation = os.path.join(pythonSitePackages, "PySide6")
+            shibokenLocation = os.path.join(pythonSitePackages, "shiboken6")
 
             # Copy dylibs to Frameworks
             utils.copyFile(
@@ -374,9 +393,11 @@ class Package(CMakePackageBase):
                 linkOnly=False,
             )
 
-            pythonFrameworksPackages = os.path.join(appPath, "Contents/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages")
-            pysidePath = os.path.join(pythonFrameworksPackages, "PySide6")
-            shibokenPath = os.path.join(pythonFrameworksPackages, "shiboken6")
+            # Copy PySide6/shiboken6 Python packages to Frameworks/pythonX.Y/site-packages/
+            # (not Python.framework which has invalid structure for code signing)
+            frameworksSitePackages = os.path.join(appPath, f"Contents/Frameworks/python{pythonVersion}/site-packages")
+            pysidePath = os.path.join(frameworksSitePackages, "PySide6")
+            shibokenPath = os.path.join(frameworksSitePackages, "shiboken6")
 
             # Copy only required PySide6 modules (not all *.so which includes multimedia, 3D, etc.)
             os.makedirs(pysidePath, exist_ok=True)
