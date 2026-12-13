@@ -10,11 +10,16 @@ lib/systemd/user/plasma-kglobalaccel.service
 .*/libscanbuild/.*
 .*/libear/.*
 .*/include/module.modulemap
-# Blacklist entire lib/python3.12 to prevent it from being copied to Frameworks
+# Blacklist entire lib/pythonX.Y to prevent it from being copied to Frameworks
 # (labplot's preArchive() handles copying the required PySide6 files)
-lib/python3.12/.*
-lib/python3.12$
+lib/python3\.[0-9]+/.*
+lib/python3\.[0-9]+$
 .*/cpp-qt6-client-openapi-generator.jar
+
+# PySide6 nested app bundles break code signing - LabPlot doesn't need these Qt tools
+.*/PySide6/Designer\.app.*
+.*/PySide6/Linguist\.app.*
+.*/PySide6/Assistant\.app.*
 
 # Duplicate QML Models plugin conflicts with QtQmlModels.framework
 .*QtQml/Models/.*
