@@ -33,7 +33,6 @@ class Package(MesonPackageBase):
             "-Dtests=disabled",
             "-Dfreetype=enabled",
             f"-Dxcb={CraftCore.compiler.platform.isLinux.asEnabledDisabled}",
+            f"-Dxlib={CraftCore.compiler.platform.isLinux.asEnabledDisabled}",
             "-Dquartz=disabled",
         ]
-        if not CraftCore.compiler.platform.isLinux:
-            self.subinfo.options.configure.args += ["-Dxlib=disabled"]
