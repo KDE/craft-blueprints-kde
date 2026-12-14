@@ -348,11 +348,6 @@ class Package(CMakePackageBase):
                     if item.is_dir() and item.name.startswith("python3."):
                         shutil.rmtree(item)
                         CraftCore.log.info(f"preArchive: Removed {item} (wrong bundler artifact)")
-                # Also remove Python.framework if present (invalid structure for code signing)
-                pythonFramework = frameworksDir / "Python.framework"
-                if pythonFramework.exists():
-                    shutil.rmtree(pythonFramework)
-                    CraftCore.log.info(f"preArchive: Removed {pythonFramework} (invalid framework structure)")
 
             # Copy entitlements next to .app for signing
             entitlementsSource = self.sourceDir() / "labplot.entitlements"
@@ -393,9 +388,8 @@ class Package(CMakePackageBase):
                 linkOnly=False,
             )
 
-            # Copy PySide6/shiboken6 Python packages to Frameworks/pythonX.Y/site-packages/
-            # (not Python.framework which has invalid structure for code signing)
-            frameworksSitePackages = os.path.join(appPath, f"Contents/Frameworks/python{pythonVersion}/site-packages")
+            # Copy PySide6/shiboken6 Python packages to Python.framework site-packages
+            frameworksSitePackages = os.path.join(appPath, f"Contents/Frameworks/Python.framework/Versions/{pythonVersion}/lib/python{pythonVersion}/site-packages")
             pysidePath = os.path.join(frameworksSitePackages, "PySide6")
             shibokenPath = os.path.join(frameworksSitePackages, "shiboken6")
 

@@ -14,10 +14,6 @@ lib/systemd/user/plasma-kglobalaccel.service
 # (labplot's preArchive() handles copying the required PySide6 files)
 lib/python3\.[0-9]+/.*
 lib/python3\.[0-9]+$
-# Python.framework has invalid structure for code signing - exclude it entirely
-# labplot links against the dylib directly, not the framework
-lib/Python\.framework/.*
-lib/Python\.framework$
 .*/cpp-qt6-client-openapi-generator.jar
 
 # PySide6 nested app bundles break code signing - LabPlot doesn't need these Qt tools
