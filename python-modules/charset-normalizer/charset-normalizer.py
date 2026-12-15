@@ -8,7 +8,7 @@ class subinfo(info.infoclass):
     def setTargets(self):
         for ver in ["3.5.2"]:
             self.svnTargets[ver] = ""
-        self.defaultTarget = "3.5.2"
+        self.defaultTarget = "3.5.3"
         self.releaseManagerId = 55366
         self.description = "The Real First Universal Charset Detector"
 
