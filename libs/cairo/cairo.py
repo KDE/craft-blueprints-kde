@@ -10,7 +10,7 @@ class subinfo(info.infoclass):
             self.targets[ver] = "https://www.cairographics.org/releases/cairo-" + ver + ".tar.xz"
             self.targetInstSrc[ver] = "cairo-" + ver
         self.targetDigests["1.18.4"] = (["445ed8208a6e4823de1226a74ca319d3600e83f6369f99b14265006599c32ccb"], CraftHash.HashAlgorithm.SHA256)
-        self.patchLevel["1.18.4"] = 2
+        self.patchLevel["1.18.4"] = 3
 
         self.description = "Multi-platform 2D graphics library"
         self.defaultTarget = "1.18.4"
@@ -35,4 +35,5 @@ class Package(MesonPackageBase):
             f"-Dxcb={CraftCore.compiler.platform.isLinux.asEnabledDisabled}",
             f"-Dxlib={CraftCore.compiler.platform.isLinux.asEnabledDisabled}",
             "-Dquartz=disabled",
+            "-Dlzo=disabled",
         ]
