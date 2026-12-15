@@ -6,7 +6,7 @@ from Utils import CraftHash
 
 class subinfo(info.infoclass):
     def setTargets(self):
-        for ver in ["2.1.6", "2.2.3", "2.3.5", "2.5.1", "2.5.3", "2.5.4"]:
+        for ver in ["2.1.6", "2.2.3", "2.3.5", "2.5.1", "2.5.3", "2.5.4", "2.6.4"]:
             self.targets[ver] = f"https://github.com/FluidSynth/fluidsynth/archive/v{ver}.tar.gz"
             self.targetInstSrc[ver] = f"fluidsynth-{ver}"
         self.targetDigests["2.1.6"] = (["328fc290b5358544d8dea573f81cb1e97806bdf49e8507db067621242f3f0b8a"], CraftHash.HashAlgorithm.SHA256)
@@ -15,6 +15,7 @@ class subinfo(info.infoclass):
         self.targetDigests["2.5.1"] = (["10b2e32ba78c72ac1384965c66df06443a4bd0ab968dcafaf8fa17086001bf03"], CraftHash.HashAlgorithm.SHA256)
         self.targetDigests["2.5.3"] = (["6f247edfb4b91b927efc68c8884cec2ec345c8007afe6b59558cc52a67ef2517"], CraftHash.HashAlgorithm.SHA256)
         self.targetDigests["2.5.4"] = (["72f5720328fe44e2e5c67813885f0a6b4b004d048bd2eeeb0c0064074ebff530"], CraftHash.HashAlgorithm.SHA256)
+        self.targetDigests["2.6.4"] = (["ee31ce876b17ab2d0e65f8f53269e99994e9b0621bf870dfdd1d2da750a10f9f"], CraftHash.HashAlgorithm.SHA256)
         self.patchToApply["2.1.6"] = [("fluidsynth-2.1.6-20210129.diff", 1)]
         self.patchToApply["2.5.1"] = [("fluidsynth-2.5.1-20260104.diff", 1)]
         self.patchToApply["2.5.3"] = [("fluidsynth-2.5.1-20260104.diff", 1)]
@@ -23,7 +24,7 @@ class subinfo(info.infoclass):
         self.description = "FluidSynth is a real-time software synthesizer based on the SoundFont 2 specifications and has reached widespread distribution."
         self.webpage = "http://www.fluidsynth.org/"
         self.releaseManagerId = 10437
-        self.defaultTarget = "2.5.3"
+        self.defaultTarget = "2.6.4"
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
