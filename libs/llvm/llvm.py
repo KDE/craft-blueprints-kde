@@ -32,6 +32,8 @@ class subinfo(info.infoclass):
         self.patchToApply["23.1.7"] = [(".20.1.0", 1)]
         if CraftCore.compiler.compiler.isMSVC:
             self.patchToApply["23.1.7"] += [("llvm-23.1.7-20261204.diff", 1)]
+            if CraftCore.compiler.architecture.isArm:
+                self.patchToApply["23.1.7"] += [("llvm-23.1.7-msvc-arm64-ice.diff", 1)]
         self.targetDigests["15.0.2"] = (
             ["7877cd67714728556a79e5ec0cc72d66b6926448cf73b12b2cb901b268f7a872"],
             CraftHash.HashAlgorithm.SHA256,
