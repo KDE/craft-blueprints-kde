@@ -57,6 +57,7 @@ class Package(CraftPackageObject.get("kde").pattern):
         self.blacklist_file.append(self.blueprintDir() / "blacklist.txt")
         if CraftCore.compiler.platform.isMacOS:
             self.blacklist_file.append(self.blueprintDir() / "blacklist_mac.txt")
+        self.addExecutableFilter(r"bin/(?!(kaichat|update-mime-database|kio|dbus|snoretoast)).*")
         self.defines["alias"] = "kaichat"
         self.defines["icon"] = self.blueprintDir() / "kaichat.ico"
         self.defines["icon_png"] = self.blueprintDir() / "150-apps-kaichat.png"
