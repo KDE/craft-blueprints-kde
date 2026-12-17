@@ -45,4 +45,5 @@ class Package(CraftPackageObject.get("kde").pattern):
 
         if CraftCore.compiler.platform.isMacOS:
             self.ignoredPackages.append("libs/dbus")
+        self.addExecutableFilter(r"bin/(?!(kmcpclientinspector|update-mime-database|kio|dbus|snoretoast)).*")
         return super().createPackage()
