@@ -17,3 +17,6 @@ bin/org/.*
 bin/org.kde.kdecoration2/.*
 bin/QtQuick/.*
 bin/QtQuick.2/.*
+
+# no systemsettings to load the kcm
+plugins/kf6/kcms/kcm_debugsettings\..*
