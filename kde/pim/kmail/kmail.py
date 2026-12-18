@@ -44,6 +44,7 @@ class subinfo(info.infoclass):
         self.runtimeDependencies["kde/frameworks/tier2/kstatusnotifieritem"] = None
         self.runtimeDependencies["kde/frameworks/tier3/kbookmarks"] = None
         self.runtimeDependencies["kde/frameworks/tier3/kcmutils"] = None
+        self.runtimeDependencies["kde/frameworks/tier3/kconfigwidgets"] = None
         self.runtimeDependencies["kde/frameworks/tier3/kiconthemes"] = None
         self.runtimeDependencies["kde/frameworks/tier3/kio"] = None
         self.runtimeDependencies["kde/frameworks/tier3/knotifications"] = None
@@ -54,9 +55,6 @@ class subinfo(info.infoclass):
         self.runtimeDependencies["kde/pim/akonadi"] = None
         self.runtimeDependencies["kde/pim/akonadi-contacts"] = None
         self.runtimeDependencies["kde/pim/akonadi-mime"] = None
-        self.runtimeDependencies["kde/pim/kimap"] = None
-        self.runtimeDependencies["kde/frameworks/tier1/ktexttemplate"] = None
-        self.runtimeDependencies["kde/frameworks/tier1/kcalendarcore"] = None
         self.runtimeDependencies["kde/pim/kidentitymanagement"] = None
         self.runtimeDependencies["kde/pim/kldap"] = None
         self.runtimeDependencies["kde/pim/kmailtransport"] = None
@@ -73,6 +71,8 @@ class subinfo(info.infoclass):
         self.runtimeDependencies["kde/libs/ktextaddons"] = None
         if CraftCore.compiler.platform.isLinux or CraftCore.compiler.platform.isFreeBSD:
             self.runtimeDependencies["kde/plasma/plasma-activities"] = None
+        if not CraftCore.compiler.platform.isWindows:
+            self.runtimeDependencies["kde/pim/akonadi-search"] = None
 
         # runtime only
         self.runtimeDependencies["kde/pim/kmail-account-wizard"] = None
