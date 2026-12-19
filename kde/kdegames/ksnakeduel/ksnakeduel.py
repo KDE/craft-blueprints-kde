@@ -6,10 +6,7 @@ class subinfo(info.infoclass):
     def setTargets(self):
         self.versionInfo.setDefaultValues()
 
-        self.description = "KSnakeduel"
-
-        self.patchToApply["21.12.3"] = [("0001-Add-missing-KCoreAddons-link.patch", 1)]
-        self.patchLevel["21.12.3"] = 1
+        self.description = "KSnakeDuel"
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
