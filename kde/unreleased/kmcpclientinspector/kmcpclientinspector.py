@@ -20,11 +20,14 @@ class subinfo(info.infoclass):
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
+        self.buildDependencies["kde/frameworks/extra-cmake-modules"] = None
         self.runtimeDependencies["libs/qt/qtbase"] = None
         self.runtimeDependencies["kde/frameworks/tier1/kcoreaddons"] = None
         self.runtimeDependencies["kde/frameworks/tier1/ki18n"] = None
         self.runtimeDependencies["kde/frameworks/tier2/kcrash"] = None
+        self.runtimeDependencies["kde/frameworks/tier2/kdoctools"] = None
         self.runtimeDependencies["kde/frameworks/tier3/kxmlgui"] = None
+        self.runtimeDependencies["kde/frameworks/tier3/kiconthemes"] = None
         self.runtimeDependencies["kde/plasma/breeze"] = None
         self.runtimeDependencies["kde/frameworks/tier3/knotifyconfig"] = None
         self.runtimeDependencies["kde/frameworks/tier1/syntax-highlighting"] = None
@@ -42,7 +45,13 @@ class Package(CraftPackageObject.get("kde").pattern):
         self.defines["shortcuts"] = [
             {"name": "KMCpClientInspector", "target": "bin/kmcpclientinspector.exe", "description": self.subinfo.description, "appId": "kmcpclientinspector"}
         ]
+        self.blacklist_file.append(self.blueprintDir() / "blacklist.txt")
+        if CraftCore.compiler.platform.isMacOS:
+            self.blacklist_file.append(self.blueprintDir() / "blacklist_mac.txt")
         self.defines["alias"] = "kmcpclientinspector"
+        self.defines["icon"] = self.blueprintDir() / "kmcpclientinspector.ico"
+        self.defines["icon_png"] = self.blueprintDir() / "150-apps-kmcpclientinspector.png"
+        self.defines["icon_png_44"] = self.blueprintDir() / "44-apps-kmcpclientinspector.png"
 
         if CraftCore.compiler.platform.isMacOS:
             self.ignoredPackages.append("libs/dbus")
