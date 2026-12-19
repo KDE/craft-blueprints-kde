@@ -40,7 +40,7 @@ class Package(CMakePackageBase):
             "-DARROW_BUILD_STATIC=OFF",
             "-DARROW_BUILD_SHARED=ON",
             "-DARROW_DEPENDENCY_USE_SHARED=ON",
-            "-DARROW_WITH_SNAPPY=OFF",
+            "-DARROW_WITH_SNAPPY=ON",
             "-DARROW_WITH_BROTLI=ON",
             "-DARROW_WITH_LZ4=ON",
             "-DARROW_WITH_ZSTD=ON",
