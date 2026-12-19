@@ -42,5 +42,6 @@ class Package(CraftPackageObject.get("kde").pattern):
 
     def createPackage(self):
         self.blacklist_file.append(self.blueprintDir() / "blacklist.txt")
-        self.defines["shortcuts"] = [{"name": "AccountWizard", "target": "bin/accountwizard.exe", "description": self.subinfo.description}]
+        self.defines["shortcuts"] = [{"name": "KMail Import Wizard", "target": "bin/akonadiimportwizard.exe", "description": self.subinfo.description}]
+        self.defines["alias"] = "akonadiimportwizard"
         return super().createPackage()
