@@ -11,8 +11,8 @@ class subinfo(info.infoclass):
         self.options.dynamic.registerOption("buildReleaseAndDebug", False)
         self.options.dynamic.registerOption("libInfix", "")
         self.options.dynamic.registerOption("useLtcg", False)
-        self.options.dynamic.registerOption("withDBus", not CraftCore.compiler.platform.isAndroid)
-        self.options.dynamic.registerOption("withGlib", not CraftCore.compiler.platform.isWindows and not CraftCore.compiler.platform.isAndroid)
+        self.options.dynamic.registerOption("withDBus", not CraftCore.compiler.platform.isMobile)
+        self.options.dynamic.registerOption("withGlib", not CraftCore.compiler.platform.isWindows and not CraftCore.compiler.platform.isMobile)
         self.options.dynamic.registerOption("withICU", self.options.isActive("libs/icu"))
         self.options.dynamic.registerOption("withHarfBuzz", self.options.isActive("libs/harfbuzz"))
         self.options.dynamic.registerOption("withPCRE2", self.options.isActive("libs/pcre2"))
@@ -159,6 +159,11 @@ class Package(CraftPackageObject.get("libs/qt6").pattern):
             self.subinfo.options.configure.args += [f"-DANDROID_ABI={CraftCore.compiler.architecture.androidAbi}", "-DECM_THREADS_WORKAROUND=OFF"]
         elif CraftCore.compiler.platform.isMacOS:
             self.subinfo.options.configure.args += ["-DQT_NO_HANDLE_APPLE_SINGLE_ARCH_CROSS_COMPILING=ON"]
+        elif CraftCore.compiler.platform.isIOS:
+            self.subinfo.options.configure.args += [
+                f"-DQT_HOST_PATH={CraftCore.standardDirs.craftHostRoot()}",
+                f"-DQT_UIKIT_SDK={CraftCore.compiler.appleSdk}",
+            ]
 
     def configure(self):
         if CraftCore.compiler.platform.isAndroid:
