@@ -37,7 +37,7 @@ class Package(CMakePackageBase):
         # to find mdds header
         mdds_version = CraftPackageObject.get("libs/mdds").instance.version
         mdds_suffix = ".".join(mdds_version.split(".")[:2])
-        self.subinfo.options.configure.args += f'-DMDDS_INCLUDEDIR="{OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/mdds-{mdds_suffix}"'
+        self.subinfo.options.configure.args += [f"-DMDDS_INCLUDEDIR={OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/mdds-{mdds_suffix}"]
         if CraftCore.compiler.compiler.isMSVC:
             self.subinfo.options.configure.args += '-DCMAKE_CXX_FLAGS="-EHsc -DBOOST_ALL_NO_LIB"'
         if CraftCore.compiler.platform.isLinux and isinstance(self, AppImagePackager):
