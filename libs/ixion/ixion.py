@@ -2,11 +2,11 @@
 # SPDX-FileCopyrightText: 2025 Stefan Gerlach <stefan.gerlach@uni.kn>
 
 import info
+from Blueprints.CraftPackageObject import CraftPackageObject
 from CraftCore import CraftCore
 from CraftOS.osutils import OsUtils
 from Package.CMakePackageBase import CMakePackageBase
 from Packager.AppImagePackager import AppImagePackager
-from Blueprints.CraftPackageObject import CraftPackageObject
 from Utils import CraftHash
 
 

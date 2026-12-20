@@ -6,8 +6,10 @@ import os
 import shutil
 import subprocess
 
-import info
 import utils
+
+import info
+from Blueprints.CraftPackageObject import CraftPackageObject
 from Blueprints.CraftVersion import CraftVersion
 from CraftCore import CraftCore
 from CraftOS.osutils import OsUtils
@@ -15,7 +17,6 @@ from Package.CMakePackageBase import CMakePackageBase
 from Packager.AppImagePackager import AppImagePackager
 from Packager.AppxPackager import AppxPackager
 from Packager.NullsoftInstallerPackager import NullsoftInstallerPackager
-from Blueprints.CraftPackageObject import CraftPackageObject
 
 
 class subinfo(info.infoclass):
