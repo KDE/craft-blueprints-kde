@@ -8,7 +8,6 @@ import subprocess
 
 import info
 import utils
-
 from Blueprints.CraftPackageObject import CraftPackageObject
 from Blueprints.CraftVersion import CraftVersion
 from CraftCore import CraftCore
