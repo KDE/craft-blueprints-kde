@@ -124,25 +124,26 @@ class Package(CraftPackageObject.get("libs/qt6").pattern):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
 
+        systemLibs = self.subinfo.options.buildStatic.inverted
         self.subinfo.options.configure.args += [
             # sometimes qt fails to pic up the basic things
             f"-DCMAKE_CXX_STANDARD_INCLUDE_DIRECTORIES={CraftCore.standardDirs.craftRoot()}/include",
             "-DFEATURE_pkg_config=ON",
-            "-DFEATURE_system_sqlite=ON",
-            "-DFEATURE_system_zlib=ON",
-            f"-DFEATURE_system_libb2={self.subinfo.options.isActive('libs/libb2').asOnOff}",
-            f"-DFEATURE_system_freetype={self.subinfo.options.isActive('libs/freetype').asOnOff}",
-            f"-DFEATURE_system_jpeg={self.subinfo.options.isActive('libs/libjpeg-turbo').asOnOff}",
+            f"-DFEATURE_system_sqlite={systemLibs.asOnOff}",
+            f"-DFEATURE_system_zlib={systemLibs.asOnOff}",
+            f"-DFEATURE_system_libb2={(systemLibs and self.subinfo.options.isActive('libs/libb2')).asOnOff}",
+            f"-DFEATURE_system_freetype={(systemLibs and self.subinfo.options.isActive('libs/freetype')).asOnOff}",
+            f"-DFEATURE_system_jpeg={(systemLibs and self.subinfo.options.isActive('libs/libjpeg-turbo')).asOnOff}",
             "-DQT_FEATURE_sql_odbc=OFF",
-            "-DFEATURE_openssl_linked=ON",
+            f"-DFEATURE_openssl_linked={systemLibs.asOnOff}",
             "-DQT_BUILD_EXAMPLES=OFF",
-            f"-DFEATURE_system_pcre2={self.subinfo.options.dynamic.withPCRE2.asOnOff}",
-            f"-DFEATURE_system_harfbuzz={self.subinfo.options.dynamic.withHarfBuzz.asOnOff}",
-            f"-DFEATURE_icu={self.subinfo.options.dynamic.withICU.asOnOff}",
-            f"-DFEATURE_dbus={self.subinfo.options.dynamic.withDBus.asOnOff}",
+            f"-DFEATURE_system_pcre2={(systemLibs and self.subinfo.options.dynamic.withPCRE2).asOnOff}",
+            f"-DFEATURE_system_harfbuzz={(systemLibs and self.subinfo.options.dynamic.withHarfBuzz).asOnOff}",
+            f"-DFEATURE_icu={(systemLibs and self.subinfo.options.dynamic.withICU).asOnOff}",
+            f"-DFEATURE_dbus={(systemLibs and self.subinfo.options.dynamic.withDBus).asOnOff}",
             "-DFEATURE_dbus_linked=OFF",
-            f"-DFEATURE_glib={self.subinfo.options.dynamic.withGlib.asOnOff}",
-            f"-DFEATURE_fontconfig={self.subinfo.options.dynamic.withFontConfig.asOnOff}",
+            f"-DFEATURE_glib={(systemLibs and self.subinfo.options.dynamic.withGlib).asOnOff}",
+            f"-DFEATURE_fontconfig={(systemLibs and self.subinfo.options.dynamic.withFontConfig).asOnOff}",
             f"-DQT_FEATURE_accessibility={self.subinfo.options.dynamic.withAccessibility.asOnOff}",
             f"-DCMAKE_INTERPROCEDURAL_OPTIMIZATION={self.subinfo.options.dynamic.useLtcg.asOnOff}",
         ]
