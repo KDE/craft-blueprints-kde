@@ -23,6 +23,7 @@ class subinfo(info.infoclass):
         self.runtimeDependencies["libs/qt6/qtopenapi"] = None
         self.runtimeDependencies["libs/qt6/qtlocation"] = None
         self.runtimeDependencies["libs/qt6/qtpositioning"] = None
+        self.buildDependencies["kde/frameworks/extra-cmake-modules"] = None
         self.buildDependencies["dev-utils/jdk"] = None
         self.buildDependencies["dev-utils/openapi-generator-cli"] = None
 
