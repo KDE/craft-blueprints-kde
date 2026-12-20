@@ -8,6 +8,7 @@ import subprocess
 
 import info
 import utils
+from Blueprints.CraftPackageObject import CraftPackageObject
 from Blueprints.CraftVersion import CraftVersion
 from CraftCore import CraftCore
 from CraftOS.osutils import OsUtils
@@ -26,9 +27,9 @@ class subinfo(info.infoclass):
 
         for ver in ["2.9.0"]:
             self.targets[ver] = "https://download.kde.org/stable/labplot/%s/labplot-%s.tar.xz" % (ver, ver)
-        for ver in ["2.10.0", "2.10.1", "2.11.1", "2.12.0", "2.12.1"]:
+        for ver in ["2.10.0", "2.10.1", "2.11.1", "2.12.0", "2.12.1", "3.0.0"]:
             self.targets[ver] = "https://download.kde.org/stable/labplot/labplot-%s.tar.xz" % ver
-        for ver in ["2.9.0", "2.10.0", "2.10.1", "2.11.1", "2.12.0", "2.12.1"]:
+        for ver in ["2.9.0", "2.10.0", "2.10.1", "2.11.1", "2.12.0", "2.12.1", "3.0.0"]:
             self.targetInstSrc[ver] = "labplot-%s" % ver
         # beta versions
         # for ver in ["2.8.99"]:
@@ -40,7 +41,7 @@ class subinfo(info.infoclass):
         self.patchToApply["2.12.1"] = [("labplot-2.12.1.patch", 1)]
         self.patchLevel["2.12.1"] = 1
 
-        self.defaultTarget = "2.12.1"
+        self.defaultTarget = "3.0.0"
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
@@ -50,22 +51,21 @@ class subinfo(info.infoclass):
         self.runtimeDependencies["libs/libzip"] = None
         self.runtimeDependencies["libs/liblz4"] = None
         # netcdf installation is broken for MSVC atm
-        if not CraftCore.compiler.compiler.isMSVC and not CraftCore.compiler.platform.isMacOS:
+        if not CraftCore.compiler.compiler.isMSVC:
             self.runtimeDependencies["libs/netcdf"] = None
-        if not CraftCore.compiler.platform.isMacOS:
-            self.runtimeDependencies["libs/hdf5"] = None
-            self.runtimeDependencies["libs/orcus"] = None
-            self.runtimeDependencies["libs/cfitsio"] = None
-            self.runtimeDependencies["libs/libfftw"] = None
+        self.runtimeDependencies["libs/hdf5"] = None
+        self.runtimeDependencies["libs/orcus"] = None
+        self.runtimeDependencies["libs/cfitsio"] = None
+        self.runtimeDependencies["libs/libfftw"] = None
+        self.runtimeDependencies["libs/arrow"] = None
 
         if CraftCore.compiler.platform.isMacOS:
             self.runtimeDependencies["libs/expat"] = None
             self.runtimeDependencies["libs/webp"] = None
 
         self.runtimeDependencies["kde/applications/cantor"] = None
-        if not CraftCore.compiler.platform.isMacOS:
-            self.runtimeDependencies["libs/qt6/qtserialport"] = None
-            self.runtimeDependencies["libs/qt6/qtmqtt"] = None
+        self.runtimeDependencies["libs/qt6/qtserialport"] = None
+        self.runtimeDependencies["libs/qt6/qtmqtt"] = None
         self.runtimeDependencies["kde/frameworks/tier1/breeze-icons"] = None
         self.runtimeDependencies["kde/frameworks/tier1/karchive"] = None
         self.runtimeDependencies["kde/frameworks/tier1/kconfig"] = None
@@ -76,10 +76,9 @@ class subinfo(info.infoclass):
         self.runtimeDependencies["kde/frameworks/tier2/kcrash"] = None
         self.runtimeDependencies["kde/frameworks/tier3/kiconthemes"] = None
         self.runtimeDependencies["kde/plasma/breeze"] = None
-        if not CraftCore.compiler.platform.isMacOS:
-            self.runtimeDependencies["qt-libs/poppler"] = None
-            self.runtimeDependencies["libs/matio"] = None
-            self.runtimeDependencies["libs/discount"] = None
+        self.runtimeDependencies["qt-libs/poppler"] = None
+        self.runtimeDependencies["libs/matio"] = None
+        self.runtimeDependencies["libs/discount"] = None
         if CraftCore.compiler.platform.isWindows:
             self.runtimeDependencies["libs/qt6/qtwebsockets"] = None
         # required on macOS currently
@@ -116,13 +115,19 @@ class Package(CMakePackageBase):
             # eigen/Sparse not found in gitlab builds
             self.subinfo.options.configure.args += ["-DENABLE_EIGEN3=OFF"]
 
-        # TODO: use available versions
+        # to find mdds and ixion header
+        ixion_version = CraftPackageObject.get("libs/ixion").instance.version
+        ixion_suffix = ".".join(ixion_version.split(".")[:2])
+        orcus_version = CraftPackageObject.get("libs/orcus").instance.version
+        orcus_suffix = ".".join(orcus_version.split(".")[:2])
         self.subinfo.options.configure.args += [
-            f"-DIxion_INCLUDE_DIR={OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/ixion-0.20",
-            f"-DOrcus_INCLUDE_DIR={OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/orcus-0.20",
+            f"-DIxion_INCLUDE_DIR={OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/ixion-{ixion_suffix}",
+            f"-DOrcus_INCLUDE_DIR={OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/orcus-{orcus_suffix}",
         ]
         if CraftCore.compiler.compiler.isMSVC:
-            self.subinfo.options.configure.args += f'-DCMAKE_CXX_FLAGS="-I{OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/boost-1_86 -EHsc"'
+            boost_version = CraftPackageObject.get("libs/boost").instance.version
+            boost_suffix = "_".join(boost_version.split(".")[:2])
+            self.subinfo.options.configure.args += f'-DCMAKE_CXX_FLAGS="-I{OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/boost-{boost_suffix} -EHsc"'
 
     # required on macOS to find type_traits
     def _getEnv(self):
@@ -131,7 +136,10 @@ class Package(CMakePackageBase):
             return env
         sdk = subprocess.check_output(["xcrun", "--show-sdk-path"], text=True).strip()
         env["SDKROOT"] = sdk
-        env["PYTHONPATH"] = CraftCore.standardDirs.craftRoot() / "lib/python3.12/site-packages"
+        # Find Python site-packages dynamically
+        pythonSitePackages = glob.glob(os.path.join(CraftCore.standardDirs.craftRoot(), "lib/python*/site-packages"))
+        if pythonSitePackages:
+            env["PYTHONPATH"] = pythonSitePackages[0]
         return env
 
     def configure(self):
@@ -338,13 +346,15 @@ class Package(CMakePackageBase):
             defines = self.setDefaults(self.defines)
             appPath = self.getMacAppPath(defines)
 
-            # Remove python3.12 directory that MacDylibBundler wrongly copied to Frameworks
-            # (it copies lib/python3.12/site-packages as Frameworks/python3.12/site-packages,
+            # Remove any pythonX.Y directories that MacDylibBundler wrongly copied to Frameworks
+            # (it copies lib/pythonX.Y/site-packages as Frameworks/pythonX.Y/site-packages,
             # which rcodesign tries to treat as a bundle and fails because it lacks Info.plist)
-            wrongPythonDir = appPath / "Contents" / "Frameworks" / "python3.12"
-            if wrongPythonDir.exists():
-                shutil.rmtree(wrongPythonDir)
-                CraftCore.log.info(f"preArchive: Removed {wrongPythonDir} (wrong bundler artifact)")
+            frameworksDir = appPath / "Contents" / "Frameworks"
+            if frameworksDir.exists():
+                for item in frameworksDir.iterdir():
+                    if item.is_dir() and item.name.startswith("python3."):
+                        shutil.rmtree(item)
+                        CraftCore.log.info(f"preArchive: Removed {item} (wrong bundler artifact)")
 
             # Copy entitlements next to .app for signing
             entitlementsSource = self.sourceDir() / "labplot.entitlements"
@@ -355,9 +365,18 @@ class Package(CMakePackageBase):
             else:
                 CraftCore.log.warning(f"Entitlements source not found at: {entitlementsSource}")
 
+            # Find the Python version dynamically
             pythonSitePackageLocations = glob.glob(os.path.join(CraftCore.standardDirs.craftRoot(), "lib/python*/site-packages"))
-            pysideLocation = os.path.join(pythonSitePackageLocations[0], "PySide6")
-            shibokenLocation = os.path.join(pythonSitePackageLocations[0], "shiboken6")
+            if not pythonSitePackageLocations:
+                CraftCore.log.error("preArchive: No Python site-packages found")
+                return False
+            pythonSitePackages = pythonSitePackageLocations[0]
+            # Extract version from path (e.g., "lib/python3.14/site-packages" -> "3.14")
+            pythonVersion = os.path.basename(os.path.dirname(pythonSitePackages)).replace("python", "")
+            CraftCore.log.info(f"preArchive: Detected Python version {pythonVersion}")
+
+            pysideLocation = os.path.join(pythonSitePackages, "PySide6")
+            shibokenLocation = os.path.join(pythonSitePackages, "shiboken6")
 
             # Copy dylibs to Frameworks
             utils.copyFile(
@@ -376,9 +395,10 @@ class Package(CMakePackageBase):
                 linkOnly=False,
             )
 
-            pythonFrameworksPackages = os.path.join(appPath, "Contents/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages")
-            pysidePath = os.path.join(pythonFrameworksPackages, "PySide6")
-            shibokenPath = os.path.join(pythonFrameworksPackages, "shiboken6")
+            # Copy PySide6/shiboken6 Python packages to Python.framework site-packages
+            frameworksSitePackages = os.path.join(appPath, f"Contents/Frameworks/Python.framework/Versions/{pythonVersion}/lib/python{pythonVersion}/site-packages")
+            pysidePath = os.path.join(frameworksSitePackages, "PySide6")
+            shibokenPath = os.path.join(frameworksSitePackages, "shiboken6")
 
             # Copy only required PySide6 modules (not all *.so which includes multimedia, 3D, etc.)
             os.makedirs(pysidePath, exist_ok=True)

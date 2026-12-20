@@ -154,6 +154,7 @@ class Package(PipPackageBase):
                 # Patch the wrapper to directly import the entry point instead of using metadata
                 # Must patch in imageDir (not craftRoot) since that's what gets merged
                 # Also add site-packages to sys.path since --prefix installs there
+                # The wrapper detects the Python version at runtime to find the correct site-packages
                 shiboken6_wrapper = imageDir / "bin" / "shiboken6"
                 if shiboken6_wrapper.exists():
                     with open(shiboken6_wrapper, "w") as f:
@@ -163,9 +164,11 @@ class Package(PipPackageBase):
                             "import sys\n"
                             "import os\n"
                             "# Add site-packages to path (--prefix installs there)\n"
+                            "# Detect Python version at runtime to find correct site-packages\n"
                             "script_dir = os.path.dirname(os.path.realpath(__file__))\n"
                             "craft_root = os.path.dirname(script_dir)\n"
-                            "site_packages = os.path.join(craft_root, 'lib', 'python3.12', 'site-packages')\n"
+                            "py_ver = f'python{sys.version_info.major}.{sys.version_info.minor}'\n"
+                            "site_packages = os.path.join(craft_root, 'lib', py_ver, 'site-packages')\n"
                             "if site_packages not in sys.path:\n"
                             "    sys.path.insert(0, site_packages)\n"
                             "from shiboken6_generator.scripts.shiboken_tool import main\n"

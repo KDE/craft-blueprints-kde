@@ -19,13 +19,13 @@ class subinfo(info.infoclass):
         self.runtimeDependencies["kde/frameworks/tier2/kdoctools"] = None
         self.runtimeDependencies["kde/frameworks/tier1/ki18n"] = None
         self.runtimeDependencies["kde/frameworks/tier1/kitemmodels"] = None
+        self.runtimeDependencies["kde/frameworks/tier1/kwidgetsaddons"] = None
         self.runtimeDependencies["kde/frameworks/tier3/ktextwidgets"] = None
         self.runtimeDependencies["kde/frameworks/tier3/kxmlgui"] = None
         self.runtimeDependencies["kde/frameworks/tier2/kcrash"] = None
         self.runtimeDependencies["kde/frameworks/tier2/kcontacts"] = None
         self.runtimeDependencies["kde/frameworks/tier1/kcalendarcore"] = None
         self.runtimeDependencies["kde/frameworks/tier2/kmime"] = None
-        self.runtimeDependencies["kde/pim/kpimtextedit"] = None
         self.runtimeDependencies["kde/pim/akonadi"] = None
         self.runtimeDependencies["kde/pim/akonadi-mime"] = None
         self.runtimeDependencies["kde/pim/libkdepim"] = None
@@ -35,6 +35,8 @@ class subinfo(info.infoclass):
             self.runtimeDependencies["kde/pim/akonadi-contacts"] = None
             self.runtimeDependencies["kde/pim/calendarsupport"] = None
             self.runtimeDependencies["kde/pim/messagelib"] = None
+            self.runtimeDependencies["kde/pim/akonadi-search"] = None
+            self.runtimeDependencies["libs/xapian-core"] = None
 
 
 class Package(CraftPackageObject.get("kde").pattern):

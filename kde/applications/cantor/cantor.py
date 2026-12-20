@@ -11,7 +11,6 @@ class subinfo(info.infoclass):
     def setTargets(self):
         self.versionInfo.setDefaultValues()
         self.description = "Cantor"
-        self.defaultTarget = "master"
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
@@ -27,9 +26,7 @@ class subinfo(info.infoclass):
         if CraftCore.compiler.platform.isMacOS:
             self.runtimeDependencies["libs/expat"] = None
             self.runtimeDependencies["libs/webp"] = None
-        if CraftCore.compiler.platform.isWindows:
-            self.runtimeDependencies["binary/r-base"] = None
-        else:
+        if CraftCore.compiler.platform.isLinux:
             self.runtimeDependencies["libs/r-base"] = None
         self.runtimeDependencies["kde/frameworks/tier1/kconfig"] = None
         self.runtimeDependencies["kde/frameworks/tier2/kcrash"] = None
@@ -58,6 +55,10 @@ class Package(CMakePackageBase):
         # self.r_dir = os.path.join(CraftCore.standardDirs.craftRoot(), "lib", "R", "bin", "x64")
         # self.subinfo.options.configure.args += [f"-DR_EXECUTABLE={OsUtils.toUnixPath(os.path.join(self.r_dir, "R.exe"))}"]
         # self.subinfo.options.configure.args += [f"-DR_R_LIBRARY={OsUtils.toUnixPath(os.path.join(self.r_dir, "R.dll"))}"]
+
+        # explicitely disable R backend by setting R_EXECUTABLE to NOTFOUND
+        if not CraftCore.compiler.platform.isLinux:
+            self.subinfo.options.configure.args += ["-DR_EXECUTABLE=R_EXECUTABLE-NOTFOUND"]
 
         # pythonPath = CraftCore.settings.get("Paths", "PYTHON")
         self.subinfo.options.configure.args += [f"-DPython3_ROOT_DIR={CraftCore.standardDirs.craftRoot()}"]

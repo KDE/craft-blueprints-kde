@@ -1,12 +1,12 @@
 import info
-from Package.CMakePackageBase import CMakePackageBase
+from Blueprints.CraftPackageObject import CraftPackageObject
 
 
 class subinfo(info.infoclass):
     def setTargets(self):
         self.versionInfo.setDefaultValues()
 
-        self.description = "Granatier"
+        self.description = "KAtomic"
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
@@ -26,7 +26,7 @@ class subinfo(info.infoclass):
         self.runtimeDependencies["kde/plasma/breeze"] = None
 
 
-class Package(CMakePackageBase):
+class Package(CraftPackageObject.get("kde").pattern):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
 

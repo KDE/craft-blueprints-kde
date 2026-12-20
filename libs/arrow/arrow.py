@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: BSD-2-Clause
-# SPDX-FileCopyrightText: 2025 Stefan Gerlach <stefan.gerlach@uni.kn>
+# SPDX-FileCopyrightText: 2026 Stefan Gerlach <stefan.gerlach@uni.kn>
 
 import info
+from Blueprints.CraftPackageObject import CraftPackageObject
+from CraftCore import CraftCore
+from CraftOS.osutils import OsUtils
 from Package.CMakePackageBase import CMakePackageBase
 from Utils import CraftHash
 
@@ -38,13 +41,17 @@ class Package(CMakePackageBase):
             "-DARROW_BUILD_STATIC=OFF",
             "-DARROW_BUILD_SHARED=ON",
             "-DARROW_DEPENDENCY_USE_SHARED=ON",
-            "-DARROW_WITH_SNAPPY=OFF",
+            "-DARROW_WITH_SNAPPY=ON",
             "-DARROW_WITH_BROTLI=ON",
             "-DARROW_WITH_LZ4=ON",
             "-DARROW_WITH_ZSTD=ON",
             "-DARROW_WITH_ZLIB=ON",
-            "-DARROW_WITH_BZ2=ON"
+            "-DARROW_WITH_BZ2=ON",
         ]
+        if CraftCore.compiler.compiler.isMSVC:
+            boost_version = CraftPackageObject.get("libs/boost").instance.version
+            boost_suffix = "_".join(boost_version.split(".")[:2])
+            self.subinfo.options.configure.args += f"-DCMAKE_CXX_FLAGS=/I{OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/boost-{boost_suffix}"
 
     def configureSourceDir(self):
         return self.sourceDir() / "cpp"

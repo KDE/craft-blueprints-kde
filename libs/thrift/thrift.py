@@ -2,6 +2,8 @@
 # SPDX-FileCopyrightText: 2026 Stefan Gerlach <stefan.gerlach@uni.kn>
 
 import info
+from Blueprints.CraftPackageObject import CraftPackageObject
+from CraftCore import CraftCore
 from Package.CMakePackageBase import CMakePackageBase
 from Utils import CraftHash
 
@@ -40,5 +42,9 @@ class Package(CMakePackageBase):
             "-DBUILD_KOTLIN=OFF",
             "-DBUILD_JAVA=OFF",
             "-DBUILD_JAVASCRIPT=OFF",
-            "-DWITH_QT5=OFF"
+            "-DWITH_QT5=OFF",
         ]
+        if CraftCore.compiler.compiler.isMSVC:
+            boost_version = CraftPackageObject.get("libs/boost").instance.version
+            boost_suffix = "_".join(boost_version.split(".")[:2])
+            self.subinfo.options.configure.args += f"-DBoost_INCLUDE_DIR={CraftCore.standardDirs.craftRoot()}/include/boost-{boost_suffix}"

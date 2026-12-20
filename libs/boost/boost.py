@@ -17,8 +17,9 @@ class subinfo(info.infoclass):
             )
             self.targetInstSrc[ver] = f"boost-{ver}"
         self.defaultTarget = "1.92.0"
-        self.webpage = "https://www.boost.org/"
+        self.patchLevel["1.92.0"] = 1
 
+        self.webpage = "https://www.boost.org/"
         self.description = "Boost provides free peer-reviewed portable C++ source libraries."
 
     def setDependencies(self):
@@ -44,17 +45,19 @@ class Package(CMakePackageBase):
             "filesystem",
             "interprocess",
             "iostreams",
-            "locale",
             "program_options",
             "random",
             "regex",
             "safe_numerics",
+            "scope_exit",
             "serialization",
             "signals2",
             "system",
             "thread",
             "uuid",
         ]
+        if not CraftCore.compiler.platform.isAndroid:
+            libs.append("locale")
         enablePython = CraftCore.compiler.platform.isAndroid.inverted
         if enablePython:
             libs.append("python")

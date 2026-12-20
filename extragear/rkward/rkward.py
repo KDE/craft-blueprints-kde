@@ -122,7 +122,7 @@ class Package(CMakePackageBase):
         # Note sed is used by R CMD
         # Some, like bin/R, and kate, are not really needed, but cheap to include
         # "data" contains no actual executables, but occasionally, some plugin scripts are mis-detected as such!
-        self.addExecutableFilter(r"(bin)/(?!(kate|data|dbus|okular|kbibtex|rkward|pandoc|update-mime-database|kioworker|sed|qtwebengine|R|Rscript)).*")
+        self.addExecutableFilter(r"(bin)/(?!(kate|data|dbus|gpg|okular|kbibtex|rkward|pandoc|update-mime-database|kioworker|sed|qtwebengine|R|Rscript)).*")
 
         if CraftCore.compiler.platform.isMacOS:
             self.blacklist_file.append(self.blueprintDir() / "blacklist_mac.txt")

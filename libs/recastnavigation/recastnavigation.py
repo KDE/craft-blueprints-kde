@@ -20,6 +20,9 @@ class subinfo(info.infoclass):
         self.targetDigests["1.6.0"] = (["d48ca0121962fa0639502c0f56c4e3ae72f98e55d88727225444f500775c0074"], CraftHash.HashAlgorithm.SHA256)
         self.targets["main"] = "https://github.com/recastnavigation/recastnavigation.git"
 
+        self.patchToApply["1.6.0"] = [("cmake-3.5-support.patch", 1)]
+        self.patchLevel["1.6.0"] = 1
+
         self.defaultTarget = "1.6.0"
 
     def setDependencies(self):
