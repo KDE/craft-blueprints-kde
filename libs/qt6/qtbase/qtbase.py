@@ -125,12 +125,13 @@ class Package(CraftPackageObject.get("libs/qt6").pattern):
         super().__init__(**kwargs)
 
         systemLibs = self.subinfo.options.buildStatic.inverted
+        systemZlibAndSqlite = systemLibs or CraftCore.compiler.platform.isIOS
         self.subinfo.options.configure.args += [
             # sometimes qt fails to pic up the basic things
             f"-DCMAKE_CXX_STANDARD_INCLUDE_DIRECTORIES={CraftCore.standardDirs.craftRoot()}/include",
             "-DFEATURE_pkg_config=ON",
-            f"-DFEATURE_system_sqlite={systemLibs.asOnOff}",
-            f"-DFEATURE_system_zlib={systemLibs.asOnOff}",
+            f"-DFEATURE_system_sqlite={systemZlibAndSqlite.asOnOff}",
+            f"-DFEATURE_system_zlib={systemZlibAndSqlite.asOnOff}",
             f"-DFEATURE_system_libb2={(systemLibs and self.subinfo.options.isActive('libs/libb2')).asOnOff}",
             f"-DFEATURE_system_freetype={(systemLibs and self.subinfo.options.isActive('libs/freetype')).asOnOff}",
             f"-DFEATURE_system_jpeg={(systemLibs and self.subinfo.options.isActive('libs/libjpeg-turbo')).asOnOff}",
