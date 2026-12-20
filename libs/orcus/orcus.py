@@ -5,6 +5,7 @@ import info
 from CraftCore import CraftCore
 from CraftOS.osutils import OsUtils
 from Package.CMakePackageBase import CMakePackageBase
+from Blueprints.CraftPackageObject import CraftPackageObject
 from Utils import CraftHash
 
 
@@ -30,16 +31,23 @@ class subinfo(info.infoclass):
 class Package(CMakePackageBase):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
+
         # to find mdds and ixion header
+        mdds_version = CraftPackageObject.get("libs/mdds").instance.version
+        mdds_suffix = ".".join(mdds_version.split(".")[:2])
+        ixion_version = CraftPackageObject.get("libs/ixion").instance.version
+        ixion_suffix = ".".join(ixion_version.split(".")[:2])
         self.subinfo.options.configure.args += [
-            f"-DMDDS_INCLUDEDIR={OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/mdds-4.0",
-            f"-DIXION_INCLUDEDIR={OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/ixion-0.21",
+            f"-DMDDS_INCLUDEDIR={OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/mdds-{mdds_suffix}",
+            f"-DIXION_INCLUDEDIR={OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/ixion-{ixion_suffix}",
         ]
         if CraftCore.compiler.compiler.isMSVC:
+            boost_version = CraftPackageObject.get("libs/boost").instance.version
+            boost_suffix = "_".join(boost_version.split(".")[:2])
             self.subinfo.options.configure.args += [
                 "-DCMAKE_CXX_FLAGS=-EHsc -DBOOST_ALL_NO_LIB -DBOOST_PROGRAM_OPTIONS_DYN_LINK",
-                f"-DCMAKE_SHARED_LINKER_FLAGS=-LIBPATH:{OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/lib boost_filesystem-vc145-mt-x64-1_92.lib boost_program_options-vc145-mt-x64-1_92.lib",
-                f"-DCMAKE_EXE_LINKER_FLAGS=-LIBPATH:{OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/lib boost_program_options-vc145-mt-x64-1_92.lib boost_filesystem-vc145-mt-x64-1_92.lib",
+                f"-DCMAKE_SHARED_LINKER_FLAGS=-LIBPATH:{OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/lib boost_filesystem-vc145-mt-x64-{boost_suffix}.lib boost_program_options-vc145-mt-x64-{boost_suffix}.lib",
+                f"-DCMAKE_EXE_LINKER_FLAGS=-LIBPATH:{OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/lib boost_program_options-vc145-mt-x64-{boost_suffix}.lib boost_filesystem-vc145-mt-x64-{boost_suffix}.lib",
             ]
         if CraftCore.compiler.platform.isLinux or CraftCore.compiler.platform.isMacOS:
             self.subinfo.options.configure.args += [

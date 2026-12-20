@@ -15,6 +15,7 @@ from Package.CMakePackageBase import CMakePackageBase
 from Packager.AppImagePackager import AppImagePackager
 from Packager.AppxPackager import AppxPackager
 from Packager.NullsoftInstallerPackager import NullsoftInstallerPackager
+from Blueprints.CraftPackageObject import CraftPackageObject
 
 
 class subinfo(info.infoclass):
@@ -114,13 +115,19 @@ class Package(CMakePackageBase):
             # eigen/Sparse not found in gitlab builds
             self.subinfo.options.configure.args += ["-DENABLE_EIGEN3=OFF"]
 
-        # TODO: use available versions
+        # to find mdds and ixion header
+        ixion_version = CraftPackageObject.get("libs/ixion").instance.version
+        ixion_suffix = ".".join(ixion_version.split(".")[:2])
+        orcus_version = CraftPackageObject.get("libs/orcus").instance.version
+        orcus_suffix = ".".join(orcus_version.split(".")[:2])
         self.subinfo.options.configure.args += [
-            f"-DIxion_INCLUDE_DIR={OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/ixion-0.21",
-            f"-DOrcus_INCLUDE_DIR={OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/orcus-0.22",
+            f"-DIxion_INCLUDE_DIR={OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/ixion-{ixion_suffix}",
+            f"-DOrcus_INCLUDE_DIR={OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/orcus-{orcus_suffix}",
         ]
         if CraftCore.compiler.compiler.isMSVC:
-            self.subinfo.options.configure.args += f'-DCMAKE_CXX_FLAGS="-I{OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/boost-1_92 -EHsc"'
+            boost_version = CraftPackageObject.get("libs/boost").instance.version
+            boost_suffix = "_".join(boost_version.split(".")[:2])
+            self.subinfo.options.configure.args += f'-DCMAKE_CXX_FLAGS="-I{OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/boost-{boost_suffix} -EHsc"'
 
     # required on macOS to find type_traits
     def _getEnv(self):

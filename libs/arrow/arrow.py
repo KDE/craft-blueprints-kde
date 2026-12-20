@@ -5,6 +5,7 @@ import info
 from CraftCore import CraftCore
 from CraftOS.osutils import OsUtils
 from Package.CMakePackageBase import CMakePackageBase
+from Blueprints.CraftPackageObject import CraftPackageObject
 from Utils import CraftHash
 
 
@@ -48,7 +49,9 @@ class Package(CMakePackageBase):
             "-DARROW_WITH_BZ2=ON",
         ]
         if CraftCore.compiler.compiler.isMSVC:
-            self.subinfo.options.configure.args += f"-DCMAKE_CXX_FLAGS=/I{OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/boost-1_92"
+            boost_version = CraftPackageObject.get("libs/boost").instance.version
+            boost_suffix = "_".join(boost_version.split(".")[:2])
+            self.subinfo.options.configure.args += f"-DCMAKE_CXX_FLAGS=/I{OsUtils.toUnixPath(CraftCore.standardDirs.craftRoot())}/include/boost-{boost_suffix}"
 
     def configureSourceDir(self):
         return self.sourceDir() / "cpp"

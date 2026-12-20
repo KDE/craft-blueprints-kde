@@ -4,6 +4,7 @@
 import info
 from CraftCore import CraftCore
 from Package.CMakePackageBase import CMakePackageBase
+from Blueprints.CraftPackageObject import CraftPackageObject
 from Utils import CraftHash
 
 
@@ -44,4 +45,6 @@ class Package(CMakePackageBase):
             "-DWITH_QT5=OFF",
         ]
         if CraftCore.compiler.compiler.isMSVC:
-            self.subinfo.options.configure.args += f"-DBoost_INCLUDE_DIR={CraftCore.standardDirs.craftRoot()}/include/boost-1_92"
+            boost_version = CraftPackageObject.get("libs/boost").instance.version
+            boost_suffix = "_".join(boost_version.split(".")[:2])
+            self.subinfo.options.configure.args += f"-DBoost_INCLUDE_DIR={CraftCore.standardDirs.craftRoot()}/include/boost-{boost_suffix}"
