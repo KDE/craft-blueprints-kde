@@ -36,3 +36,7 @@ class Package(CraftPackageObject.get("kde").pattern):
         javaHome = CraftPackageObject.get("dev-utils/jdk").instance.JAVA_HOME
         with utils.ScopedEnv({"JAVA_HOME": javaHome, "PATH": f"{javaHome}/bin{os.path.pathsep}{os.environ['PATH']}"}):
             return super().configure()
+
+    def createPackage(self):
+        self.defines["appname"] = "Korvus"
+        return super().createPackage()
