@@ -1,20 +1,21 @@
 # -*- coding: utf-8 -*-
 import info
+import utils
 from CraftCore import CraftCore
 from Package.AutoToolsPackageBase import AutoToolsPackageBase
+from Package.SourceOnlyPackageBase import SourceOnlyPackageBase
 from Utils import CraftHash
 
 
 class subinfo(info.infoclass):
     def registerOptions(self):
-        # We need this as a host tool. Craft at this point isn't set up to produce both
-        # host and target binaries, so on Android we have host tools in the docker image.
-        self.parent.package.categoryInfo.platforms &= ~CraftCore.compiler.Platforms.Android
+        self.parent.package.categoryInfo.platforms |= CraftCore.compiler.Platforms.Mobile
 
     def setDependencies(self):
-        self.buildDependencies["dev-utils/msys"] = None
         self.runtimeDependencies["virtual/base"] = None
-        self.buildDependencies["libs/gettext"] = None
+        if not CraftCore.compiler.platform.isMobile:
+            self.buildDependencies["dev-utils/msys"] = None
+            self.buildDependencies["libs/gettext"] = None
 
     def setTargets(self):
         self.description = "Flex is a tool for generating scanners: programs which recognize lexical patterns in text."
@@ -32,10 +33,26 @@ class subinfo(info.infoclass):
         self.defaultTarget = "2.6.4"
 
 
-class Package(AutoToolsPackageBase):
+class PackageAutoTools(AutoToolsPackageBase):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.subinfo.shelveAble = False
         # autoreconf is not enough here
         self.subinfo.options.configure.bootstrap = True
         self.subinfo.options.configure.args += ["--disable-nls"]
+
+
+class PackageHeaders(SourceOnlyPackageBase):
+    def install(self):
+        return utils.copyFile(self.sourceDir() / "src/FlexLexer.h", self.installDir() / "include/FlexLexer.h", linkOnly=False)
+
+
+if CraftCore.compiler.platform.isMobile:
+
+    class Package(PackageHeaders):
+        pass
+
+else:
+
+    class Package(PackageAutoTools):
+        pass
