@@ -1,0 +1,24 @@
+--- a/src/qml/sandbox.cpp	2026-12-20 17:35:27
++++ b/src/qml/sandbox.cpp	2026-12-20 17:35:27
+@@ -6,10 +6,13 @@
+ 
+ #include "sandbox.h"
+ 
++#ifndef Q_OS_IOS
+ #include <KSandbox>
++#endif
+ 
+ Sandbox::Type Sandbox::type() const
+ {
++#ifndef Q_OS_IOS
+     if (KSandbox::isFlatpak()) {
+         return Flatpak;
+     }
+@@ -17,6 +20,7 @@
+     if (KSandbox::isSnap()) {
+         return Snap;
+     }
++#endif
+ 
+     return None;
+ }
