@@ -1,0 +1,24 @@
+--- a/cmake/tiff-config.cmake.in	2026-12-20 18:10:56
++++ b/cmake/tiff-config.cmake.in	2026-12-20 18:10:56
+@@ -1,5 +1,20 @@
+ if(NOT "@BUILD_SHARED_LIBS@")
+-    # TODO: import dependencies
++    include(CMakeFindDependencyMacro)
++    if(@ZLIB_SUPPORT@)
++        find_dependency(ZLIB)
++    endif()
++    if(@JPEG_SUPPORT@)
++        find_dependency(JPEG)
++    endif()
++    if(@ZSTD_SUPPORT@)
++        find_dependency(zstd CONFIG)
++    endif()
++    if(@WEBP_SUPPORT@)
++        find_dependency(WebP CONFIG)
++    endif()
++    if(@LZMA_SUPPORT@)
++        find_dependency(LibLZMA)
++    endif()
+ endif()
+ 
+ function(set_variable_from_rel_or_absolute_path var root rel_or_abs_path)
