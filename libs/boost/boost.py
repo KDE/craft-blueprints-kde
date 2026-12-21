@@ -58,7 +58,7 @@ class Package(CMakePackageBase):
         ]
         if not CraftCore.compiler.platform.isAndroid:
             libs.append("locale")
-        enablePython = CraftCore.compiler.platform.isAndroid.inverted
+        enablePython = CraftCore.compiler.platform.isMobile.inverted
         if enablePython:
             libs.append("python")
         self.subinfo.options.configure.args += [
