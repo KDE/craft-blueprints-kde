@@ -35,4 +35,5 @@ class Package(CMakePackageBase):
             f"-Dtiff-tools={self.subinfo.options.dynamic.buildTools.asOnOff}",
             f"-Dtiff-tests={self.subinfo.options.dynamic.buildTests.asOnOff}",
             f"-Dtiff-contrib={CraftCore.compiler.platform.isAndroid.inverted.asOnOff}",
+            "-Dtiff-framework=OFF",
         ]
