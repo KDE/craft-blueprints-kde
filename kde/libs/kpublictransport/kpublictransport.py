@@ -9,6 +9,7 @@ class subinfo(info.infoclass):
     def setTargets(self):
         self.versionInfo.setDefaultValues(gitUrl="https://invent.kde.org/libraries/kpublictransport.git")
         self.description = "Library for accessing public transport data"
+        self.patchToApply["26.12.0"] = [("kpublictransport-no-kosm-link.patch", 1)]
 
     def setDependencies(self):
         self.buildDependencies["virtual/base"] = None

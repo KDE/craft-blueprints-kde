@@ -1,0 +1,128 @@
+From 640aff3e6f094fba282af3c052a25320b488f9a8 Mon Sep 17 00:00:00 2001
+From: Volker Krause <vkrause@kde.org>
+Date: Fri, 20 Nov 2026 18:01:58 +0100
+Subject: [PATCH] Don't link against the KOSM library
+
+We don't actually need any of the non-inline code of that in the main
+library here.
+
+This avoids issues in a full static build of Itinerary where KOSMIndoorMap
+brings in a library of the same name.
+---
+ src/lib/CMakeLists.txt               | 1 -
+ src/lib/backends/ltglinkbackend.cpp  | 3 +--
+ src/lib/knowledgedb/linemetadata.cpp | 4 ++--
+ src/osm/ztile.cpp                    | 5 -----
+ src/osm/ztile.h                      | 5 ++++-
+ 5 files changed, 7 insertions(+), 11 deletions(-)
+
+diff --git a/src/lib/CMakeLists.txt b/src/lib/CMakeLists.txt
+index dd2d7c20..30d18a8c 100644
+--- a/src/lib/CMakeLists.txt
++++ b/src/lib/CMakeLists.txt
+@@ -190,7 +190,6 @@ target_link_libraries(KPublicTransport
+         Qt::Gui
+     PRIVATE
+         KGraphQL
+-        KOSM
+         KF6::I18n
+         KF6::I18nLocaleData
+         Qt::Network
+diff --git a/src/lib/backends/ltglinkbackend.cpp b/src/lib/backends/ltglinkbackend.cpp
+index b39a3f64..4e3d8052 100644
+--- a/src/lib/backends/ltglinkbackend.cpp
++++ b/src/lib/backends/ltglinkbackend.cpp
+@@ -17,7 +17,6 @@
+ 
+ #include "datatypes/journey.h"
+ #include "datatypes/stopover.h"
+-#include "geomath.h"
+ #include "journeyreply.h"
+ #include "journeyrequest.h"
+ #include "locationreply.h"
+@@ -267,7 +266,7 @@ bool LTGLinkBackend::queryLocation(const LocationRequest &req, LocationReply *re
+     const LTGLink::Station *best_station = nullptr;
+     if (req.location().hasCoordinate()) {
+         for (auto &[id, station] : std::as_const(m_stations)) {
+-            auto dist = OSM ::distance(station.latitude,
++            auto dist = Location::distance(station.latitude,
+                                        station.longitude,
+                                        req.location().latitude(),
+                                        req.location().longitude());
+diff --git a/src/lib/knowledgedb/linemetadata.cpp b/src/lib/knowledgedb/linemetadata.cpp
+index 3e91677c..71518646 100644
+--- a/src/lib/knowledgedb/linemetadata.cpp
++++ b/src/lib/knowledgedb/linemetadata.cpp
+@@ -9,8 +9,8 @@
+ #include "datatypes/lineutil_p.h"
+ #include "logging.h"
+ 
+-#include <osm/datatypes.h>
+-#include <osm/ztile.h>
++#include "../../osm/datatypes.h"
++#include "../../osm/ztile.h"
+ 
+ #include <QColor>
+ #include <QDebug>
+diff --git a/src/osm/ztile.cpp b/src/osm/ztile.cpp
+index 4ff5c4f2..b86ddc23 100644
+--- a/src/osm/ztile.cpp
++++ b/src/osm/ztile.cpp
+@@ -29,11 +29,6 @@ bool ZTile::intersects(ZTile other) const
+     return z1 == z2;
+ }
+ 
+-ZTile ZTile::parent() const
+-{
+-    return ZTile{z >> 2, (uint8_t)(depth + 1)};
+-}
+-
+ std::array<ZTile, 4> ZTile::quadSplit() const
+ {
+     if (depth == 0) {
+diff --git a/src/osm/ztile.h b/src/osm/ztile.h
+index 26bbd8bc..e3c5b57f 100644
+--- a/src/osm/ztile.h
++++ b/src/osm/ztile.h
+@@ -43,7 +43,10 @@ public:
+     bool intersects(ZTile other) const;
+ 
+     /** The parent tile in a quad tree. */
+-    ZTile parent() const;
++    [[nodiscard]] constexpr ZTile parent() const
++    {
++        return ZTile{z >> 2, (uint8_t)(depth + 1)};
++    }
+     /** Split into four sub-tiles on one level below. */
+     std::array<ZTile, 4> quadSplit() const;
+ 
+-- 
+2.54.0 (Apple Git-157)
+
+From 0f91b74b1e85b412e6cdb2e7077f365874d7bde0 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?M=C3=A1t=C3=A9=20Gy=C3=B6ngy=C3=B6si?=
+ <gyongyosimate1@gmail.com>
+Date: Mon, 23 Nov 2026 07:28:22 +0100
+Subject: [PATCH] Do not install KOSM at all
+
+Linking against it was dropped in 640aff3e.
+---
+ src/osm/CMakeLists.txt | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/src/osm/CMakeLists.txt b/src/osm/CMakeLists.txt
+index a50dba67..cd05da62 100644
+--- a/src/osm/CMakeLists.txt
++++ b/src/osm/CMakeLists.txt
+@@ -29,8 +29,4 @@ target_compile_definitions(KOSM PUBLIC "-DKOSM_STATIC_DEFINE=1")
+ target_link_libraries(KOSM PUBLIC Qt::Core PRIVATE Qt::Network)
+ set_target_properties(KOSM PROPERTIES POSITION_INDEPENDENT_CODE ON)
+ 
+-if (NOT BUILD_SHARED_LIBS)
+-    install(TARGETS KOSM EXPORT KPublicTransportTargets ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
+-endif()
+-
+ add_subdirectory(io)
+-- 
+2.54.0 (Apple Git-157)
+
