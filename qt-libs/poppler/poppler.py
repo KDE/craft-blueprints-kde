@@ -60,7 +60,7 @@ class subinfo(info.infoclass):
         self.runtimeDependencies["data/urw-base35-fonts"] = None
         self.runtimeDependencies["libs/nss"] = None
         # Craft doesn't know how compile gpgme in Android
-        if not CraftCore.compiler.platform.isAndroid:
+        if not CraftCore.compiler.platform.isMobile:
             self.runtimeDependencies["libs/gpgme"] = None
             self.runtimeDependencies["libs/gpgmepp"] = None
         if self.options.dynamic.buildQtFrontend:
@@ -90,6 +90,8 @@ class Package(CMakePackageBase):
             "-DRUN_GPERF_IF_PRESENT=OFF",
         ]
 
+        if CraftCore.compiler.platform.isIOS:
+            self.subinfo.options.configure.args += ["-DFONT_CONFIGURATION=generic"]
         if not self.subinfo.options.dynamic.buildGlibFrontend:
             self.subinfo.options.configure.args += ["-DENABLE_GLIB=OFF"]
         if not self.subinfo.options.dynamic.buildUtils:
@@ -117,5 +119,5 @@ class Package(CMakePackageBase):
             f"-DENABLE_NSS3={CraftBool(self.subinfo.options.isActive('libs/nss') and not CraftCore.compiler.compiler.isMinGW).asOnOff}"
         ]
         self.subinfo.options.configure.args += [
-            f"-DENABLE_GPGME={CraftBool(self.subinfo.options.isActive('libs/gpgme') and not CraftCore.compiler.compiler.isMinGW and not CraftCore.compiler.platform.isAndroid).asOnOff}"
+            f"-DENABLE_GPGME={CraftBool(self.subinfo.options.isActive('libs/gpgme') and not CraftCore.compiler.compiler.isMinGW and not CraftCore.compiler.platform.isMobile).asOnOff}"
         ]
