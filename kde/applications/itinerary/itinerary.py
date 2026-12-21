@@ -13,7 +13,7 @@ class subinfo(info.infoclass):
 
         self.patchToApply["26.08.3"] = [("android-cmake-4-fix.patch", 1)]
         self.patchLevel["26.08.3"] = 1
-        self.patchToApply["26.12.0"] = [("android-cmake-4-fix.patch", 1)]
+        self.patchToApply["26.12.0"] = [("android-cmake-4-fix.patch", 1), ("itinerary-no-vulkan-include.diff", 1)]
 
     def setDependencies(self):
         self.buildDependencies["virtual/base"] = None

@@ -1,0 +1,10 @@
+--- a/src/app/main.cpp	2026-12-20 18:42:21
++++ b/src/app/main.cpp	2026-12-20 18:42:21
+@@ -102,7 +102,6 @@
+ 
+ #if HAVE_MAPLIBRE
+ #include <QMapLibre/Utils>
+-#include <QVulkanInstance>
+ #include <QtQuick/QSGRendererInterface>
+ #endif
+ 
