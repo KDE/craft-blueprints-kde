@@ -43,4 +43,8 @@ class Package(CraftPackageObject.get("kde/frameworks").pattern):
             "-DSKIP_INSTALL_ICONS=ON",
             "-DICONS_LIBRARY=ON",
         ]
+        if CraftCore.compiler.isCrossCompiling:
+            self.subinfo.options.configure.args += [f"-DKF6_HOST_TOOLING={(CraftCore.standardDirs.craftHostRoot() / 'bin').as_posix()}"]
+        else:
+            self.subinfo.options.configure.args += ["-DINSTALL_HOST_TOOLS=ON"]
         self.subinfo.options.unpack.keepSymlinksOnWindows = CraftVersion(self.buildTarget) > "6.2.99"
