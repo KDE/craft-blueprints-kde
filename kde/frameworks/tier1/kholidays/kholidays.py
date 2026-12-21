@@ -1,5 +1,6 @@
 import info
 from Blueprints.CraftPackageObject import CraftPackageObject
+from CraftCore import CraftCore
 
 
 class subinfo(info.infoclass):
@@ -18,3 +19,5 @@ class subinfo(info.infoclass):
 class Package(CraftPackageObject.get("kde/frameworks").pattern):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
+        if CraftCore.compiler.platform.isIOS:
+            self.subinfo.options.configure.args += [f"-DFLEX_INCLUDE_DIR={self.sourceDir() / 'src/fallback-flexlexer'}"]
