@@ -1,0 +1,53 @@
+--- a/src/CMakeLists.txt	2026-12-20 17:45:37
++++ b/src/CMakeLists.txt	2026-12-20 17:45:37
+@@ -40,7 +40,7 @@
+     target_sources(KF6Notifications PRIVATE notifybysnore.cpp)
+ endif ()
+ 
+-if (APPLE)
++if (APPLE AND NOT IOS)
+     target_sources(KF6Notifications PRIVATE notifybymacosnotificationcenter.mm)
+ endif()
+ 
+@@ -99,7 +99,7 @@
+     target_link_libraries(KF6Notifications PRIVATE Canberra::Canberra)
+ endif()
+ 
+-if(APPLE)
++if(APPLE AND NOT IOS)
+   target_link_libraries(KF6Notifications PRIVATE "-framework Foundation" "-framework AppKit")
+ endif()
+ 
+--- a/src/knotificationconfiguration.cpp	2026-12-20 17:44:53
++++ b/src/knotificationconfiguration.cpp	2026-12-20 17:44:53
+@@ -59,12 +59,14 @@
+ 
+     s_capabilities.hasSystemSettingsUri = !QStandardPaths::findExecutable(u"systemsettings"_s).isEmpty();
+ 
++#if QT_CONFIG(process)
+     if (!s_capabilities.hasSystemSettingsUri) {
+         QProcess proc;
+         proc.start(u"kcmshell6"_s, {u"--list"_s});
+         proc.waitForFinished();
+         s_capabilities.hasKcm = proc.readAllStandardOutput().contains("\nkcm_notifications "_L1);
+     }
++#endif
+ }
+ #endif
+ 
+@@ -93,6 +95,7 @@
+         return;
+     }
+ 
++#if QT_CONFIG(process)
+     if (s_capabilities.hasKcm) {
+         QProcess proc;
+         proc.setProgram(u"kcmshell6"_s);
+@@ -100,6 +103,7 @@
+         proc.startDetached();
+     }
+ #endif
++#endif
+ }
+ 
+ #include "moc_knotificationconfiguration.cpp"

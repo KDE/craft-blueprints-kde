@@ -6,6 +6,7 @@ from CraftCore import CraftCore
 class subinfo(info.infoclass):
     def setTargets(self):
         self.versionInfo.setDefaultValues()
+        self.patchToApply["6.33.0"] = [("knotifications-ios.diff", 1)]
 
     def setDependencies(self):
         self.buildDependencies["virtual/base"] = None
