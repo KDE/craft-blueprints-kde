@@ -32,7 +32,7 @@ from Utils.PostInstallRoutines import PostInstallRoutines
 
 class subinfo(info.infoclass):
     def registerOptions(self):
-        self.parent.package.categoryInfo.platforms = ~CraftCore.compiler.Platforms.Android
+        self.parent.package.categoryInfo.platforms &= ~CraftCore.compiler.Platforms.Mobile
 
         if CraftCore.compiler.compiler.isMSVC:
             self.options.dynamic.setDefault("buildTests", False)
