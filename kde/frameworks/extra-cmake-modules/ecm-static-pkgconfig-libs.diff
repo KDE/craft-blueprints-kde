@@ -1,0 +1,11 @@
+--- a/modules/ECMFindModuleHelpers.cmake	2026-12-20 18:15:38
++++ b/modules/ECMFindModuleHelpers.cmake	2026-12-20 18:15:38
+@@ -259,7 +259,7 @@
+                 )
+                 if("${${module_name}_${ecm_fpwc_comp}_LIBRARY}" MATCHES "\\${CMAKE_STATIC_LIBRARY_SUFFIX}$")
+                     set_target_properties(${module_name}::${ecm_fpwc_comp} PROPERTIES
+-                        INTERFACE_LINK_LIBRARIES "${PKG_${module_name}_${ecm_fpwc_comp}_LINK_LIBRARIES}"
++                        INTERFACE_LINK_LIBRARIES "${PKG_${module_name}_${ecm_fpwc_comp}_STATIC_LDFLAGS}"
+                     )
+                 endif()
+             endif()

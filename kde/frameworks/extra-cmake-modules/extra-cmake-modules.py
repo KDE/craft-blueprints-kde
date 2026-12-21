@@ -33,7 +33,7 @@ class subinfo(info.infoclass):
 
         self.patchToApply["6.32.0"] = [("627.diff", 1)]
         self.patchLevel["6.32.0"] = 1
-        self.patchToApply["6.33.0"] = [("627.diff", 1)]
+        self.patchToApply["6.33.0"] = [("627.diff", 1), ("ecm-static-pkgconfig-libs.diff", 1)]
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
