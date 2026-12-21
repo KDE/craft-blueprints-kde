@@ -16,7 +16,7 @@ class subinfo(info.infoclass):
         self.buildDependencies["virtual/base"] = None
         self.buildDependencies["kde/frameworks/extra-cmake-modules"] = None
         self.runtimeDependencies["data/iso-codes"] = None
-        if not CraftCore.compiler.platform.isAndroid:
+        if not CraftCore.compiler.platform.isMobile:
             self.runtimeDependencies["libs/gettext"] = None
         else:
             self.buildDependencies["libs/libintl-lite"] = None
