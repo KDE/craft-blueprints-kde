@@ -1,0 +1,71 @@
+From 232f3bfedc3751b1ee66931a301dbd206fe6a213 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?M=C3=A1t=C3=A9=20Gy=C3=B6ngy=C3=B6si?=
+ <gyongyosimate1@gmail.com>
+Date: Tue, 13 Oct 2026 21:52:25 +0200
+Subject: [PATCH] Do not build ExternalProcessor on iOS
+
+As it's unavailable on that platform: https://doc.qt.io/qt-6/qprocess.html#:~:text=QProcess%20is%20not%20supported%20on%20VxWorks%2C%20iOS.
+---
+ src/lib/engine/extractordocumentnodefactory.cpp | 5 ++++-
+ src/lib/processors/externalprocessor.cpp        | 4 ++++
+ src/lib/processors/externalprocessor.h          | 3 +++
+ 3 files changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/src/lib/engine/extractordocumentnodefactory.cpp b/src/lib/engine/extractordocumentnodefactory.cpp
+index df2a6fb9..41133425 100644
+--- a/src/lib/engine/extractordocumentnodefactory.cpp
++++ b/src/lib/engine/extractordocumentnodefactory.cpp
+@@ -257,9 +257,12 @@ void ExtractorDocumentNodeFactory::registerProcessor(std::unique_ptr<ExtractorDo
+ 
+ void ExtractorDocumentNodeFactory::setUseSeparateProcess(bool separateProcess)
+ {
++#if QT_CONFIG(process)
+     if (separateProcess && !d->interceptProcessor) {
+         d->interceptProcessor = std::make_unique<ExternalProcessor>();
+-    } else if (!separateProcess && d->interceptProcessor) {
++    } else
++#endif
++    if (!separateProcess && d->interceptProcessor) {
+         d->interceptProcessor.reset();
+     }
+ }
+diff --git a/src/lib/processors/externalprocessor.cpp b/src/lib/processors/externalprocessor.cpp
+index 89760d9b..c4f7d5e2 100644
+--- a/src/lib/processors/externalprocessor.cpp
++++ b/src/lib/processors/externalprocessor.cpp
+@@ -7,6 +7,8 @@
+ #include <config-kitinerary.h>
+ 
+ #include "externalprocessor.h"
++
++#if QT_CONFIG(process)
+ #include "logging.h"
+ 
+ #include <KItinerary/AbstractExtractor>
+@@ -98,3 +100,5 @@ void ExternalProcessor::preExtract(ExtractorDocumentNode &node, const ExtractorE
+     const auto res = QJsonDocument::fromJson(proc.readAllStandardOutput()).array();
+     node.addResult(res);
+ }
++
++#endif
+diff --git a/src/lib/processors/externalprocessor.h b/src/lib/processors/externalprocessor.h
+index 2e9d2a25..81c1237e 100644
+--- a/src/lib/processors/externalprocessor.h
++++ b/src/lib/processors/externalprocessor.h
+@@ -10,6 +10,8 @@
+ 
+ #include <QString>
+ 
++#if QT_CONFIG(process)
++
+ namespace KItinerary {
+ 
+ /** Dummy node to delegate to an external extractor process. */
+@@ -29,3 +31,4 @@ private:
+ 
+ }
+ 
++#endif
+-- 
+2.54.0 (Apple Git-157)
+

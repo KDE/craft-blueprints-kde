@@ -7,6 +7,7 @@ class subinfo(info.infoclass):
         self.versionInfo.setDefaultValues()
 
         self.description = "KItinerary"
+        self.patchToApply["26.12.0"] = [("kitinerary-ios-no-externalprocessor.patch", 1)]
 
     def setDependencies(self):
         self.runtimeDependencies["virtual/base"] = None
@@ -31,4 +32,4 @@ class subinfo(info.infoclass):
 class Package(CraftPackageObject.get("kde").pattern):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.subinfo.options.configure.args += ["-DUSE_UNITY_CMAKE_SUPPORT=ON"]
+        self.subinfo.options.configure.args += ["-DUSE_UNITY_CMAKE_SUPPORT=ON", f"-DBUILD_TOOLS={self.subinfo.options.dynamic.buildTools.asOnOff}"]
