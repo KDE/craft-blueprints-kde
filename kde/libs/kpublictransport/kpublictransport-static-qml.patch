@@ -1,0 +1,56 @@
+From 940df18780073e4ca5bf0e8d39d9e79188213a6f Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?M=C3=A1t=C3=A9=20Gy=C3=B6ngy=C3=B6si?=
+ <gyongyosimate1@gmail.com>
+Date: Tue, 13 Oct 2026 22:15:08 +0200
+Subject: [PATCH] Make the QML plugins usable in static builds
+
+---
+ src/onboard-qml/CMakeLists.txt | 2 +-
+ src/qmlplugin/CMakeLists.txt   | 6 ++++--
+ src/quick/CMakeLists.txt       | 2 +-
+ 3 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/src/onboard-qml/CMakeLists.txt b/src/onboard-qml/CMakeLists.txt
+index 67c2929..317fd7f 100644
+--- a/src/onboard-qml/CMakeLists.txt
++++ b/src/onboard-qml/CMakeLists.txt
+@@ -14,4 +14,4 @@ target_sources(kpublictransportonboardqmlplugin PRIVATE
+ 
+ target_link_libraries(kpublictransportonboardqmlplugin PRIVATE Qt::Qml KPublicTransportOnboard)
+ 
+-ecm_finalize_qml_module(kpublictransportonboardqmlplugin DESTINATION ${KDE_INSTALL_QMLDIR})
++ecm_finalize_qml_module(kpublictransportonboardqmlplugin DESTINATION ${KDE_INSTALL_QMLDIR} EXPORT KPublicTransportTargets)
+diff --git a/src/qmlplugin/CMakeLists.txt b/src/qmlplugin/CMakeLists.txt
+index 69efac2..97ee1ec 100644
+--- a/src/qmlplugin/CMakeLists.txt
++++ b/src/qmlplugin/CMakeLists.txt
+@@ -1,7 +1,9 @@
+ # SPDX-FileCopyrightText: 2018 Volker Krause <vkrause@kde.org>
+ # SPDX-License-Identifier: BSD-3-Clause
+ 
+-ecm_add_qml_module(kpublictransportqmlplugin URI "org.kde.kpublictransport" VERSION 1.0 DEPENDENCIES "QtCore" "QtQml")
++ecm_add_qml_module(kpublictransportqmlplugin URI "org.kde.kpublictransport" VERSION 1.0
++    CLASS_NAME KPublicTransportQmlPlugin
++    DEPENDENCIES "QtCore" "QtQml")
+ 
+ target_sources(kpublictransportqmlplugin PRIVATE
+     kpublictransportqmlplugin.cpp
+@@ -9,4 +11,4 @@ target_sources(kpublictransportqmlplugin PRIVATE
+ )
+ target_link_libraries(kpublictransportqmlplugin PRIVATE Qt::Quick KPublicTransport)
+ 
+-ecm_finalize_qml_module(kpublictransportqmlplugin DESTINATION ${KDE_INSTALL_QMLDIR})
++ecm_finalize_qml_module(kpublictransportqmlplugin DESTINATION ${KDE_INSTALL_QMLDIR} EXPORT KPublicTransportTargets)
+diff --git a/src/quick/CMakeLists.txt b/src/quick/CMakeLists.txt
+index ef0ea90..514afac 100644
+--- a/src/quick/CMakeLists.txt
++++ b/src/quick/CMakeLists.txt
+@@ -63,4 +63,4 @@ target_link_libraries(kpublictransportquickplugin
+         KF6::I18nLocaleData
+ )
+ 
+-ecm_finalize_qml_module(kpublictransportquickplugin DESTINATION ${KDE_INSTALL_QMLDIR})
++ecm_finalize_qml_module(kpublictransportquickplugin DESTINATION ${KDE_INSTALL_QMLDIR} EXPORT KPublicTransportTargets)
+-- 
+2.54.0 (Apple Git-157)
+
