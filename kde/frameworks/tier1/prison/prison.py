@@ -6,6 +6,7 @@ class subinfo(info.infoclass):
     def setTargets(self):
         self.versionInfo.setDefaultValues()
         self.description = "Qt 5 addon providing a barcode api to produce QRCode barcodes and DataMatrix barcodes."
+        self.patchToApply["6.33.0"] = [("prison-static-qml.diff", 1)]
 
     def setDependencies(self):
         self.buildDependencies["virtual/base"] = None
