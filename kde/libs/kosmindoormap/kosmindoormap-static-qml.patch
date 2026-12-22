@@ -1,0 +1,108 @@
+From 3d4279c94ef2ae0f95c33b781a76f73c14514b34 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?M=C3=A1t=C3=A9=20Gy=C3=B6ngy=C3=B6si?=
+ <gyongyosimate1@gmail.com>
+Date: Tue, 13 Oct 2026 21:54:29 +0200
+Subject: [PATCH] Prevent clash with PlatformForeign in KPublicTransport
+
+By renaming this newer struct to OSMPlatformForeign.
+---
+ src/map-quick/types.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/map-quick/types.h b/src/map-quick/types.h
+index b9abde5..60eb7d8 100644
+--- a/src/map-quick/types.h
++++ b/src/map-quick/types.h
+@@ -67,7 +67,7 @@ struct MapLoaderForeign {
+     QML_UNCREATABLE("only provided via C++ API")
+ };
+ 
+-struct PlatformForeign {
++struct OSMPlatformForeign {
+     Q_GADGET
+     QML_VALUE_TYPE(platform)
+     QML_FOREIGN(KOSMIndoorMap::Platform)
+-- 
+2.54.0 (Apple Git-157)
+
+From 0ea13ef642e2659ea1f748b1c03fb52a7cc5bb70 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?M=C3=A1t=C3=A9=20Gy=C3=B6ngy=C3=B6si?=
+ <gyongyosimate1@gmail.com>
+Date: Tue, 13 Oct 2026 21:55:29 +0200
+Subject: [PATCH] Export QML plugin targets for static builds
+
+---
+ src/editor/CMakeLists.txt                          | 4 +++-
+ src/map-publictransport-integration/CMakeLists.txt | 2 +-
+ src/map-quick/CMakeLists.txt                       | 5 ++++-
+ src/routing-quick/CMakeLists.txt                   | 2 +-
+ src/wikidata/CMakeLists.txt                        | 4 ++++
+ 5 files changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/src/editor/CMakeLists.txt b/src/editor/CMakeLists.txt
+index c9f7591..1b69911 100644
+--- a/src/editor/CMakeLists.txt
++++ b/src/editor/CMakeLists.txt
+@@ -32,6 +32,8 @@ ecm_qt_declare_logging_category(KOSMEditorController
+ if (ANDROID)
+     add_subdirectory(android)
+     install(TARGETS KOSMEditorController ${KF_INSTALL_TARGETS_DEFAULT_ARGS})
++elseif (NOT BUILD_SHARED_LIBS)
++    install(TARGETS KOSMEditorController EXPORT KOSMIndoorMapTargets ${KF_INSTALL_TARGETS_DEFAULT_ARGS})
+ endif()
+ 
+ ecm_add_qml_module(kosmeditorcontrollerplugin
+@@ -45,4 +47,4 @@ target_link_libraries(kosmeditorcontrollerplugin PRIVATE
+     KOSMEditorController
+     Qt::Quick
+ )
+-ecm_finalize_qml_module(kosmeditorcontrollerplugin)
++ecm_finalize_qml_module(kosmeditorcontrollerplugin EXPORT KOSMIndoorMapTargets)
+diff --git a/src/map-publictransport-integration/CMakeLists.txt b/src/map-publictransport-integration/CMakeLists.txt
+index 6385775..d013263 100644
+--- a/src/map-publictransport-integration/CMakeLists.txt
++++ b/src/map-publictransport-integration/CMakeLists.txt
+@@ -20,4 +20,4 @@ target_link_libraries(kosmindoormap_kpublictransport_integration_plugin PRIVATE
+     KOSMIndoorMap
+     KPublicTransport
+ )
+-ecm_finalize_qml_module(kosmindoormap_kpublictransport_integration_plugin)
++ecm_finalize_qml_module(kosmindoormap_kpublictransport_integration_plugin EXPORT KOSMIndoorMapTargets)
+diff --git a/src/map-quick/CMakeLists.txt b/src/map-quick/CMakeLists.txt
+index 7b54ef9..6f4b526 100644
+--- a/src/map-quick/CMakeLists.txt
++++ b/src/map-quick/CMakeLists.txt
+@@ -74,4 +74,7 @@ target_link_libraries(kosmindoormapquickplugin PRIVATE
+     KOSMIndoorMapQuick
+ )
+ 
+-ecm_finalize_qml_module(kosmindoormapquickplugin)
++if (NOT BUILD_SHARED_LIBS)
++    install(TARGETS KOSMIndoorMapQuick EXPORT KOSMIndoorMapTargets ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
++endif()
++ecm_finalize_qml_module(kosmindoormapquickplugin EXPORT KOSMIndoorMapTargets)
+diff --git a/src/routing-quick/CMakeLists.txt b/src/routing-quick/CMakeLists.txt
+index f0a78bd..a8f3bc2 100644
+--- a/src/routing-quick/CMakeLists.txt
++++ b/src/routing-quick/CMakeLists.txt
+@@ -21,4 +21,4 @@ target_link_libraries(kosmindoorroutingquickplugin PRIVATE
+     KOSMIndoorRouting
+ )
+ 
+-ecm_finalize_qml_module(kosmindoorroutingquickplugin)
++ecm_finalize_qml_module(kosmindoorroutingquickplugin EXPORT KOSMIndoorMapTargets)
+diff --git a/src/wikidata/CMakeLists.txt b/src/wikidata/CMakeLists.txt
+index ac6c7ca..19cf763 100644
+--- a/src/wikidata/CMakeLists.txt
++++ b/src/wikidata/CMakeLists.txt
+@@ -24,3 +24,7 @@ ecm_qt_declare_logging_category(KWikidata
+     DESCRIPTION "KWikidata"
+     EXPORT KWIKIDATA
+ )
++
++if (NOT BUILD_SHARED_LIBS)
++    install(TARGETS KWikidata EXPORT KOSMIndoorMapTargets ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
++endif()
+-- 
+2.54.0 (Apple Git-157)
+
