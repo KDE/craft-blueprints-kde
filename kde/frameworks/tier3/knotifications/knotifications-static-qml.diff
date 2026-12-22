@@ -1,0 +1,10 @@
+--- a/src/qml/CMakeLists.txt	2026-12-04 13:57:07
++++ b/src/qml/CMakeLists.txt	2026-12-22 12:59:04
+@@ -12,6 +12,6 @@
+     Qt6::Qml
+ )
+ 
+-ecm_finalize_qml_module(knotificationqmlplugin)
++ecm_finalize_qml_module(knotificationqmlplugin EXPORT KF6NotificationsTargets)
+ 
+ ecm_generate_qdoc(knotificationqmlplugin knotificationsqml.qdocconf)
