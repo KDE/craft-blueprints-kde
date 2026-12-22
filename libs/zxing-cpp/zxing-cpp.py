@@ -15,6 +15,8 @@ class subinfo(info.infoclass):
         self.archiveNames[self.defaultTarget] = f"zxing-cpp-v{self.defaultTarget}.tar.gz"
         self.targetInstSrc[self.defaultTarget] = f"zxing-cpp-{self.defaultTarget}"
         self.targetDigests[self.defaultTarget] = (["64e4139103fdbc57752698ee15b5f0b0f7af9a0331ecbdc492047e0772c417ba"], CraftHash.HashAlgorithm.SHA256)
+        # https://github.com/zxing-cpp/zxing-cpp/commit/828f83467ed447337ef4083921eef8d5df91d1f5
+        self.patchToApply["2.3.0"] = [("zxing-cpp-find-package-twice.patch", 1)]
 
 
 class Package(CMakePackageBase):
