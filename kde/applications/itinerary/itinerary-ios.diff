@@ -1,0 +1,256 @@
+--- a/CMakeLists.txt	2026-12-03 18:37:30
++++ b/CMakeLists.txt	2026-12-22 13:04:40
+@@ -95,6 +95,29 @@
+     find_package(OpenSSL REQUIRED)
+     find_package(Gradle REQUIRED)
+     set_package_properties(LibIcal PROPERTIES TYPE REQUIRED)
++elseif (IOS)
++    find_package(Qt6 REQUIRED COMPONENTS LocationPrivate Svg)
++    find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS BreezeIcons GuiAddons IconThemes ItemModels Kirigami Prison PrisonScanner)
++    find_package(KOpeningHours REQUIRED)
++    find_package(RecastNavigation REQUIRED)
++    # the qmldir files refer to these static plugins without their namespace
++    foreach(_plugin
++        KF6::iconthemesplugin
++        KF6::itemmodelsplugin
++        KF6::kcalendarcoreqml
++        KF6::kcontactsqml
++        KF6::KF6I18nQmlplugin
++        KF6::ki18nlocaledataqmlplugin
++        KF6::knotificationqmlplugin
++        KF6::prisonquickplugin
++        KF6::prisonscannerquickplugin
++        KPim6::kpkpassqmlplugin
++    )
++        string(REGEX REPLACE "^.*::" "" _plugin_name ${_plugin})
++        if (TARGET ${_plugin} AND NOT TARGET ${_plugin_name})
++            add_library(${_plugin_name} ALIAS ${_plugin})
++        endif()
++    endforeach()
+ else()
+     find_package(Qt6 REQUIRED COMPONENTS Widgets DBus)
+     find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS DBusAddons QQC2DesktopStyle WindowSystem)
+--- a/src/app/CMakeLists.txt	2026-12-03 18:37:30
++++ b/src/app/CMakeLists.txt	2026-12-22 12:54:19
+@@ -305,7 +305,11 @@
+     target_link_libraries(itinerary PRIVATE KHealthCertificate)
+ endif()
+ 
+-add_executable(itinerary-app)
++if (IOS)
++    qt_add_executable(itinerary-app MACOSX_BUNDLE)
++else()
++    add_executable(itinerary-app)
++endif()
+ target_sources(itinerary-app PRIVATE
+     main.cpp
+     developmentmodecontroller.cpp
+@@ -471,6 +475,19 @@
+ 
+     ecm_add_android_apk(itinerary-app ANDROID_DIR ${CMAKE_CURRENT_SOURCE_DIR}/android)
+     install(FILES sc-apps-org.kde.itinerary.svg  DESTINATION ${KDE_INSTALL_QMLDIR}/org/kde/kirigami/breeze-internal/icons/ RENAME org.kde.itinerary.svg)
++elseif (IOS)
++    target_link_libraries(itinerary-app PRIVATE
++        KF6::BreezeIcons
++        Qt::Svg
++    )
++    set_target_properties(itinerary-app PROPERTIES
++        OUTPUT_NAME "Itinerary"
++        MACOSX_BUNDLE_INFO_PLIST ${CMAKE_CURRENT_SOURCE_DIR}/ios/Info.plist.in
++        MACOSX_BUNDLE_GUI_IDENTIFIER org.kde.itinerary
++        MACOSX_BUNDLE_BUNDLE_NAME "Itinerary"
++        MACOSX_BUNDLE_SHORT_VERSION_STRING ${ITINERARY_VERSION}
++        MACOSX_BUNDLE_BUNDLE_VERSION ${ITINERARY_VERSION}
++    )
+ else ()
+     target_link_libraries(itinerary PRIVATE Qt::Positioning Qt::DBus Qt::Widgets)
+     target_link_libraries(itinerary-app PRIVATE
+@@ -487,7 +504,7 @@
+ 
+ install(TARGETS itinerary-app ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
+ install(FILES org.kde.itinerary.appdata.xml DESTINATION ${KDE_INSTALL_METAINFODIR})
+-if (NOT ANDROID)
++if (NOT ANDROID AND NOT IOS)
+     install(PROGRAMS org.kde.itinerary.desktop DESTINATION ${KDE_INSTALL_APPDIR})
+     install(FILES itinerary.notifyrc DESTINATION ${KDE_INSTALL_KNOTIFYRCDIR})
+ endif()
+--- a/src/app/ios/Info.plist.in	1970-01-01 01:00:00
++++ b/src/app/ios/Info.plist.in	2026-12-22 12:54:19
+@@ -0,0 +1,32 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<!--
++    SPDX-FileCopyrightText: 2026 Hannah von Reth <vonreth@kde.org>
++    SPDX-License-Identifier: BSD-3-Clause
++-->
++<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
++<plist version="1.0">
++<dict>
++    <key>CFBundleDevelopmentRegion</key>
++    <string>en</string>
++    <key>CFBundleExecutable</key>
++    <string>${MACOSX_BUNDLE_EXECUTABLE_NAME}</string>
++    <key>CFBundleIdentifier</key>
++    <string>${MACOSX_BUNDLE_GUI_IDENTIFIER}</string>
++    <key>CFBundleInfoDictionaryVersion</key>
++    <string>6.0</string>
++    <key>CFBundleName</key>
++    <string>${MACOSX_BUNDLE_BUNDLE_NAME}</string>
++    <key>CFBundlePackageType</key>
++    <string>APPL</string>
++    <key>CFBundleShortVersionString</key>
++    <string>${MACOSX_BUNDLE_SHORT_VERSION_STRING}</string>
++    <key>CFBundleVersion</key>
++    <string>${MACOSX_BUNDLE_BUNDLE_VERSION}</string>
++    <key>NSCameraUsageDescription</key>
++    <string>Itinerary uses the camera to scan ticket barcodes.</string>
++    <key>NSLocationWhenInUseUsageDescription</key>
++    <string>Itinerary uses your location to find nearby stops and to navigate to your destination.</string>
++    <key>UILaunchScreen</key>
++    <dict/>
++</dict>
++</plist>
+--- a/src/app/main.cpp	2026-12-22 12:46:43
++++ b/src/app/main.cpp	2026-12-22 13:10:49
+@@ -64,11 +64,14 @@
+ #include <KPkPass/BoardingPass>
+ #include <KPkPass/Field>
+ 
+-#ifndef Q_OS_ANDROID
++#if HAVE_DBUS
+ #include <KDBusService>
+ #include <KWindowSystem>
+-#else
++#endif
++#if defined(Q_OS_ANDROID)
+ #include <KColorSchemeManager>
++#elif defined(Q_OS_IOS)
++#include <BreezeIcons>
+ #endif
+ 
+ #include <KLocalizedQmlContext>
+@@ -86,7 +89,7 @@
+ #ifdef Q_OS_ANDROID
+ #include "kandroidextras/activity.h"
+ #include "kandroidextras/intent.h"
+-#else
++#elif !defined(Q_OS_IOS)
+ #include <QApplication>
+ #endif
+ 
+@@ -107,6 +110,29 @@
+ 
+ using namespace Qt::Literals::StringLiterals;
+ 
++#ifdef Q_OS_IOS
++// The hand-written plugin classes of these modules don't reference their generated type registration,
++// without a reference the linker drops it from static builds
++#define KEEP_QML_TYPES(Module)                                                                                                                                 \
++    extern void qml_register_types_org_kde_##Module();                                                                                                         \
++    [[gnu::used]] static void (*const s_keep_##Module)()       = &qml_register_types_org_kde_##Module;
++
++KEEP_QML_TYPES(calendarcore)
++KEEP_QML_TYPES(contacts)
++KEEP_QML_TYPES(coreaddons)
++KEEP_QML_TYPES(guiaddons)
++KEEP_QML_TYPES(i18n_localeData)
++KEEP_QML_TYPES(kirigamiaddons_treeview)
++KEEP_QML_TYPES(kopeninghours)
++KEEP_QML_TYPES(kosmindoormap)
++KEEP_QML_TYPES(kpublictransport)
++KEEP_QML_TYPES(kpublictransport_ui)
++KEEP_QML_TYPES(notification)
++KEEP_QML_TYPES(osm_editorcontroller)
++
++#undef KEEP_QML_TYPES
++#endif
++
+ static void registerKItineraryTypes()
+ {
+     qRegisterMetaType<KItinerary::KnowledgeDb::DrivingSide>();
+@@ -199,6 +225,11 @@
+     QGuiApplication app(argc, argv);
+     QQuickStyle::setStyle(QStringLiteral("org.kde.breeze"));
+     KColorSchemeManager::instance(); // enables automatic dark mode handling
++#elif defined(Q_OS_IOS)
++    QGuiApplication app(argc, argv);
++    BreezeIcons::initIcons();
++    QIcon::setThemeName(QStringLiteral("breeze"));
++    QQuickStyle::setStyle(QStringLiteral("iOS"));
+ #else
+     QIcon::setFallbackThemeName(QStringLiteral("breeze"));
+     QApplication app(argc, argv); // for native file dialogs
+@@ -264,7 +295,7 @@
+     KCrash::initialize();
+ #endif
+ 
+-#if !defined(Q_OS_ANDROID) && !defined(Q_OS_HAIKU)
++#if HAVE_DBUS && !defined(Q_OS_HAIKU)
+     KDBusService service(KDBusService::Unique);
+ #endif
+ 
+@@ -357,7 +388,7 @@
+     appController.setTripGroupManager(&tripGroupMgr);
+     appController.setPassManager(&passMgr);
+     appController.setContextTripGroupId(tripGroupModel.currentTripGroupId());
+-#if !defined(Q_OS_ANDROID) && !defined(Q_OS_HAIKU)
++#if HAVE_DBUS && !defined(Q_OS_HAIKU)
+     QObject::connect(&service, &KDBusService::activateRequested, [&](const QStringList &args, const QString &workingDir) {
+         qCDebug(Log) << "remote activation" << args << workingDir;
+         if (!args.isEmpty()) {
+--- a/src/app/tickettokenmodel.cpp	2026-12-03 18:37:30
++++ b/src/app/tickettokenmodel.cpp	2026-12-22 13:07:32
+@@ -13,7 +13,9 @@
+ 
+ #include <KLocalizedString>
+ 
++#ifndef Q_OS_IOS
+ #include <KUser>
++#endif
+ 
+ using namespace KItinerary;
+ 
+@@ -174,7 +176,11 @@
+         return 0;
+     }
+ 
++#ifndef Q_OS_IOS
+     const auto fullName = KUser().property(KUser::FullName).toString();
++#else
++    const QString fullName;
++#endif
+     int nameIdx = -1;
+     int ticketIdx = -1;
+     for (int i = 0; i < (int)m_data.size(); ++i) {
+--- a/src/solidextras/CMakeLists.txt	2026-12-03 18:37:30
++++ b/src/solidextras/CMakeLists.txt	2026-12-22 12:54:19
+@@ -21,7 +21,7 @@
+     target_sources(SolidExtras PRIVATE
+         androidbrightnessbackend.cpp
+     )
+-else()
++elseif (HAVE_DBUS)
+     qt_add_dbus_interface(SolidExtras_SRCS org.kde.Solid.PowerManagement.Actions.BrightnessControl.xml brightnesscontroldbusinterface)
+     target_sources(SolidExtras PRIVATE
+         solidbrightnessbackend.cpp
+@@ -31,8 +31,8 @@
+ 
+ target_link_libraries(SolidExtras PUBLIC Qt::Core)
+ 
+-if (NOT ANDROID)
++if (HAVE_DBUS)
+     target_link_libraries(SolidExtras PRIVATE Qt::DBus)
+-else()
++elseif (ANDROID)
+     install(TARGETS SolidExtras ${KF_INSTALL_TARGETS_DEFAULT_ARGS})
+ endif()
+--- a/src/solidextras/brightnessmanager.h	2026-12-03 18:37:30
++++ b/src/solidextras/brightnessmanager.h	2026-12-22 12:54:19
+@@ -48,7 +48,7 @@
+     void toggleBrightness();
+ 
+ private:
+-    BrightnessBackend *m_backend;
++    BrightnessBackend *m_backend = nullptr;
+ };
+ 
+ #endif //  BRIGHTNESSMANAGER_H

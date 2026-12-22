@@ -13,7 +13,7 @@ class subinfo(info.infoclass):
 
         self.patchToApply["26.08.3"] = [("android-cmake-4-fix.patch", 1)]
         self.patchLevel["26.08.3"] = 1
-        self.patchToApply["26.12.0"] = [("android-cmake-4-fix.patch", 1), ("itinerary-no-vulkan-include.diff", 1)]
+        self.patchToApply["26.12.0"] = [("android-cmake-4-fix.patch", 1), ("itinerary-no-vulkan-include.diff", 1), ("itinerary-ios.diff", 1)]
 
     def setDependencies(self):
         self.buildDependencies["virtual/base"] = None
@@ -42,6 +42,10 @@ class subinfo(info.infoclass):
         self.runtimeDependencies["qt-libs/qcoro"] = None
         if CraftCore.compiler.platform.isAndroid:
             self.runtimeDependencies["kde/plasma/qqc2-breeze-style"] = None
+        if CraftCore.compiler.platform.isIOS:
+            self.runtimeDependencies["kde/frameworks/tier1/breeze-icons"] = None
+            self.runtimeDependencies["kde/frameworks/tier1/kguiaddons"] = None
+            self.runtimeDependencies["kde/frameworks/tier3/kiconthemes"] = None
 
 
 class Package(CraftPackageObject.get("kde").pattern):
