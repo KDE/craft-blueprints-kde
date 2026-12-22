@@ -147,7 +147,12 @@ class Package(CraftPackageObject.get("libs/qt6").pattern):
             f"-DFEATURE_fontconfig={(systemLibs and self.subinfo.options.dynamic.withFontConfig).asOnOff}",
             f"-DQT_FEATURE_accessibility={self.subinfo.options.dynamic.withAccessibility.asOnOff}",
             f"-DCMAKE_INTERPROCEDURAL_OPTIMIZATION={self.subinfo.options.dynamic.useLtcg.asOnOff}",
+            # Craft's toolchain file must not load the toolchain file of an already installed Qt
+            "-DCRAFT_SKIP_QT_TOOLCHAIN=ON",
         ]
+        if CraftCore.compiler.platform.isApple:
+            # qtbase detects the target before project() loads the toolchain file and would default to macOS
+            self.subinfo.options.configure.args += [f"-DCMAKE_OSX_ARCHITECTURES={CraftCore.compiler.architecture.key.name.lower()}"]
         if CraftCore.compiler.platform.isLinux:
             self.subinfo.options.configure.args += [
                 f"-DFEATURE_cups={self.subinfo.options.dynamic.withCUPS.asOnOff}",
@@ -164,6 +169,9 @@ class Package(CraftPackageObject.get("libs/qt6").pattern):
             self.subinfo.options.configure.args += [
                 f"-DQT_HOST_PATH={CraftCore.standardDirs.craftHostRoot()}",
                 f"-DQT_UIKIT_SDK={CraftCore.compiler.appleSdk}",
+                "-DCMAKE_SYSTEM_NAME=iOS",
+                f"-DCMAKE_OSX_SYSROOT={CraftCore.compiler.appleSdk}",
+                f"-DCMAKE_OSX_DEPLOYMENT_TARGET={CraftCore.compiler.iOSDeploymentTarget}",
             ]
 
     def configure(self):
