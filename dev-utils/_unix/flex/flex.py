@@ -40,6 +40,9 @@ class PackageAutoTools(AutoToolsPackageBase):
         # autoreconf is not enough here
         self.subinfo.options.configure.bootstrap = True
         self.subinfo.options.configure.args += ["--disable-nls"]
+        if CraftCore.compiler.isCrossCompiling:
+            # the malloc replacement of the build tools is not valid C23
+            self.subinfo.options.configure.args += ["CFLAGS_FOR_BUILD=-g -O2 -std=gnu17"]
 
 
 class PackageHeaders(SourceOnlyPackageBase):
