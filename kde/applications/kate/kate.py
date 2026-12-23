@@ -1,47 +1,8 @@
-import info
 from Blueprints.CraftPackageObject import CraftPackageObject
 from CraftCore import CraftCore
 
 
-class subinfo(info.infoclass):
-    def setTargets(self):
-        self.versionInfo.setDefaultValues()
-
-        self.displayName = "Kate"
-        self.description = "Modern text editor built on the KDE Frameworks and Qt"
-        self.webpage = "https://kate-editor.org/"
-
-    def setDependencies(self):
-        self.runtimeDependencies["virtual/base"] = None
-        self.buildDependencies["kde/frameworks/extra-cmake-modules"] = None
-        self.runtimeDependencies["libs/qt/qtbase"] = None
-        self.runtimeDependencies["kde/frameworks/tier1/kconfig"] = None
-        self.runtimeDependencies["kde/frameworks/tier1/kdbusaddons"] = None
-        self.runtimeDependencies["kde/frameworks/tier1/kguiaddons"] = None
-        self.runtimeDependencies["kde/frameworks/tier1/ki18n"] = None
-        self.runtimeDependencies["kde/frameworks/tier1/kitemmodels"] = None
-        self.runtimeDependencies["kde/frameworks/tier1/kwindowsystem"] = None
-        self.runtimeDependencies["kde/frameworks/tier2/kdoctools"] = None
-        self.runtimeDependencies["kde/frameworks/tier2/kjobwidgets"] = None
-        self.runtimeDependencies["kde/frameworks/tier3/kiconthemes"] = None
-        self.runtimeDependencies["kde/frameworks/tier3/kio"] = None
-        self.runtimeDependencies["kde/frameworks/tier3/knewstuff"] = None
-        self.runtimeDependencies["kde/frameworks/tier3/kparts"] = None
-        self.runtimeDependencies["kde/frameworks/tier3/ktexteditor"] = None
-        self.runtimeDependencies["kde/frameworks/tier3/kxmlgui"] = None
-        self.runtimeDependencies["kde/kdeutils/markdownpart"] = None
-        self.runtimeDependencies["kde/applications/konsole"] = None
-        self.runtimeDependencies["kde/frameworks/tier1/kuserfeedback"] = None
-        self.runtimeDependencies["qt-libs/qtkeychain"] = None
-
-        # try to use Breeze style as Windows style has severe issues for e.g. scaling
-        self.runtimeDependencies["kde/plasma/breeze"] = None
-
-
 class Package(CraftPackageObject.get("kde").pattern):
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
-
     def createPackage(self):
         self.blacklist_file.append(self.blueprintDir() / "blacklist.txt")
         self.addExecutableFilter(r"(bin|libexec)/(?!(kate|update-mime-database|kioworker)).*")

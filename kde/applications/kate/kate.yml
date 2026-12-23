@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: BSD-2-Clause
+# SPDX-FileCopyrightText: 2026 KDE Craft contributors
+
+schema: 1
+base: kde
+displayName: Kate
+description: Modern text editor built on the KDE Frameworks and Qt
+webpage: https://kate-editor.org/
+
+dependencies:
+  build: [kde/frameworks/extra-cmake-modules]
+  runtime:
+    - virtual/base
+    - libs/qt/qtbase
+    - kde/frameworks/tier1/kconfig
+    - kde/frameworks/tier1/kdbusaddons
+    - kde/frameworks/tier1/kguiaddons
+    - kde/frameworks/tier1/ki18n
+    - kde/frameworks/tier1/kitemmodels
+    - kde/frameworks/tier1/kwindowsystem
+    - kde/frameworks/tier2/kdoctools
+    - kde/frameworks/tier2/kjobwidgets
+    - kde/frameworks/tier3/kiconthemes
+    - kde/frameworks/tier3/kio
+    - kde/frameworks/tier3/knewstuff
+    - kde/frameworks/tier3/kparts
+    - kde/frameworks/tier3/ktexteditor
+    - kde/frameworks/tier3/kxmlgui
+    - kde/kdeutils/markdownpart
+    - kde/applications/konsole
+    - kde/frameworks/tier1/kuserfeedback
+    - qt-libs/qtkeychain
+    # try to use Breeze style as Windows style has severe issues for e.g. scaling
+    - kde/plasma/breeze
