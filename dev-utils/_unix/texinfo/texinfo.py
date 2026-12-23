@@ -29,5 +29,5 @@ class Package(AutoToolsPackageBase):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         # contains host tools with a potentially different architecture, which Craft can't strip
-        if CraftCore.compiler.platform.isAndroid:
+        if CraftCore.compiler.isCrossCompiling:
             self.subinfo.options.package.disableStriping = True
