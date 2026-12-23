@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: BSD-2-Clause
+# SPDX-FileCopyrightText: 2026 KDE Craft contributors
+
+schema: 1
+base: kde
+
+source:
+  git: https://invent.kde.org/pim/${PACKAGE_NAME}.git

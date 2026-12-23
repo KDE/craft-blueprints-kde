@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: BSD-2-Clause
+# SPDX-FileCopyrightText: 2026 KDE Craft contributors
+
+schema: 1
+
+source:
+  url: https://download.kde.org/stable/release-service/${VERSION}/src/${PACKAGE_NAME}-${VERSION}.tar.xz
+  digestUrl: https://download.kde.org/stable/release-service/${VERSION}/src/${PACKAGE_NAME}-${VERSION}.tar.xz.sha256
+  srcDir: ${PACKAGE_NAME}-${VERSION}
+  git: https://invent.kde.org/kde/${PACKAGE_NAME}.git
+  gitMovedFrom: https://anongit.kde.org/${PACKAGE_NAME}
+  branches: [master, kf6, release/25.12, release/26.04, release/26.08, release/26.12]
+
+# all releases we want to support for building
+# restrict to last stable release
+# if you remove releases here, consider to cleanup the scripts/patches for special handling of old releases
+versions: ["26.08.1", "26.08.2", "26.08.3", "26.12.0"]
+
+default: "26.12.0"
