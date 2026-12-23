@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import info
+from CraftCore import CraftCore
 from Package.AutoToolsPackageBase import AutoToolsPackageBase
 from Utils import CraftHash
 
@@ -27,3 +28,5 @@ class subinfo(info.infoclass):
 class Package(AutoToolsPackageBase):
     def __init__(self, **args):
         super().__init__(**args)
+        if CraftCore.compiler.platform.isLinux and CraftCore.compiler.isCrossCompiling:
+            self.subinfo.options.configure.args += ["ac_cv_va_copy=C99", "fc_cv_c99_vsnprintf=yes"]
