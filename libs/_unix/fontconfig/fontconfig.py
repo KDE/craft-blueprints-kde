@@ -8,9 +8,9 @@ from Utils import CraftHash
 class subinfo(info.infoclass):
     def setTargets(self):
         for ver in ["2.18.3"]:
-            self.targets[ver] = f"https://gitlab.freedesktop.org/fontconfig/fontconfig/-/archive/{ver}/fontconfig-{ver}.tar.bz2"
+            self.targets[ver] = f"https://gitlab.freedesktop.org/fontconfig/fontconfig/-/archive/{ver}/fontconfig-{ver}.tar.gz"
             self.targetInstSrc[ver] = f"fontconfig-{ver}"
-        self.targetDigests["2.18.3"] = (["8d28f79d2017cbe1fbb7da84b2502c86421b4f45860234d2f4ab5b35564c8d01"], CraftHash.HashAlgorithm.SHA256)
+        self.targetDigests["2.18.3"] = (["9ae01e1d53acdef56010c5451cd34aa41d325b2faccd8606448d8fa01b2496b3"], CraftHash.HashAlgorithm.SHA256)
 
         self.description = "Fontconfig is a library for configuring and customizing font access. "
         self.webpage = "https://www.freedesktop.org/wiki/Software/fontconfig/"
