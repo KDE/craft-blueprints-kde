@@ -153,6 +153,8 @@ class Package(CraftPackageObject.get("libs/qt6").pattern):
         if CraftCore.compiler.platform.isApple:
             # qtbase detects the target before project() loads the toolchain file and would default to macOS
             self.subinfo.options.configure.args += [f"-DCMAKE_OSX_ARCHITECTURES={CraftCore.compiler.architecture.key.name.lower()}"]
+        if CraftCore.compiler.isCrossCompiling and not CraftCore.compiler.platform.isAndroid:
+            self.subinfo.options.configure.args += [f"-DQT_HOST_PATH={CraftCore.standardDirs.craftHostRoot().as_posix()}"]
         if CraftCore.compiler.platform.isLinux:
             self.subinfo.options.configure.args += [
                 f"-DFEATURE_cups={self.subinfo.options.dynamic.withCUPS.asOnOff}",
@@ -167,7 +169,6 @@ class Package(CraftPackageObject.get("libs/qt6").pattern):
             self.subinfo.options.configure.args += ["-DQT_NO_HANDLE_APPLE_SINGLE_ARCH_CROSS_COMPILING=ON"]
         elif CraftCore.compiler.platform.isIOS:
             self.subinfo.options.configure.args += [
-                f"-DQT_HOST_PATH={CraftCore.standardDirs.craftHostRoot()}",
                 f"-DQT_UIKIT_SDK={CraftCore.compiler.appleSdk}",
                 "-DCMAKE_SYSTEM_NAME=iOS",
                 f"-DCMAKE_OSX_SYSROOT={CraftCore.compiler.appleSdk}",
