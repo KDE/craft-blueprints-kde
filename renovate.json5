@@ -40,6 +40,20 @@
     {
       "customType": "regex",
       "managerFilePatterns": [
+        "/\\.yml$/"
+      ],
+      "matchStringsStrategy": "combination",
+      "matchStrings": [
+        "(?:^|\\n)releaseManagerId:[ \\t]*(?<packageName>[0-9]+)[ \\t]*(?:\\r?\\n|$)",
+        "(?:^|\\n)default:[ \\t]*[\"'](?<currentValue>[^\"'\\s]+)[\"']"
+      ],
+      "depNameTemplate": "{{#if packageName}}{{{packageFileDir}}}{{/if}}",
+      "datasourceTemplate": "custom.release-monitoring",
+      "versioningTemplate": "loose"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
         "/(^|\\/)version[^/]*\\.ini$/"
       ],
       "matchStringsStrategy": "combination",
