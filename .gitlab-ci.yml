@@ -60,7 +60,7 @@ run-tests:
     - cd /tmp/craft_test
     - virtualenv venv
     - source venv/bin/activate
-    - pip install unittest-xml-reporting
+    - pip install unittest-xml-reporting pyyaml
   script:
     - cd /tmp/craft_test
     - craftBranch=master
