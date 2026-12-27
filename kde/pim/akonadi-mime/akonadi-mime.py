@@ -22,6 +22,7 @@ class subinfo(info.infoclass):
         self.runtimeDependencies["kde/frameworks/tier2/kmime"] = None
         self.runtimeDependencies["libs/libxslt"] = None
         self.runtimeDependencies["libs/shared-mime-info"] = None
+        self.runtimeDependencies["kde/pim/kimap"] = None
 
 
 class Package(CraftPackageObject.get("kde").pattern):
