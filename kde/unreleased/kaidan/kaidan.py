@@ -20,6 +20,10 @@ class subinfo(info.infoclass):
         self.runtimeDependencies["kde/libs/kquickimageeditor"] = None
         self.runtimeDependencies["kde/unreleased/kirigami-addons"] = None
         self.runtimeDependencies["libs/gstreamer"] = None
+        # GStreamer plugins used for calls
+        self.runtimeDependencies["libs/gst-plugins-bad"] = None
+        self.runtimeDependencies["libs/gst-plugins-base"] = None
+        self.runtimeDependencies["libs/gst-plugins-good"] = None
         self.runtimeDependencies["libs/icu"] = None
         self.runtimeDependencies["libs/qt/qtbase"] = None
         self.runtimeDependencies["libs/qt/qtdeclarative"] = None
@@ -36,6 +40,9 @@ class subinfo(info.infoclass):
             self.runtimeDependencies["kde/frameworks/tier2/kcrash"] = None
             self.runtimeDependencies["kde/frameworks/tier3/qqc2-desktop-style"] = None
             self.runtimeDependencies["kde/plasma/breeze"] = None
+            # H.264 for video calls, x264 is not available on Android
+            self.runtimeDependencies["libs/gst-libav"] = None
+            self.runtimeDependencies["libs/gst-plugins-ugly"] = None
             self.runtimeDependencies["libs/kdsingleapplication"] = None
 
 
