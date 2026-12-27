@@ -5,4 +5,5 @@ libexec/gpg-wks-client
 ^lib/clang(/.*)?$
 ^lib/libscanbuild(/.*)?$
 ^lib/libear(/.*)?$
-^lib/qt6/qml(/.*)?$
+^qml/(?!(builtins\.qmltypes|jsroot\.qmltypes|QtQml(/|$)|QtQuick(/|$))).*
+^qml/QtQuick/[^/]+/.*
