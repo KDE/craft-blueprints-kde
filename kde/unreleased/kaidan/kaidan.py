@@ -61,6 +61,19 @@ class Package(CMakePackageBase):
             self.blacklist_file.append(self.blueprintDir() / "excludelist_mac.txt")
             self.addExecutableFilter(r"(bin|libexec)/(?!(kaidan|update-mime-database|kioworker)).*")
 
-        self.defines["executable"] = r"bin\kaidan.exe"
+        if CraftCore.compiler.platform.isWindows:
+            icon = self.buildDir() / "src/app/kaidan.ico"
+            if icon.exists():
+                self.defines["icon"] = icon
+            # Windows takes the name and icon shown in notifications from the start menu entry with their app ID.
+            # KNotifications uses the application name as the app ID.
+            self.defines["shortcuts"] = [{"name": "Kaidan", "target": "bin/kaidan.exe", "appId": "kaidan"}]
+            # open XMPP URIs with Kaidan
+            self.defines["registry_hook"] = (
+                """WriteRegStr SHCTX "Software\\Classes\\xmpp" "" "URL:XMPP"\n"""
+                """WriteRegStr SHCTX "Software\\Classes\\xmpp" "URL Protocol" ""\n"""
+                """WriteRegStr SHCTX "Software\\Classes\\xmpp\\DefaultIcon" "" "$INSTDIR\\bin\\kaidan.exe,0"\n"""
+                """WriteRegStr SHCTX "Software\\Classes\\xmpp\\shell\\open\\command" "" '"$INSTDIR\\bin\\kaidan.exe" "%1"'\n"""
+            )
 
         return super().createPackage()
