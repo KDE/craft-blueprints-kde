@@ -25,6 +25,10 @@ class subinfo(info.infoclass):
         self.runtimeDependencies["libs/gst-plugins-base"] = None
         self.runtimeDependencies["libs/libsrtp"] = None
         self.runtimeDependencies["libs/openssl"] = None
+        if CraftCore.compiler.platform.isWindows:
+            # needed by qml6d3d11sink
+            self.runtimeDependencies["libs/qt/qtbase"] = None
+            self.runtimeDependencies["libs/qt/qtdeclarative"] = None
 
 
 class Package(MesonPackageBase):
@@ -41,6 +45,14 @@ class Package(MesonPackageBase):
         ]
         if CraftCore.compiler.platform.isMacOS:
             self.subinfo.options.configure.args += ["-Dapplemedia=enabled"]
+        elif CraftCore.compiler.platform.isWindows:
+            self.subinfo.options.configure.args += [
+                "-Dd3d11=enabled",
+                "-Dmediafoundation=enabled",
+                "-Dqt-method=qmake",
+                "-Dqt6d3d11=enabled",
+                "-Dwasapi2=enabled",
+            ]
         self.subinfo.options.configure.ldflags += " -lintl"
 
     def postInstall(self):

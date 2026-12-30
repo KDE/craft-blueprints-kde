@@ -59,6 +59,8 @@ class Package(MesonPackageBase):
                 "-Dqt-x11=enabled",
                 "-Dv4l2=enabled",
             ]
+        elif CraftCore.compiler.platform.isWindows:
+            self.subinfo.options.configure.args += ["-Ddirectsound=enabled"]
         self.subinfo.options.configure.ldflags += " -lintl"
 
     def postInstall(self):
