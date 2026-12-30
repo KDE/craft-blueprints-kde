@@ -28,7 +28,7 @@ class subinfo(info.infoclass):
         self.targetDigests["1.16.0"] = (["7a479a3c66b9f5d5542a4c6a1b7d3768a983b1e5c14c60a9396edc9b649e015c"], CraftHash.HashAlgorithm.SHA256)
         self.targetDigests["1.17.0"] = (["1020f184046187baa2985dbde38e0691f49c44088bca7a1842b0236c6081dc0a"], CraftHash.HashAlgorithm.SHA256)
         self.patchLevel["1.16.0"] = 1
-        self.patchLevel["1.17.0"] = 1
+        self.patchLevel["1.17.0"] = 2
 
         self.defaultTarget = "1.17.0"
 
@@ -61,3 +61,23 @@ class Package(AutoToolsPackageBase):
             "--disable-docs",
             "--disable-tools",
         ]
+
+    def postInstall(self):
+        if CraftCore.compiler.compiler.isMSVC:
+            # libvpx only installs its pkg-config file when not building with Visual Studio projects.
+            pkgConfigDir = self.imageDir() / "lib/pkgconfig"
+            pkgConfigDir.mkdir(parents=True, exist_ok=True)
+            (pkgConfigDir / "vpx.pc").write_text(
+                f"""prefix={CraftCore.standardDirs.craftRoot().as_posix()}
+exec_prefix=${{prefix}}
+libdir=${{prefix}}/lib
+includedir=${{prefix}}/include
+
+Name: vpx
+Description: WebM Project VPx codec implementation
+Version: {self.buildTarget}
+Libs: -L${{libdir}} -lvpx
+Cflags: -I${{includedir}}
+"""
+            )
+        return super().postInstall()
