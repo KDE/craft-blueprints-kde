@@ -17,6 +17,7 @@ class subinfo(info.infoclass):
             self.targets[ver] = f"https://gstreamer.freedesktop.org/src/gst-plugins-bad/gst-plugins-bad-{ver}.tar.xz"
             self.targetInstSrc[ver] = f"gst-plugins-bad-{ver}"
         self.targetDigests["1.28.10"] = (["d1f977b31a955f2e4056bf76e4140aedb6514dd4ac6cf827677053b6778b37ae"], CraftHash.HashAlgorithm.SHA256)
+        self.patchLevel["1.28.10"] = 1
         self.defaultTarget = "1.28.10"
 
     def setDependencies(self):
@@ -29,6 +30,8 @@ class subinfo(info.infoclass):
             # needed by qml6d3d11sink
             self.runtimeDependencies["libs/qt/qtbase"] = None
             self.runtimeDependencies["libs/qt/qtdeclarative"] = None
+        elif CraftCore.compiler.platform.isLinux:
+            self.runtimeDependencies["libs/libva"] = None
 
 
 class Package(MesonPackageBase):
@@ -42,16 +45,28 @@ class Package(MesonPackageBase):
             "-Ddtls=enabled",
             "-Dgl=enabled",
             "-Dsrtp=enabled",
+            # needed in front of hardware decoders
+            "-Dvideoparsers=enabled",
         ]
         if CraftCore.compiler.platform.isMacOS:
             self.subinfo.options.configure.args += ["-Dapplemedia=enabled"]
         elif CraftCore.compiler.platform.isWindows:
             self.subinfo.options.configure.args += [
+                # The libraries of the GPU drivers (AMD, NVIDIA and Intel) are loaded at runtime.
+                "-Damfcodec=enabled",
                 "-Dd3d11=enabled",
                 "-Dmediafoundation=enabled",
+                "-Dnvcodec=enabled",
                 "-Dqt-method=qmake",
+                "-Dqsv=enabled",
                 "-Dqt6d3d11=enabled",
                 "-Dwasapi2=enabled",
+            ]
+        elif CraftCore.compiler.platform.isLinux:
+            # The libraries of the NVIDIA driver are loaded at runtime.
+            self.subinfo.options.configure.args += [
+                "-Dnvcodec=enabled",
+                "-Dva=enabled",
             ]
         self.subinfo.options.configure.ldflags += " -lintl"
 
